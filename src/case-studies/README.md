@@ -23,6 +23,7 @@ In `npm run dev` each placeholder shows its label. On the live site placeholders
 - `image-sky-horizon-selected-palette-15` (Image (Sky Horizon, selected palette) (15))
 - `image-character-sketches-16` (Image (Character sketches) (16))
 - `website-screenshot-17` (Website screenshot (17))
+- `screenshot-18` (Screenshot (18))
 - `screenshot-19` (Screenshot (19))
 - `screenshot-20` (Screenshot (20))
 - `screenshot-21` (Screenshot (21))

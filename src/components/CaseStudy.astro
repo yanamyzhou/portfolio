@@ -35,7 +35,8 @@ html = html.replace(/<span class="slotimg">([^<]*)<\/span>/g, (_, label) => {
   const ext = exts.find((e) => fs.existsSync(path.join(dir, `${name}.${e}`)));
   if (ext) {
     const fit = contain.test(label.trim()) ? 'contain' : 'cover';
-    return `<img src="/images/work/${slug}/${name}.${ext}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};object-position:top;border-radius:inherit;display:block;max-width:none">`;
+    const pos = /^screenshot \(1\)$/i.test(label.trim()) ? 'top' : 'center';
+    return `<img src="/images/work/${slug}/${name}.${ext}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};object-position:${pos};border-radius:inherit;display:block;max-width:none">`;
   }
   // placeholder: label only shows while developing, so the live site never shows file names
   return `<span class="slotimg" data-slot="${name}">${dev ? label : ''}</span>`;
