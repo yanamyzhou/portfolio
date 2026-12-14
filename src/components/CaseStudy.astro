@@ -17,7 +17,8 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/inter/900.css';
 
-const { slug, background = '#fff' } = Astro.props;
+const { slug } = Astro.props;
+const background = '#fff'; // case studies are always pure white, edge to edge
 
 const files = import.meta.glob('../case-studies/*.html', { query: '?raw', import: 'default', eager: true });
 let html = files[`../case-studies/${slug}.html`];
@@ -47,6 +48,10 @@ html = html.replace(/<span class="slotimg">([^<]*)<\/span>/g, (_, label) => {
 </div>
 
 <style is:global>
+  /* Pure white behind the whole page, including the nav and the area outside the 1440px layout */
+  html, body { background: #fff !important; }
+  .bg-clouds { display: none !important; }
+  .nav { background: #fff !important; }
   .slotimg {
     position: absolute;
     inset: 0;
