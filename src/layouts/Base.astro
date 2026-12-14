@@ -1,0 +1,86 @@
+---
+import '@fontsource/hanken-grotesk/300.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const {
+  title = 'Amy Zhou · Product Designer',
+  description = 'Amy Zhou is a product designer who designs products that make everyday experiences a little easier.',
+  current = 'work',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#FAF9F8" />
+    <link rel="icon" type="image/png" href="/images/logo-az.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="bg-clouds" aria-hidden="true">
+      <span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span>
+    </div>
+
+    <Nav current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__pill">view project <span aria-hidden="true">→</span></div>
+    </div>
+
+    <script>
+      // Nav border once you scroll
+      const nav = document.querySelector('[data-nav]');
+      const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Fade-and-rise as things scroll into view
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Custom cursor: mulberry dot, becomes "view project" pill over project cards
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const cursor = document.querySelector('.cursor');
+      if (fine && cursor) {
+        document.documentElement.classList.add('has-cursor');
+        let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.addEventListener('mousemove', (e) => {
+          x = e.clientX; y = e.clientY;
+          cursor.classList.add('is-active');
+          const t = e.target instanceof Element ? e.target : null;
+          cursor.classList.toggle('is-project', !!t?.closest('[data-cursor="project"]'));
+          cursor.classList.toggle('is-link', !!t?.closest('a, button') && !t?.closest('[data-cursor="project"]'));
+        });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
+        const loop = () => {
+          const k = reduce ? 1 : 0.22;
+          cx += (x - cx) * k; cy += (y - cy) * k;
+          cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+          requestAnimationFrame(loop);
+        };
+        loop();
+      }
+    </script>
+  </body>
+</html>

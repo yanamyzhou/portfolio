@@ -1,0 +1,81 @@
+---
+import { site } from '../site.js';
+const { current = 'work' } = Astro.props;
+const links = [
+  { id: 'work', label: 'Work', href: '/' },
+  { id: 'about', label: 'About', href: '/about/' },
+  { id: 'linkedin', label: 'LinkedIn', href: site.linkedin, external: true },
+  { id: 'resume', label: 'Resume', href: site.resume, external: true },
+];
+---
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Amy Zhou, home">
+      <img src="/images/logo-az.png" alt="" width="40" height="40" />
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class:list={['nav__link', { 'is-current': l.id === current }]}
+              aria-current={l.id === current ? 'page' : undefined}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener' : undefined}
+            >{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  .nav.is-scrolled { border-bottom-color: #EFECEA; }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 84px;
+  }
+  .nav__logo img { width: 40px; height: 40px; }
+  .nav__links {
+    display: flex;
+    gap: clamp(20px, 3vw, 32px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav__link {
+    position: relative;
+    font-size: var(--fs-16);
+    color: var(--text-soft);
+    transition: color 0.2s ease;
+  }
+  .nav__link:hover { color: var(--text-strong); }
+  .nav__link.is-current { color: var(--accent); }
+  .nav__link.is-current::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @media (max-width: 480px) {
+    .nav__inner { height: 68px; }
+    .nav__link { font-size: var(--fs-14); }
+  }
+</style>

@@ -1,0 +1,56 @@
+/* ============================================================
+   Design tokens. Change a value here and it updates everywhere.
+   ============================================================ */
+:root {
+  /* Font: swap this one line to change the whole site's typeface */
+  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Color */
+  --bg: #FAF9F8;               /* porcelain pearl */
+  --footer-bg: #F2EAEB;        /* blush */
+  --text-strong: #1A1A1A;      /* name, card titles, footer headings */
+  --text-body: #4A4A4A;        /* case study body */
+  --text-muted: #6B7280;       /* card one-liners, footer text, logo */
+  --text-soft: #6B7280;        /* nav links, hero intro (per Figma note) */
+  --accent: #733559;           /* mulberry: active nav, cursor dot */
+  --line: #E5E7EB;
+  --pearl: rgba(255, 255, 255, 0.78);
+
+  /* Project card gradients (top color fades to porcelain) */
+  --card-jpmc: #A8D4EE;
+  --card-designathon: #EEC3D3;
+  --card-markit: #9BD6B1;
+  --card-anteater: #D3C8EE;
+
+  /* Type scale */
+  --fs-10: 0.625rem;
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-40: 2.5rem;
+  --fs-display: clamp(2.5rem, 1.6rem + 3vw, 3.5rem);
+
+  /* Spacing (8px grid) */
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-40: 40px;
+  --s-56: 56px;
+  --s-80: 80px;
+  --s-120: 120px;
+
+  /* Layout */
+  --container: 1080px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --radius-card: 16px;
+  --radius-img: 10px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

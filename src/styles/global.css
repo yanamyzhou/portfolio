@@ -1,0 +1,148 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  color: var(--text-strong);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; position: relative; z-index: 1; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, p { margin: 0; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  background: var(--text-strong);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: var(--fs-14);
+}
+.skip-link:focus { top: 16px; }
+
+/* ---------- Animated background (soft drifting color clouds) ---------- */
+.bg-clouds {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-clouds span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.bg-clouds .c1 { width: 46vw; height: 16vw; top: -4vw; right: -6vw; background: #F3DDE2; animation: drift1 26s ease-in-out infinite alternate; }
+.bg-clouds .c2 { width: 34vw; height: 13vw; top: 16vw; left: -10vw; background: #E2E2F4; animation: drift2 32s ease-in-out infinite alternate; }
+.bg-clouds .c3 { width: 40vw; height: 14vw; top: 36vw; right: -8vw; background: #EFE8DC; animation: drift3 29s ease-in-out infinite alternate; }
+.bg-clouds .c4 { width: 44vw; height: 15vw; top: 60vw; left: -6vw; background: #F4DCE0; animation: drift1 34s ease-in-out infinite alternate-reverse; }
+
+@keyframes drift1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-8vw, 3vw, 0) scale(1.12); } }
+@keyframes drift2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(10vw, -2vw, 0) scale(1.08); } }
+@keyframes drift3 { from { transform: translate3d(0,0,0) scale(1.05); } to { transform: translate3d(-12vw, 4vw, 0) scale(0.95); } }
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Custom cursor (mouse/trackpad only) ---------- */
+.cursor { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+
+  .cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .cursor.is-active { opacity: 1; }
+
+  .cursor__dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
+  }
+  .cursor.is-link .cursor__dot { transform: scale(1.6); }
+
+  .cursor__pill {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: var(--pearl);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 8px 30px rgba(26, 26, 26, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    color: var(--text-strong);
+    font-size: var(--fs-18);
+    letter-spacing: -0.01em;
+    transition: transform 0.35s var(--ease-out), opacity 0.25s ease;
+  }
+  .cursor.is-project .cursor__pill { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .cursor.is-project .cursor__dot { opacity: 0; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bg-clouds span { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

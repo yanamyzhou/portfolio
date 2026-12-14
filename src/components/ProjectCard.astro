@@ -1,0 +1,93 @@
+---
+const { project, index = 0 } = Astro.props;
+const { slug, title, blurb, image, alt, color, layout } = project;
+---
+<a
+  href={`/work/${slug}/`}
+  class="card reveal"
+  data-cursor="project"
+  style={`--card-color: ${color}; transition-delay: ${(index % 2) * 90}ms;`}
+>
+  <div class:list={['card__media', `card__media--${layout}`]}>
+    {layout === 'browser' ? (
+      <div class="browser">
+        <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src={image} alt={alt} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+    ) : (
+      <img src={image} alt={alt} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+    )}
+  </div>
+  <h2 class="card__title">{title}</h2>
+  <p class="card__blurb">{blurb}</p>
+</a>
+
+<style>
+  .card { display: block; }
+
+  .card__media {
+    position: relative;
+    aspect-ratio: 624 / 384;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 85% 0%, rgba(255,255,255,0.35), transparent 60%),
+      linear-gradient(180deg, var(--card-color) 0%, color-mix(in srgb, var(--card-color) 45%, #F7F5F7) 55%, #F7F5F7 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 6% 7% 0;
+  }
+
+  .card__media img,
+  .browser {
+    transition: transform 0.7s var(--ease-out);
+  }
+  .card:hover .card__media img,
+  .card:hover .browser { transform: translateY(-6px) scale(1.015); }
+
+  /* Screenshot that already includes its own browser frame */
+  .card__media--browser-raw { padding: 7% 8% 0; }
+  .card__media--browser-raw img {
+    width: 100%;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 10px 40px rgba(30, 60, 90, 0.14);
+  }
+
+  /* Phone mockups: image fills the card */
+  .card__media--full { padding: 0; }
+  .card__media--full img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Simple white browser frame */
+  .browser {
+    width: 100%;
+    background: #fff;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(60, 40, 70, 0.14);
+  }
+  .browser__bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: #E3E3E3; }
+  .browser__bar i:nth-child(1) { background: #FF6159; }
+  .browser__bar i:nth-child(2) { background: #FFBF2F; }
+  .browser__bar i:nth-child(3) { background: #2ACB42; }
+  .browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+  .card__title {
+    margin-top: var(--s-24);
+    font-size: var(--fs-20);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--text-strong);
+  }
+  .card__blurb {
+    margin-top: var(--s-4);
+    font-size: var(--fs-16);
+    color: var(--text-muted);
+  }
+</style>

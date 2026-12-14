@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../site.js';
+---
+<Base current="work">
+  <section class="container hero">
+    <h1 class="hero__name reveal">amy zhou</h1>
+    <p class="hero__intro reveal" style="transition-delay: 80ms">
+      I design products that make everyday experiences a little easier. <br />
+      Previously at <strong>JPMorganChase</strong>, <strong>Design at UCI</strong>, and <strong>Figma Campus Leader</strong>
+    </p>
+  </section>
+
+  <section class="container work" aria-label="Selected work">
+    <div class="grid">
+      {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(56px, 9vw, 104px); }
+  .hero__name {
+    font-size: var(--fs-display);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--text-strong);
+  }
+  .hero__intro {
+    margin-top: var(--s-32);
+    font-size: var(--fs-18);
+    line-height: 1.6;
+    color: var(--text-soft);
+    max-width: 640px;
+  }
+  .hero__intro strong { font-weight: 400; color: var(--text-strong); }
+
+  .work { padding-block: var(--s-56) var(--s-120); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-56) var(--s-32);
+  }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; gap: var(--s-40); }
+    .hero__intro br { display: none; }
+  }
+</style>
