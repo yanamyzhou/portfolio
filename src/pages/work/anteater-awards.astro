@@ -2,11 +2,23 @@
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
 import '../../styles/case-studies/anteater-awards.css';
+
+const toc = [
+  ['Overview', null],
+  ['Impact', 'MY IMPACT'],
+  ['Context', 'THE CHALLENGE'],
+  ['Research', 'RESEARCH'],
+  ['Workflow', 'INFORMATION ARCHITECTURE'],
+  ['Visual Identity', 'VISUAL IDENTITY'],
+  ['Final Design', 'FINAL EXPERIENCE'],
+  ['Outcome', 'OUTCOME'],
+  ['What I Learned', 'REFLECTION'],
+];
 ---
 <Base
   current="work"
   title="UCI Anteater Awards Website · Amy Zhou"
   description="Designing a single, easy to navigate home for the UCI Anteater Awards nominations."
 >
-  <CaseStudy slug="anteater-awards" />
+  <CaseStudy slug="anteater-awards" toc={toc} />
 </Base>

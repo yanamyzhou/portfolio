@@ -2,11 +2,23 @@
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
 import '../../styles/case-studies/markit.css';
+
+const toc = [
+  ['Overview', null],
+  ['Impact', 'MY IMPACT'],
+  ['Context', 'THE CHALLENGE'],
+  ['Research', 'RESEARCH'],
+  ['Workflow', 'INFORMATION ARCHITECTURE'],
+  ['Design Decisions', 'DESIGN DECISIONS'],
+  ['Testing', 'TESTING & REFINEMENT'],
+  ['Final Design', 'FINAL EXPERIENCE'],
+  ['What I Learned', 'REFLECTION'],
+];
 ---
 <Base
   current="work"
   title="MarkIt Grocery Shopping Platform · Amy Zhou"
   description="Designing one place to compare grocery prices and plan trips."
 >
-  <CaseStudy slug="markit" />
+  <CaseStudy slug="markit" toc={toc} />
 </Base>
