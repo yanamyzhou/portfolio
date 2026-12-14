@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Resting tilt (--r) and crop focus for each polaroid
+const polaroids = [
+  { label: 'Nail Artist',        src: '/images/about/nails.jpg',       alt: 'Press-on nails Amy designed',      tilt: '-2deg',   pos: 'center' },
+  { label: 'Ceramicist',         src: '/images/about/ceramics.jpg',    alt: 'Amy with her ceramic sculpture',   tilt: '1.5deg',  pos: 'center 45%' },
+  { label: 'Photographer',       src: '/images/about/photography.jpg', alt: 'Digital camera showing a photo',   tilt: '-1deg',   pos: 'center 60%' },
+  { label: 'Community Builder',  src: '/images/about/community.jpg',   alt: 'Amy with friends at the beach',    tilt: '2deg',    pos: 'center 70%' },
+  { label: 'Traveler',           src: '/images/about/travel.jpg',      alt: 'Amy on the Great Wall',            tilt: '-1.5deg', pos: 'center 55%' },
+  { label: 'Milk Tea Hunter',    src: '/images/about/milk-tea.jpg',    alt: 'Amy with a milk tea',              tilt: '1deg',    pos: 'center 45%' },
+];
+---
+<Base
+  current="about"
+  title="About · Amy Zhou"
+  description="Amy Zhou is half business, half design, and fully obsessed with the details."
+>
+  <section class="container intro">
+    <div class="intro__text">
+      <h1 class="intro__title reveal">Hi, I'm Amy. Half business, half design, fully obsessed with the details.</h1>
+      <div class="intro__body reveal" style="transition-delay: 80ms">
+        <p>I've always loved making things with my hands, and that led me to start selling my own press-on nail designs online. Running that business pulled me into branding, marketing, and website building, and I found I cared as much about the customer experience as the product itself.</p>
+        <p>That curiosity led me to study Business Administration and Informatics at UC Irvine and discover product design. Outside of design, you'll find me with a jasmine milk tea in hand, planning my next trip, or going down a Xiaohongshu rabbit hole for inspiration.</p>
+      </div>
+    </div>
+    <img
+      class="intro__portrait reveal"
+      src="/images/about/portrait.jpg"
+      alt="Portrait of Amy"
+      width="340"
+      height="425"
+      style="transition-delay: 160ms"
+    />
+  </section>
+
+  <section class="container other" aria-labelledby="other-title">
+    <div class="other__head reveal">
+      <p class="other__eyebrow">Beyond Figma frames and user journeys</p>
+      <h2 class="other__title" id="other-title">The other side of me</h2>
+    </div>
+
+    <ul class="polaroids">
+      {polaroids.map((p, i) => (
+        <li
+          class="polaroid reveal"
+          tabindex="0"
+          style={`--r: ${p.tilt}; transition-delay: ${i * 70}ms;`}
+        >
+          <img src={p.src} alt={p.alt} loading="lazy" decoding="async" style={`object-position: ${p.pos};`} />
+          <p>{p.label}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Intro ---------- */
+  .intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-32);
+    padding-top: clamp(40px, 6vw, 64px);
+  }
+  .intro__text { flex: 0 1 460px; display: flex; flex-direction: column; gap: var(--s-24); }
+  .intro__title {
+    font-size: 2rem;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--text-strong);
+  }
+  .intro__body { display: flex; flex-direction: column; gap: var(--s-16); color: var(--text-body); line-height: 1.4; }
+  .intro__portrait {
+    flex: 0 0 340px;
+    width: 340px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: var(--radius-card);
+  }
+
+  /* ---------- The other side of me ---------- */
+  .other { padding-top: clamp(72px, 9vw, 112px); display: flex; flex-direction: column; gap: var(--s-32); }
+  .other__head { display: flex; flex-direction: column; gap: var(--s-8); }
+  .other__eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .other__title {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-strong);
+  }
+
+  /* Extra padding so a lifted polaroid and its shadow are never clipped */
+  .polaroids {
+    list-style: none;
+    margin: 0;
+    padding: var(--s-12) var(--s-4);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* ---------- Polaroid + hover animation ---------- */
+  .polaroid {
+    background: #fff;
+    padding: 10px 10px 14px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 1px 2px rgba(60, 40, 50, 0.06), 0 10px 26px rgba(115, 53, 89, 0.10);
+    transform: rotate(var(--r));
+    outline: none;
+    /* these override .reveal's transition, so both are listed */
+    transition:
+      opacity 0.8s var(--ease-out),
+      transform 0.45s var(--ease-out),
+      box-shadow 0.35s ease;
+  }
+  /* .reveal sets transform: translateY(16px) until visible; keep the tilt while hidden */
+  .polaroid.reveal:not(.is-visible) { transform: translateY(16px) rotate(var(--r)); }
+  .polaroid.reveal.is-visible { transform: rotate(var(--r)); }
+
+  .polaroid.is-visible:hover,
+  .polaroid.is-visible:focus-visible {
+    transform: translateY(-10px) rotate(0deg) scale(1.04);
+    box-shadow: 0 2px 4px rgba(60, 40, 50, 0.06), 0 22px 38px rgba(115, 53, 89, 0.18);
+    z-index: 9;
+  }
+  .polaroid { position: relative; }
+  .polaroid:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+
+  .polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+  }
+  .polaroid p {
+    text-align: center;
+    font-size: var(--fs-14);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--text-body);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1000px) {
+    .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
+  }
+  @media (max-width: 760px) {
+    .intro { flex-direction: column-reverse; align-items: flex-start; }
+    .intro__text { flex-basis: auto; }
+    .intro__portrait { flex-basis: auto; width: 100%; max-width: 340px; }
+  }
+  @media (max-width: 520px) {
+    .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polaroid, .polaroid.is-visible:hover, .polaroid.is-visible:focus-visible { transition: none; }
+  }
+</style>
