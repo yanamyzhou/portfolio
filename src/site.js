@@ -18,7 +18,7 @@ export const projects = [
     layout: 'browser-raw',
   },
   {
-    slug: 'designathon',
+    slug: 'orange-county-designathon',
     title: 'Orange County Designathon',
     blurb: 'Designing the official website for a collegiate design hackathon',
     image: '/images/card-designathon.webp',
