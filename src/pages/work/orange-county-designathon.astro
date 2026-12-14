@@ -2,11 +2,25 @@
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
 import '../../styles/case-studies/orange-county-designathon.css';
+
+const toc = [
+  ['TL;DR', null],
+  ['Impact', 'MY IMPACT'],
+  ['Context', 'THE CHALLENGE'],
+  ['Challenge', 'GOALS'],
+  ['Competitive Analysis', 'COMPETITIVE ANALYSIS'],
+  ['Theme Development', 'THEME DEVELOPMENT'],
+  ['Visual Identity', 'DEFINING THE VISUAL IDENTITY'],
+  ['Website Experience', 'INTERACTION & MOTION DESIGN'],
+  ['Final Experience', 'FINAL EXPERIENCE'],
+  ['Outcome', 'OUTCOME'],
+  ['Learnings', 'REFLECTION'],
+];
 ---
 <Base
   current="work"
   title="Orange County Designathon · Amy Zhou"
   description="Designing the official website for a collegiate design hackathon."
 >
-  <CaseStudy slug="orange-county-designathon" />
+  <CaseStudy slug="orange-county-designathon" toc={toc} />
 </Base>
