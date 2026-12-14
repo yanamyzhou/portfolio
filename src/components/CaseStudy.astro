@@ -1,0 +1,102 @@
+---
+/**
+ * Renders a case study that was designed in the Claude canvas / Figma.
+ *
+ *  - Markup lives in  src/case-studies/<slug>.html
+ *  - Styles live in   src/styles/case-studies/<slug>.css  (imported by the page)
+ *  - Image slots: drop a file into  public/images/work/<slug>/<slot-name>.(webp|jpg|jpeg|png|svg)
+ *    and it replaces the placeholder automatically. Slot names are listed in
+ *    src/case-studies/README.md (they are also shown on each placeholder in `npm run dev`).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/900.css';
+
+const { slug, background = '#fff' } = Astro.props;
+
+const files = import.meta.glob('../case-studies/*.html', { query: '?raw', import: 'default', eager: true });
+let html = files[`../case-studies/${slug}.html`];
+if (!html) throw new Error(`No case study markup for "${slug}"`);
+
+const slugify = (s) => s.toLowerCase().replace(/&amp;/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const dir = path.join(process.cwd(), 'public', 'images', 'work', slug);
+const exts = ['webp', 'jpg', 'jpeg', 'png', 'svg'];
+const contain = /^(character|logo|icon|mascot)/i;
+const dev = import.meta.env.DEV;
+
+html = html.replace(/<span class="slotimg">([^<]*)<\/span>/g, (_, label) => {
+  const name = slugify(label);
+  const ext = exts.find((e) => fs.existsSync(path.join(dir, `${name}.${e}`)));
+  if (ext) {
+    const fit = contain.test(label.trim()) ? 'contain' : 'cover';
+    return `<img src="/images/work/${slug}/${name}.${ext}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};object-position:top;border-radius:inherit;display:block;max-width:none">`;
+  }
+  // placeholder: label only shows while developing, so the live site never shows file names
+  return `<span class="slotimg" data-slot="${name}">${dev ? label : ''}</span>`;
+});
+---
+<div class="cs-fit" data-cs-fit style={`background:${background}`}>
+  <div class="jp cs-page" data-cs-page style={`background:${background}`}>
+    <Fragment set:html={html} />
+  </div>
+</div>
+
+<style is:global>
+  .slotimg {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #FBF9F8;
+    box-shadow: inset 0 0 0 1px #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #6B7280;
+    font: 400 14px/20px Inter, system-ui, sans-serif;
+    letter-spacing: -0.15px;
+    padding: 0 12px;
+  }
+  .cs-fit { width: 100%; overflow: hidden; }
+  .cs-page {
+    width: 1440px;
+    margin-inline: auto;
+    transform-origin: top left;
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* The site's global img/a rules must not fight the page's own sizing */
+  .cs-page img { max-width: none; }
+</style>
+
+<script>
+  // Case study pages are laid out at 1440px. On narrower screens, scale the whole page to fit.
+  const fit = document.querySelector('[data-cs-fit]');
+  const page = document.querySelector('[data-cs-page]');
+  if (fit && page) {
+    const W = 1440;
+    const apply = () => {
+      const s = Math.min(1, fit.clientWidth / W);
+      if (s < 1) {
+        page.style.transform = `scale(${s})`;
+        page.style.margin = '0';
+        fit.style.height = `${page.offsetHeight * s}px`;
+      } else {
+        page.style.transform = '';
+        page.style.margin = '';
+        fit.style.height = '';
+      }
+    };
+    apply();
+    window.addEventListener('resize', apply);
+    window.addEventListener('load', apply);
+    if (document.fonts) document.fonts.ready.then(apply);
+    new ResizeObserver(apply).observe(page);
+  }
+</script>
