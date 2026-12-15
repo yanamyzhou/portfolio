@@ -195,6 +195,22 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   @keyframes bm-swap-a { 0%, 58% { opacity: 1; } 64%, 94% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes bm-swap-b { 0%, 58% { opacity: 0; } 64%, 94% { opacity: 1; } 100% { opacity: 0; } }
   .bm-wide { max-width: 912px; margin: 0 auto; }
+  /* original site animations (converted to video) */
+  .cs-vid { display: block; width: 100%; height: auto; }
+  .dz-trio { display: grid; grid-template-columns: 505fr 391fr; grid-template-rows: auto auto; gap: 16px; width: 100%; }
+  .dz-trio > div { border-radius: 16px; overflow: hidden; box-shadow: 0 14px 44px rgba(15, 23, 42, .12); line-height: 0; }
+  .dz-a { grid-column: 1; grid-row: 1; } .dz-b { grid-column: 1; grid-row: 2; }
+  .dz-c { grid-column: 2; grid-row: 1 / span 2; }
+  .dz-c .cs-vid { height: 100%; object-fit: cover; object-position: top left; }
+  .cs-m .dz-trio { grid-template-columns: 1fr; }
+  .cs-m .dz-a, .cs-m .dz-b, .cs-m .dz-c { grid-column: 1; grid-row: auto; }
+  .cs-m .dz-c { aspect-ratio: 3 / 4; }
+  .jp-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; align-items: start; }
+  .jp-mock { border-radius: 12px; overflow: hidden; line-height: 0; border: 1px solid #e5e7eb; box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
+  .cs-m .jp-trio { grid-template-columns: 1fr; }
+  .an-vid { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; border: 1px solid #e5e7eb; box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
+  .mo-vid { border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 40px rgba(53, 79, 153, .14); }
+  .dz-walk { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 44px rgba(15, 23, 42, .12); }
   .bm-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
   .bm-trio .bm-view { box-shadow: 0 10px 24px rgba(53, 79, 153, .12); }
   .cs-m .bm-trio { grid-template-columns: 1fr; gap: 14px; }
@@ -264,7 +280,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.bm):not(.bm *):not(.bm-trio) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -347,7 +363,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   const page = document.querySelector('[data-cs-page]');
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor';
+    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio';
     let mobile = false, figs = [];
 
     const toMobile = () => {
@@ -369,7 +385,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
       for (const el of all) {
         if (el.querySelector(OWN)) continue;
         if (el.offsetWidth >= 120 && el.offsetHeight >= 40 && !el.textContent.trim() &&
-            (el.matches('img, svg') || el.querySelector('img, svg, .slotimg'))) set.add(el);
+            (el.matches('img, svg, video') || el.querySelector('img, svg, video, .slotimg'))) set.add(el);
       }
       figs = [...set].filter((f) => ![...set].some((g) => g !== f && g.contains(f)))
         .map((el) => ({ el, w: el.offsetWidth, h: el.offsetHeight }));
@@ -454,7 +470,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         f.el.style.transform = ''; f.el.style.marginRight = ''; f.el.style.marginBottom = '';
         const p = f.el.parentElement, cs = getComputedStyle(p);
         const avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        const pic = !f.el.textContent.trim() && f.el.querySelector('img') && f.w > avail * 0.55;
+        const pic = !f.el.textContent.trim() && f.el.querySelector('img, video') && f.w > avail * 0.55;
         const s = pic ? avail / f.w : Math.min(1, avail / f.w);
         if (Math.abs(s - 1) > 0.01) {
           f.el.style.transform = `scale(${s})`;
