@@ -18,8 +18,25 @@ Never introduce another font or a size that is not on this list.
 | Caption   | `.t-caption` | 12px  | 400    | 1.5         | +0.01em | as typed  | Fine print, copyright |
 | Callout   | `.t-callout` | 18px  | 500    | 1.6         | +0.01em | as typed, *italic* | Key Opportunity, How Might We, quotes |
 | Stat      | `.t-stat`    | 40px  | 500    | 1.1         | 0       | as typed  | Big numbers in metric cards |
+| Statement | `.cs-outcome`| 28px  | 400    | 1.6         | +0.01em | as typed  | Outcome statement cards |
+| Index     | `.cs-num`    | 14px  | 400    | 16px        | +0.01em | as typed  | Numbers 01, 02, 03 (color #8B92A0) |
+
+Spacing (every gap comes from this list; tokens `--space-*` in tokens.css)
+| Between                         | Space |
+|---------------------------------|-------|
+| Eyebrow and heading             | 8px   |
+| Heading and first paragraph     | 16px  |
+| Paragraph and paragraph         | 16px  |
+| Small label and its text (cards)| 8px   |
+| Text block and image/cards      | 32px  |
+| Card and card                   | 16px  |
+| Inside a card (padding)         | 24px  |
+| Section and section             | 120px |
+
+Case studies apply the header rhythm automatically (CaseStudy.astro spacing pass on desktop).
 
 Rules
+- Eyebrows are always UPPERCASE and are the only text in the project accent color (pink, green, blue...). Numbers, stats, labels and links stay neutral.
 - Italic is only for callouts and quotes. Emphasis inside a sentence uses weight 500, not italic.
 - Text colors: strong `#1A1A1A`, body `#4A4A4A`, muted `#6B7280`. Case study eyebrows use their project color.
 - Mockup UI drawn inside case studies (phones, browser frames) keeps its own small sizes; this system covers the page text around it.

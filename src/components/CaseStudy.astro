@@ -46,6 +46,20 @@ const tocItems = toc.map(([label, match], i) => {
   return { label, id };
 });
 
+// Spacing + type standardization at build time
+// 1. Mark the heading that follows each section eyebrow, so eyebrow > heading > body spacing can be set once
+for (const t of tocItems) {
+  const at = html.indexOf(`id="${t.id}"`);
+  if (at < 0) continue;
+  const after = html.indexOf('</p>', at);
+  const next = html.indexOf('<p ', after);
+  if (next > 0) html = html.slice(0, next) + '<p data-cs-h ' + html.slice(next + 3);
+}
+// 2. Blank "spacer" paragraphs from Figma become one standard paragraph gap
+html = html.replace(/<p class="[^"]*">\s*\u200b\s*<\/p>/g, '<span class="cs-gap" aria-hidden="true"></span>');
+// 3. Index numbers (01, 02...) get the one number style
+html = html.replace(/<p class="([^"]*)"([^>]*)>\s*(0[1-9])\s*<\/p>/g, '<p class="$1 cs-num"$2>$3</p>');
+
 // "Next up": the two other case studies
 const idx = projects.findIndex((p) => p.slug === slug);
 const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p) => p.slug !== slug);
@@ -120,6 +134,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* Section eyebrows (THE CHALLENGE, RESEARCH...) keep their project color */
   .cs-page p[id^="sec-"] { font-size: var(--type-small) !important; font-weight: 500 !important; letter-spacing: var(--tracking-label) !important; }
   .hmw { font-size: var(--type-lead) !important; font-weight: 500 !important; }
+  /* ---------- Spacing system (see src/styles/TYPOGRAPHY.md) ---------- */
+  .cs-page p[id^="sec-"] { text-transform: uppercase; }
+  .cs-gap { display: block; height: var(--space-paragraph); }
+  /* Index numbers: one style everywhere (Figma: 14px, #8B92A0) */
+  .cs-page .cs-num, .mo-text span, .cs-learn .n, .crit span { font-size: var(--type-small) !important; line-height: 16px !important; font-weight: 400 !important; color: var(--text-index) !important; letter-spacing: var(--tracking-body) !important; }
   .cs-page {
     width: 1440px;
     margin-inline: auto;
@@ -257,7 +276,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .ca-body b { font-size: 15px; font-weight: 500; color: #1a1a1a; }
   .ca-tag { font-size: 12px; color: #6b7280; margin-top: 2px; }
   .ca-lab { margin-top: 16px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; }
-  .ca-pink { color: #ec7ba4; }
+  .ca-pink { color: #6b7280; }
   .ca-body p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #2b2b2b; }
   /* Designathon typography options (font samples exported from Figma as vectors) */
   .ty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
@@ -278,8 +297,9 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
   /* rebuilt outcome / learnings / photos */
-  .cs-outcome { width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(120deg, #fffbe6 0%, #fdeff4 45%, #e4eeff 100%); font: 400 30px/1.6 var(--font-sans); color: #3d3d44; margin: 0; }
-  .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: #ec7ba4; color: #fff; font-weight: 500; font-size: .92em; }
+  .cs-outcome { width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(120deg, #fffbe6 0%, #fdeff4 45%, #e4eeff 100%); font: 400 var(--type-statement)/1.6 var(--font-sans); color: #3d3d44; margin: 0; }
+  .cs-outcome.jp { background: linear-gradient(120deg, #eef7fd 0%, #e6effc 50%, #f1eefb 100%); }
+  .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 0 1px rgba(26, 26, 26, 0.08); color: #1a1a1a; font-weight: 500; font-size: .92em; }
   .cs-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; font-family: var(--font-sans); }
   .cs-learn .n { color: #f984a9; font-weight: 300; font-size: 16px; margin: 0 0 16px; }
   .cs-learn h4 { font-weight: 500; font-size: 17px; line-height: 1.35; color: #1a1a1a; margin: 0 0 12px; }
@@ -371,6 +391,55 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   // keep their designed layout and are scaled down as whole pictures.
   const fit = document.querySelector('[data-cs-fit]');
   const page = document.querySelector('[data-cs-page]');
+  // Spacing system: every section header gets the same rhythm, whatever the Figma frame did.
+  // eyebrow > heading 8px, heading > first paragraph 16px, heading > a card/visual 32px.
+  const normed = []; // [element, its style before the spacing pass], so the phone layout can start clean
+  if (page) {
+    const css = getComputedStyle(document.documentElement);
+    const px = (v, d) => parseFloat(css.getPropertyValue(v)) || d;
+    const EB_H = px('--space-eyebrow-heading', 8), H_BODY = px('--space-heading-body', 16), H_VIS = px('--space-text-visual', 32);
+    const sc = page.getBoundingClientRect().width / 1440 || 1;
+    const R = (el) => el.getBoundingClientRect();
+    const isText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.replace(/\u200b/g, '').trim());
+    const isBox = (el) => el.matches('img, video, .slotimg, .cs-outcome') || (el.offsetHeight > 40 && el.offsetWidth > 120 && (getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(getComputedStyle(el).borderTopWidth) > 0));
+    const fixed = (el) => / h-\[/.test(' ' + (el.getAttribute('class') || '')) || el.style.height;
+    // move `branch` so the gap between `above` and `below` becomes `want`; undo it if the layout didn't follow
+    const shift = (branch, above, below, want) => {
+      const gap = () => (R(below).top - R(above).bottom) / sc;
+      const delta = want - gap();
+      if (Math.abs(delta) < 1) return;
+      const saved = [[branch, branch.style.cssText]];
+      const m = parseFloat(getComputedStyle(branch).marginTop) || 0;
+      branch.style.setProperty('margin-top', (m + delta) + 'px', 'important');
+      // let fixed-height Figma frames above it grow or shrink by the same amount
+      for (let a = branch.parentElement; a && a !== page; a = a.parentElement) {
+        if (fixed(a)) { saved.push([a, a.style.cssText]); a.style.setProperty('height', (a.offsetHeight + delta) + 'px', 'important'); }
+      }
+      if (Math.abs(gap() - want) > 2) saved.forEach(([el, css]) => { el.style.cssText = css; });
+      else normed.push(...saved.filter(([el]) => !normed.some(([n]) => n === el)));
+    };
+    const branchOf = (from, to) => { let b = to; while (b.parentElement && !b.parentElement.contains(from)) b = b.parentElement; return b; };
+    for (const eb of page.querySelectorAll('p[id^="sec-"]')) {
+      const all = [...page.querySelectorAll('.cs-main *')];
+      const h = all.find((el) => el.hasAttribute('data-cs-h') && (eb.compareDocumentPosition(el) & 4));
+      if (!h || parseFloat(getComputedStyle(h).fontSize) < 20) continue;
+      // eyebrow > heading
+      shift(branchOf(eb, h), eb, h, EB_H);
+      // heading > whatever comes next
+      const hb = R(h).bottom;
+      let next = null, top = Infinity;
+      for (const el of all) {
+        if (el.contains(h) || h.contains(el) || !(h.compareDocumentPosition(el) & 4) || el.closest('.cs-toc')) continue;
+        if (!(isText(el) || isBox(el))) continue;
+        const r = R(el); if (r.height === 0 || r.top < hb - 2) continue;
+        if (r.top < top - 0.5) { top = r.top; next = el; }
+      }
+      if (!next) continue;
+      const para = isText(next) && !isBox(next) && parseFloat(getComputedStyle(next).fontSize) <= 18 && !next.matches('[id^="sec-"], .cs-num');
+      shift(branchOf(h, next), h, next, para ? H_BODY : H_VIS);
+    }
+  }
+
   if (fit && page) {
     const W = 1440, PHONE = 760;
     const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio';
@@ -378,6 +447,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
 
     const toMobile = () => {
       mobile = true;
+      // the phone column has its own rhythm: drop the desktop spacing pass first
+      normed.forEach(([el, css]) => { el.style.cssText = css; });
       page.style.transform = ''; page.style.margin = ''; fit.style.height = '';
       const root = page.querySelector('.cs-main');
       const all = [...root.querySelectorAll('*')].filter((el) => !el.closest(OWN));
