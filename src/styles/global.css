@@ -13,7 +13,13 @@ body {
   font-size: var(--fs-16);
   line-height: 1.5;
   color: var(--text-strong);
-  background: var(--bg);
+  /* "Final 4" page background: four soft glows over porcelain, scrolling with the page */
+  background:
+    radial-gradient(50% 20% at 78% 8%, #F6ECEE 0%, rgba(246, 236, 238, 0) 70%),
+    radial-gradient(40% 18% at 10% 30%, #F1EEF6 0%, rgba(241, 238, 246, 0) 70%),
+    radial-gradient(45% 18% at 85% 55%, #F4EFE8 0%, rgba(244, 239, 232, 0) 70%),
+    radial-gradient(50% 20% at 20% 80%, #F6ECEE 0%, rgba(246, 236, 238, 0) 70%),
+    #FBF9F8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
@@ -57,6 +63,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- Animated background (soft drifting color clouds) ---------- */
 .bg-clouds {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 0;
