@@ -42,6 +42,19 @@
   --lh-body: 1.6;
   --tracking-label: 0.08em;
 
+  --type-statement: 1.75rem; /* 28  outcome statement cards */
+  --text-index: #8B92A0;  /* index numbers 01, 02... */
+
+  /* ---------- Spacing system: every gap on the site comes from this list ---------- */
+  --space-eyebrow-heading: 8px;  /* eyebrow > heading */
+  --space-heading-body: 16px;    /* heading > first paragraph */
+  --space-paragraph: 16px;       /* paragraph > paragraph */
+  --space-label-text: 8px;       /* small label > its text, inside cards */
+  --space-text-visual: 32px;     /* text block > image, cards or mockup */
+  --space-card-gap: 16px;        /* between cards in a row or grid */
+  --space-card-padding: 24px;    /* inside a card */
+  --space-section: 120px;        /* between sections */
+
   /* Legacy scale (kept so older rules still resolve) */
   --fs-10: 0.625rem;
   --fs-12: 0.75rem;
