@@ -3,7 +3,7 @@ import { site } from '../site.js';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
-  <div class="footer__inner">
+  <div class="container footer__inner">
     <div class="footer__intro">
       <h2 class="footer__title">Let's work together</h2>
       <p class="footer__tagline">{site.tagline}</p>
@@ -30,6 +30,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  /* Compact footer: sits on the same width as the page content, small type, tight rhythm */
   .footer {
     position: relative;
     z-index: 1;
@@ -41,17 +42,18 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--s-40);
-    padding: var(--s-80) clamp(24px, 5vw, 72px) var(--s-80);
+    padding-block: var(--s-56);
   }
   .footer__title {
-    font-size: var(--fs-40);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-size: var(--fs-24);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
     color: var(--text-strong);
   }
   .footer__tagline {
-    margin-top: var(--s-16);
+    margin-top: var(--s-8);
+    font-size: var(--fs-16);
     color: var(--text-muted);
   }
   .footer__copy {
@@ -61,17 +63,18 @@ const year = new Date().getFullYear();
   }
   .footer__cols { display: flex; gap: var(--s-56); }
   .footer__heading {
-    font-size: var(--fs-16);
+    font-size: var(--fs-12);
     font-weight: 500;
-    color: var(--text-strong);
-    margin-bottom: var(--s-16);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--s-12);
   }
-  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-12); }
-  .footer ul a { color: var(--text-muted); transition: color 0.2s ease; }
-  .footer ul a:hover { color: var(--text-strong); }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); }
+  .footer ul a { font-size: var(--fs-14); color: var(--text-strong); transition: color 0.2s ease; }
+  .footer ul a:hover { color: var(--accent); }
 
   @media (max-width: 720px) {
-    .footer__inner { flex-direction: column; padding-block: var(--s-56); }
-    .footer__title { font-size: 2rem; }
+    .footer__inner { flex-direction: column; gap: var(--s-32); padding-block: var(--s-40); }
   }
 </style>
