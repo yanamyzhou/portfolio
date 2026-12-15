@@ -207,9 +207,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
   .cs-m .cs-main .flex-col:not(.cs-fig):not(.cs-fig *):not(.cs-phone *) { align-items: stretch !important; }
-  .cs-m .cs-tiles > * { flex: 1 1 96px !important; }
+  .cs-m .cs-tiles { justify-content: center !important; gap: 10px !important; }
+  .cs-m .cs-tiles > * { flex: 0 0 calc((100% - 20px) / 3) !important; padding-left: 8px !important; padding-right: 8px !important; box-sizing: border-box; }
   .cs-m .cs-tiles p { text-align: center; translate: none !important; left: auto !important; }
-  .cs-m .cs-main .cs-tiles [class*="size-[96px]"] { width: 84px !important; height: 84px !important; align-self: center; }
+  .cs-m .cs-tiles { --pp: 72px; }
   .cs-m .ty-big { width: 100% !important; height: auto !important; }
   .cs-m .cs-main .cs-anchor { position: absolute !important; }
   .cs-m .cs-main p, .cs-m .cs-main span { overflow-wrap: break-word; }
@@ -217,6 +218,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-m .cs-main [class*="grid-cols-[max-content]"]:not(.cs-fig *) { grid-template-columns: minmax(0, 1fr) !important; display: grid; }
   .cs-m .cs-main [class*="ml-["]:not(.cs-fig *) { margin-left: 0 !important; }
   .cs-m .cs-col { flex-direction: column !important; align-items: stretch !important; }
+  .cs-m .cs-main .cs-unpin { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; translate: none !important; }
   .cs-m .cs-col > *, .cs-m .cs-stack > * { flex: 0 0 auto !important; }
   .cs-m .cs-wrap { flex-wrap: wrap !important; }
   .cs-m .cs-row { flex-wrap: nowrap !important; }
@@ -281,7 +283,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         const cs = getComputedStyle(el);
         if (cs.position === 'absolute' && el.textContent.trim()) {
           const op = el.offsetParent;
-          if (op && op !== root && root.contains(op) && !op.closest(OWN)) set.add(op);
+          if (!op || op === root || !root.contains(op) || op.closest(OWN)) continue;
+          // a lone positioned block (a header, a card) just sits in its box: let it flow
+          if (el.parentElement === op && op.children.length === 1) { el.classList.add('cs-unpin'); continue; }
+          set.add(op);
         }
       }
       for (const el of all) {
