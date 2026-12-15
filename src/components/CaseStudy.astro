@@ -109,6 +109,17 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-page, .cs-page *, .cs-toc, .cs-toc * { font-family: var(--font-sans) !important; }
   .cs-page { letter-spacing: var(--tracking-body); --salt-text-action-letterSpacing: var(--tracking-body); }
   .cs-page [class*="tracking-[-"] { letter-spacing: 0 !important; }
+  /* Typography system inside case studies (mockup UI inside .cs-mock/.cs-phone/.bm keeps its own sizes) */
+  .cs-page [style*="font-weight:300"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-weight: 400 !important; line-height: var(--lh-body) !important; }
+  .cs-page .text-\[13px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-small) !important; }
+  .cs-page .text-\[15px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-body) !important; }
+  .cs-page .text-\[19px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-h3) !important; }
+  .cs-page .text-\[34px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *),
+  .cs-page .text-\[48px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-stat) !important; line-height: 1.1 !important; }
+  .cs-page .text-\[40px\][style*="font-weight:500"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-h1) !important; line-height: 1.15 !important; }
+  /* Section eyebrows (THE CHALLENGE, RESEARCH...) keep their project color */
+  .cs-page p[id^="sec-"] { font-size: var(--type-small) !important; font-weight: 500 !important; letter-spacing: var(--tracking-label) !important; }
+  .hmw { font-size: var(--type-lead) !important; font-weight: 500 !important; }
   .cs-page {
     width: 1440px;
     margin-inline: auto;
@@ -126,11 +137,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* sticky section tabs, sit in the left margin of the 1440px layout */
   .cs-toc { position: absolute; left: min(0px, calc((1440px - 100vw) / 2 + 8px)); top: 0; bottom: 0; width: 250px; pointer-events: none; z-index: 5; }
   .cs-toc-inner { position: sticky; top: 130px; padding-left: 34px; white-space: nowrap; pointer-events: auto; font-family: var(--font-sans); }
-  .cs-back { display: inline-block; font-size: 15px; color: #6b7280; text-decoration: none; margin-bottom: 40px; }
+  .cs-back { display: inline-block; font-size: var(--type-body); color: #6b7280; text-decoration: none; margin-bottom: 40px; }
   .cs-back:hover { color: #111; }
   .cs-toc ol { list-style: none; margin: 0; padding: 0; width: 160px; }
   .cs-toc li { margin: 0 0 14px; }
-  .cs-toc a[data-toc] { position: relative; display: block; font-size: 15px; line-height: 1.35; color: #9a9aa3; text-decoration: none; transition: color .2s; }
+  .cs-toc a[data-toc] { position: relative; display: block; font-size: var(--type-body); line-height: 1.35; color: #9a9aa3; text-decoration: none; transition: color .2s; }
   .cs-toc a[data-toc]:hover { color: #444; }
   .cs-toc a[data-toc].is-active { color: #111; font-weight: 500; }
   .cs-toc a[data-toc].is-active::before { content: '\2731'; position: absolute; left: -18px; top: 0; font-size: 12px; color: #111; }
@@ -138,7 +149,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
 
   /* next up */
   .cs-next { width: 100%; padding: 120px 0 140px; border-top: 1px solid #efefef; margin-top: 60px; text-align: center; background: #fff; }
-  .cs-next-eyebrow { font: 400 14px/1 var(--font-sans); letter-spacing: .04em; color: #8a8a93; margin: 0 0 40px; }
+  .cs-next-eyebrow { font: 500 var(--type-small)/1 var(--font-sans); letter-spacing: var(--tracking-label); color: #8a8a93; margin: 0 0 40px; }
   .cs-next-grid { display: flex; gap: 40px; justify-content: center; }
   .cs-next-card { width: 440px; text-align: left; text-decoration: none; color: #111; display: block; }
   .cs-next-thumb { display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #f4f1f3; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
