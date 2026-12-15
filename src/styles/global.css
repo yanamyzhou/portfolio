@@ -67,13 +67,22 @@ h1, h2, h3, p { margin: 0; }
   position: absolute;
   border-radius: 50%;
   filter: blur(70px);
-  opacity: 0.55;
+  opacity: 0.8;
   will-change: transform;
 }
 .bg-clouds .c1 { width: 46vw; height: 16vw; top: -4vw; right: -6vw; background: #F3DDE2; animation: drift1 26s ease-in-out infinite alternate; }
 .bg-clouds .c2 { width: 34vw; height: 13vw; top: 16vw; left: -10vw; background: #E2E2F4; animation: drift2 32s ease-in-out infinite alternate; }
 .bg-clouds .c3 { width: 40vw; height: 14vw; top: 36vw; right: -8vw; background: #EFE8DC; animation: drift3 29s ease-in-out infinite alternate; }
 .bg-clouds .c4 { width: 44vw; height: 15vw; top: 60vw; left: -6vw; background: #F4DCE0; animation: drift1 34s ease-in-out infinite alternate-reverse; }
+
+/* Phones: the clouds are sized to the screen height so the blush still reads on a narrow screen */
+@media (max-width: 760px) {
+  .bg-clouds span { filter: blur(44px); opacity: 0.9; }
+  .bg-clouds .c1 { width: 120vw; height: 34vh; top: -8vh; right: -45vw; }
+  .bg-clouds .c2 { width: 100vw; height: 30vh; top: 24vh; left: -50vw; }
+  .bg-clouds .c3 { width: 110vw; height: 30vh; top: 50vh; right: -50vw; }
+  .bg-clouds .c4 { width: 120vw; height: 32vh; top: 76vh; left: -45vw; }
+}
 
 @keyframes drift1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-8vw, 3vw, 0) scale(1.12); } }
 @keyframes drift2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(10vw, -2vw, 0) scale(1.08); } }
