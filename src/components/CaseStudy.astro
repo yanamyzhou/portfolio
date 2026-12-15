@@ -160,6 +160,65 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .crit span { display: block; font-size: 13px; color: #8a8f98; }
   .crit b { display: block; margin: 4px 0 6px; font-size: 17px; font-weight: 500; color: #1a1a1a; }
   .crit p { margin: 0; font-size: 15px; line-height: 1.5; color: #7a7f88; font-weight: 400; }
+  /* Designathon motion rows: browser mockups animated from the Figma site screens */
+  .mo-rows { display: flex; flex-direction: column; gap: 56px; width: 100%; padding-top: 40px; font-family: Inter, system-ui, sans-serif; }
+  .mo-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+  .mo-row.flip .mo-text { order: 2; }
+  .mo-text span { display: block; font-size: 12px; color: #f984a9; }
+  .mo-text b { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; color: #1a1a1a; }
+  .mo-text p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #4a4a4a; max-width: 380px; }
+  .bm { width: 100%; }
+  .bm-view { border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid #e5e7eb; box-shadow: 0 18px 40px rgba(53, 79, 153, .14); }
+  .bm-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #f0f0f0; background: #fff; }
+  .bm-bar i { width: 8px; height: 8px; border-radius: 50%; background: #ff6159; }
+  .bm-bar i:nth-child(2) { background: #ffbf2f; } .bm-bar i:nth-child(3) { background: #2acb42; }
+  .bm-bar span { flex: 1; height: 14px; margin-left: 10px; max-width: 46%; border-radius: 7px; background: #f3f4f6; }
+  .bm-port { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #354f99; }
+  .bm-port img { display: block; max-width: none; }
+  .bm-scroll { width: 100%; animation: bm-scroll var(--dur, 18s) ease-in-out infinite alternate; }
+  @keyframes bm-scroll { 0%, 6% { transform: translateY(0); } 94%, 100% { transform: translateY(calc(-100% + var(--vh, 270px))); } }
+  .bm-stack img { width: 100%; }
+  .bm-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .bm-pan { animation: bm-pan 14s ease-in-out infinite alternate; }
+  @keyframes bm-pan { from { transform: scale(1.08) translate(-2%, 0); } to { transform: scale(1.08) translate(2%, -2%); } }
+  .bm-end { object-position: bottom; }
+  .bm-cloud { position: absolute; width: 46%; opacity: .95; animation: bm-drift 16s linear infinite; }
+  .bm-cloud.c1 { top: 78%; width: 26%; } .bm-cloud.c2 { top: 88%; width: 20%; animation-duration: 22s; animation-delay: -11s; }
+  .bm-cloud.c3 { top: 18%; width: 40%; animation-duration: 20s; }
+  @keyframes bm-drift { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+  .bm-sparkles { position: absolute; left: 6%; right: 6%; top: 6%; animation: ill-twinkle 2.4s ease-in-out infinite; }
+  .bm-sparkles img { width: 100%; }
+  .bm-swap { position: absolute; inset: 0; }
+  .bm-swap.a { animation: bm-swap-a 16s ease-in-out infinite; }
+  .bm-swap.b { opacity: 0; animation: bm-swap-b 16s ease-in-out infinite; }
+  .bm-swap.a .bm-scroll { animation-duration: 16s; animation-direction: normal; }
+  @keyframes bm-swap-a { 0%, 58% { opacity: 1; } 64%, 94% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes bm-swap-b { 0%, 58% { opacity: 0; } 64%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  .bm-wide { max-width: 912px; margin: 0 auto; }
+  @media (prefers-reduced-motion: reduce) { .bm-scroll, .bm-pan, .bm-cloud, .bm-sparkles, .bm-swap { animation: none !important; } .bm-swap.b { opacity: 0; } }
+  .cs-m .mo-rows { gap: 40px; }
+  .cs-m .mo-row { grid-template-columns: 1fr !important; gap: 16px; }
+  .cs-m .mo-row.flip .mo-text { order: 0; }
+  /* Designathon illustration system: clouds, stars, tracks */
+  .ill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; font-family: Inter, system-ui, sans-serif; }
+  .ill-card { margin: 0; }
+  .ill-tile { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(165deg, #354F99 0%, #5a78c4 55%, #A6CDF6 100%); }
+  .ill-tile img { display: block; }
+  .ill-cloud { width: 84%; animation: ill-drift 7s ease-in-out infinite alternate; }
+  .ill-starfield { position: absolute; inset: 0; }
+  .ill-stars { position: absolute; filter: drop-shadow(0 0 6px rgba(255,255,255,.55)); animation: ill-twinkle 2.6s ease-in-out infinite; }
+  .ill-stars.s1 { width: 150%; max-width: none; left: -8%; top: 16%; }
+  .ill-stars.s2 { width: 110%; max-width: none; left: -30%; top: 46%; animation-delay: -.9s; }
+  .ill-stars.s3 { width: 130%; max-width: none; left: -2%; top: 72%; animation-delay: -1.7s; }
+  .ill-track { width: 86%; animation: ill-float 4.5s ease-in-out infinite alternate; }
+  @keyframes ill-drift { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+  @keyframes ill-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+  @keyframes ill-float { from { transform: translateY(4%) rotate(-1deg); } to { transform: translateY(-4%) rotate(1deg); } }
+  @media (prefers-reduced-motion: reduce) { .ill-cloud, .ill-stars, .ill-track { animation: none; } }
+  .ill-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+  .ill-card figcaption b { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+  .ill-card figcaption span { font-size: 13px; color: #6b7280; }
+  .cs-m .ill-grid { grid-template-columns: 1fr !important; }
   /* Designathon competitive analysis cards */
   .ca-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; padding-top: 24px; }
   .ca-card { border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; background: #fafaf9; font-family: Inter, system-ui, sans-serif; }
@@ -202,7 +261,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.bm):not(.bm *) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -312,12 +371,30 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         }
         if (kids.length < 2 || el.offsetWidth < 420) continue;
         if (cs.display.includes('flex') && cs.flexDirection === 'row')
-          rows.push({ el, wide: kids.some((k) => k.offsetWidth >= 200), icon: kids.some((k) => k.offsetWidth < 48), tiles: kids.length > 2 && kids.every((k) => k.offsetWidth >= 110 && k.offsetWidth < 200) });
+          rows.push({ el, gap: parseFloat(cs.columnGap) || 0, wide: kids.some((k) => k.offsetWidth >= 200), icon: kids.some((k) => k.offsetWidth < 48), tiles: kids.length > 2 && kids.every((k) => k.offsetWidth >= 110 && k.offsetWidth < 200) });
         else if (cs.display.includes('grid') && cs.gridTemplateColumns.split(' ').length > 1)
           grids.push({ el, small: kids.every((k) => k.offsetWidth < 240) });
       }
       figs.forEach((f) => { f.el.classList.add('cs-fig'); f.el.style.width = f.w + 'px'; f.el.style.height = f.h + 'px'; });
       rows.forEach((r) => r.el.classList.add(r.icon ? 'cs-row' : r.wide ? 'cs-col' : 'cs-wrap', ...(r.tiles ? ['cs-tiles'] : [])));
+      // when a row becomes a column, keep its spacing so cards never touch
+      rows.forEach((r) => { if (!r.icon) r.el.style.setProperty('row-gap', Math.max(12, Math.min(r.gap, 24)) + 'px', 'important'); });
+      // colour chips and other empty boxes keep their designed height
+      // icon boxes whose picture is absolutely positioned keep their designed size
+      for (const el of all) {
+        if (figs.some((f) => f.el.contains(el)) || el.textContent.trim() || !el.children.length) continue;
+        if (![...el.children].every((k) => getComputedStyle(k).position === 'absolute')) continue;
+        const w = el.offsetWidth, h = el.offsetHeight;
+        if (!h) continue;
+        el.style.setProperty('min-height', h + 'px', 'important');
+        if (w < 200) { el.style.setProperty('width', w + 'px', 'important'); el.style.setProperty('flex', 'none', 'important'); }
+      }
+      for (const el of all) {
+        if (figs.some((f) => f.el.contains(el)) || el.children.length || el.textContent.trim()) continue;
+        const cs = getComputedStyle(el), h = el.offsetHeight;
+        const painted = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0;
+        if (painted && h >= 4 && h <= 240) el.style.setProperty('min-height', h + 'px', 'important');
+      }
       grids.forEach((g) => g.el.classList.add(g.small ? 'cs-g2' : 'cs-g1'));
       stacks.forEach((s) => {
         s.el.classList.add('cs-stack');
@@ -346,8 +423,9 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         f.el.style.transform = ''; f.el.style.marginRight = ''; f.el.style.marginBottom = '';
         const p = f.el.parentElement, cs = getComputedStyle(p);
         const avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        const s = Math.min(1, avail / f.w);
-        if (s < 1) {
+        const pic = !f.el.textContent.trim() && f.el.querySelector('img') && f.w > avail * 0.55;
+        const s = pic ? avail / f.w : Math.min(1, avail / f.w);
+        if (Math.abs(s - 1) > 0.01) {
           f.el.style.transform = `scale(${s})`;
           f.el.style.marginRight = `${-f.w * (1 - s)}px`;
           f.el.style.marginBottom = `${-f.h * (1 - s)}px`;
@@ -375,4 +453,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     if (document.fonts) document.fonts.ready.then(apply);
     new ResizeObserver(() => { if (!mobile) apply(); }).observe(page);
   }
+
+  // browser mockups: scroll animations need the window height
+  document.querySelectorAll('.bm-port').forEach((p) => {
+    const set = () => p.style.setProperty('--vh', p.clientHeight + 'px');
+    set();
+    new ResizeObserver(set).observe(p);
+  });
 </script>
