@@ -10,7 +10,7 @@ const links = [
 <header class="nav" data-nav>
   <div class="container nav__inner">
     <a href="/" class="nav__logo" aria-label="Amy Zhou, home">
-      <img src="/images/logo-az.png" alt="" width="40" height="40" />
+      <span class="nav__mark" aria-hidden="true"></span>
     </a>
     <nav aria-label="Main">
       <ul class="nav__links">
@@ -46,7 +46,16 @@ const links = [
     justify-content: space-between;
     height: 84px;
   }
-  .nav__logo img { width: 40px; height: 40px; }
+  .nav__logo { display: flex; align-items: center; }
+  /* the logo PNG used as a mask, so it takes the mulberry accent */
+  .nav__mark {
+    display: block;
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    -webkit-mask: url('/images/logo-az.png') center / contain no-repeat;
+    mask: url('/images/logo-az.png') center / contain no-repeat;
+  }
   .nav__links {
     display: flex;
     gap: clamp(20px, 3vw, 32px);

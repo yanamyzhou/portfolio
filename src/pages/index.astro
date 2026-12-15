@@ -5,9 +5,15 @@ import { projects } from '../site.js';
 ---
 <Base current="work">
   <section class="container hero">
-    <h1 class="hero__name reveal">amy zhou</h1>
-    <p class="hero__intro reveal" style="transition-delay: 80ms">
-      I design products that make everyday experiences a little easier. <br />
+    <h1 class="hero__line reveal">
+      <span class="hero__name">amy zhou</span>
+      <span class="glyph glyph--bow" aria-hidden="true">୨ৎ˚⋆</span>
+      is a <em>product designer</em> making
+      <span class="glyph glyph--sm" aria-hidden="true">ᢉ𐭩</span><br />
+      everyday experiences <em class="nowrap">a little easier</em>
+      <span class="glyph glyph--bunny" aria-hidden="true">𐔌՞ ܸ.ˬ.ܸ՞𐦯</span>
+    </h1>
+    <p class="hero__prev reveal" style="transition-delay: 80ms">
       Previously at <strong>JPMorganChase</strong>, <strong>Design at UCI</strong>, and <strong>Figma Campus Leader</strong>
     </p>
   </section>
@@ -28,22 +34,44 @@ import { projects } from '../site.js';
 </Base>
 
 <style>
-  .hero { padding-top: clamp(56px, 9vw, 104px); }
-  .hero__name {
-    font-size: var(--fs-display);
-    font-weight: 500;
-    letter-spacing: var(--tracking-display);
-    line-height: 1;
-    color: var(--text-strong);
+  .hero {
+    padding-top: clamp(48px, 8vw, 112px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4vw, 48px);
   }
-  .hero__intro {
-    margin-top: var(--s-32);
+  /* one big left-aligned sentence: soft rose, with mulberry on what matters */
+  .hero__line {
+    font-size: clamp(30px, 3.5vw, 50px);
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+    color: var(--rose-ink);
+  }
+  .hero__name, .hero__line em, .hero__prev strong { color: var(--accent); }
+  .hero__line em { font-style: italic; }
+  .nowrap { white-space: nowrap; }
+  .glyph {
+    display: inline-block;
+    color: var(--rose-glyph);
+    font-style: normal;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    margin: 0 0.1em;
+    position: relative;
+    top: -0.1em;
+  }
+  .glyph--bow, .glyph--sm { font-size: 0.62em; }
+  .glyph--bunny { font-size: 0.72em; top: -0.2em; }
+  .hero__prev {
+    padding-bottom: var(--s-24);
+    border-bottom: 1px solid var(--rose-line);
     font-size: var(--type-lead);
     line-height: var(--lh-body);
-    color: var(--text-soft);
-    max-width: 640px;
+    color: var(--rose-text);
   }
-  .hero__intro strong { font-weight: 400; color: var(--text-strong); }
+  .hero__prev strong { font-weight: 500; }
 
   .work { padding-block: var(--s-56) var(--s-120); }
 
@@ -89,6 +117,6 @@ import { projects } from '../site.js';
   }
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; gap: var(--s-40); }
-    .hero__intro br { display: none; }
+    .hero__line br { display: none; }
   }
 </style>
