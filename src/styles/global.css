@@ -98,7 +98,7 @@ h1, h2, h3, p { margin: 0; }
 .cursor { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
-  html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
 
   .cursor {
     display: block;
@@ -119,9 +119,11 @@ h1, h2, h3, p { margin: 0; }
     margin: -6px 0 0 -6px;
     border-radius: 50%;
     background: var(--accent);
-    transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
+    /* Shrinking back waits a beat, so crossing the gap between two links doesn't flicker */
+    transition: transform 0.2s var(--ease-out) 0.08s, opacity 0.2s ease;
   }
-  .cursor.is-link .cursor__dot { transform: scale(1.6); }
+  /* One hover state, everywhere: 12px dot grows to 20px over anything clickable */
+  .cursor.is-link .cursor__dot { transform: scale(1.667); transition-delay: 0s; }
 
   .cursor__pill {
     position: absolute;

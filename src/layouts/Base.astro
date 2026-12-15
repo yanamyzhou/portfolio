@@ -61,6 +61,8 @@ const {
       // Custom cursor: mulberry dot, becomes "view project" pill over project cards
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const cursor = document.querySelector('.cursor');
+      // Everything you can click gets the same hover state, nothing else changes the dot
+      const CLICKABLE = 'a[href], button, [role="button"], label[for], summary, select, input[type="checkbox"], input[type="radio"], input[type="submit"]';
       if (fine && cursor) {
         document.documentElement.classList.add('has-cursor');
         let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
@@ -70,7 +72,7 @@ const {
           cursor.classList.add('is-active');
           const t = e.target instanceof Element ? e.target : null;
           cursor.classList.toggle('is-project', !!t?.closest('[data-cursor="project"]'));
-          cursor.classList.toggle('is-link', !!t?.closest('a, button') && !t?.closest('[data-cursor="project"]'));
+          cursor.classList.toggle('is-link', !!t?.closest(CLICKABLE) && !t?.closest('[data-cursor="project"]'));
         });
         document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
         const loop = () => {
