@@ -3,7 +3,10 @@
    ============================================================ */
 :root {
   /* Font: swap this one line to change the whole site's typeface */
-  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, sans-serif;
+  /* Michelle-style spacing: open body text, headlines at normal spacing */
+  --tracking-body: 0.01em;
+  --tracking-display: 0;
 
   /* Color */
   --bg: #FAF9F8;               /* porcelain pearl */
