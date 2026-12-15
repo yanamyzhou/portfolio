@@ -195,6 +195,9 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   @keyframes bm-swap-a { 0%, 58% { opacity: 1; } 64%, 94% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes bm-swap-b { 0%, 58% { opacity: 0; } 64%, 94% { opacity: 1; } 100% { opacity: 0; } }
   .bm-wide { max-width: 912px; margin: 0 auto; }
+  .bm-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+  .bm-trio .bm-view { box-shadow: 0 10px 24px rgba(53, 79, 153, .12); }
+  .cs-m .bm-trio { grid-template-columns: 1fr; gap: 14px; }
   @media (prefers-reduced-motion: reduce) { .bm-scroll, .bm-pan, .bm-cloud, .bm-sparkles, .bm-swap { animation: none !important; } .bm-swap.b { opacity: 0; } }
   .cs-m .mo-rows { gap: 40px; }
   .cs-m .mo-row { grid-template-columns: 1fr !important; gap: 16px; }
@@ -206,15 +209,15 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .ill-tile img { display: block; }
   .ill-cloud { width: 84%; animation: ill-drift 7s ease-in-out infinite alternate; }
   .ill-starfield { position: absolute; inset: 0; }
-  .ill-stars { position: absolute; filter: drop-shadow(0 0 6px rgba(255,255,255,.55)); animation: ill-twinkle 2.6s ease-in-out infinite; }
-  .ill-stars.s1 { width: 150%; max-width: none; left: -8%; top: 16%; }
-  .ill-stars.s2 { width: 110%; max-width: none; left: -30%; top: 46%; animation-delay: -.9s; }
-  .ill-stars.s3 { width: 130%; max-width: none; left: -2%; top: 72%; animation-delay: -1.7s; }
+  .ill-star { position: absolute; filter: drop-shadow(0 0 10px rgba(255,255,255,.6)); animation: ill-twinkle 2.8s ease-in-out infinite; }
+  .ill-star.s1 { width: 30%; left: 14%; top: 22%; }
+  .ill-star.s2 { width: 19%; left: 60%; top: 14%; animation-delay: -1s; }
+  .ill-star.s3 { width: 17%; left: 62%; top: 58%; animation-delay: -1.9s; }
   .ill-track { width: 86%; animation: ill-float 4.5s ease-in-out infinite alternate; }
   @keyframes ill-drift { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
   @keyframes ill-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
   @keyframes ill-float { from { transform: translateY(4%) rotate(-1deg); } to { transform: translateY(-4%) rotate(1deg); } }
-  @media (prefers-reduced-motion: reduce) { .ill-cloud, .ill-stars, .ill-track { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .ill-cloud, .ill-star, .ill-track { animation: none; } }
   .ill-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
   .ill-card figcaption b { font-size: 15px; font-weight: 500; color: #1a1a1a; }
   .ill-card figcaption span { font-size: 13px; color: #6b7280; }
@@ -261,7 +264,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.bm):not(.bm *) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.bm):not(.bm *):not(.bm-trio) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -278,6 +281,21 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-m .cs-main [class*="ml-["]:not(.cs-fig *) { margin-left: 0 !important; }
   .cs-m .cs-col { flex-direction: column !important; align-items: stretch !important; }
   .cs-m .cs-main .cs-unpin { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; translate: none !important; }
+  /* phones: same 2-up metric cards in every case study (an odd last card spans the row) */
+  .cs-m .cs-main .cs-stats.cs-stats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .cs-m .cs-main .cs-stats.cs-stats > * { width: auto !important; grid-column: auto !important; grid-row: auto !important; margin: 0 !important; }
+  .cs-m .cs-main .cs-stats.cs-stats > :last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+  /* phones: final palette stays one line like the other options */
+  .cs-m .cs-main .pal-row.pal-row { --chip: 36px; flex-wrap: nowrap !important; gap: 8px !important; }
+  .cs-m .cs-main .pal-row.pal-row > * { flex: 1 1 0 !important; min-width: 0 !important; padding: 0 !important; }
+  .cs-m .pal-row span { font-size: 9px !important; line-height: 13px !important; overflow-wrap: anywhere; }
+  /* phones: channel title and its pill share one line */
+  .cs-m .cs-main .title-pill.title-pill { flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; }
+  .cs-m .cs-main .title-pill.title-pill > * { flex: 0 1 auto !important; }
+  .cs-m .cs-main .tp-pill.tp-pill { width: auto !important; flex: none !important; }
+  /* phones: text blocks may shrink next to an icon; grids size rows to content */
+  .cs-m .cs-main .shrink-0:not(.cs-fig *):not(.cs-fig):not(.cs-mark):not([class*="size-["]) { flex-shrink: 1 !important; }
+  .cs-m .cs-g1, .cs-m .cs-g2 { grid-template-rows: none !important; grid-auto-rows: auto !important; }
   .cs-m .cs-col > *, .cs-m .cs-stack > * { flex: 0 0 auto !important; }
   .cs-m .cs-wrap { flex-wrap: wrap !important; }
   .cs-m .cs-row { flex-wrap: nowrap !important; }
@@ -380,6 +398,16 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
       // when a row becomes a column, keep its spacing so cards never touch
       rows.forEach((r) => { if (!r.icon) r.el.style.setProperty('row-gap', Math.max(12, Math.min(r.gap, 24)) + 'px', 'important'); });
       // colour chips and other empty boxes keep their designed height
+      // fixed-size boxes (Figma size-[N]) keep their size so icons line up
+      for (const el of all) {
+        if (figs.some((f) => f.el.contains(el)) || (el.getAttribute('style') || '').includes('--pp')) continue;
+        if (![...el.classList].some((k) => k.startsWith('size-['))) continue;
+        const w = el.offsetWidth, h = el.offsetHeight;
+        if (!w || w > 120) continue;
+        el.style.setProperty('width', w + 'px', 'important');
+        el.style.setProperty('height', h + 'px', 'important');
+        el.style.setProperty('flex', 'none', 'important');
+      }
       // icon boxes whose picture is absolutely positioned keep their designed size
       for (const el of all) {
         if (figs.some((f) => f.el.contains(el)) || el.textContent.trim() || !el.children.length) continue;
@@ -393,6 +421,9 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         if (figs.some((f) => f.el.contains(el)) || el.children.length || el.textContent.trim()) continue;
         const cs = getComputedStyle(el), h = el.offsetHeight;
         const painted = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0;
+        if (el.closest('.pal-row')) continue;
+        // thin vertical dividers between desktop columns make no sense once the columns stack
+        if (painted && el.offsetWidth <= 2 && h > 20) { el.style.setProperty('display', 'none', 'important'); continue; }
         if (painted && h >= 4 && h <= 240) el.style.setProperty('min-height', h + 'px', 'important');
       }
       grids.forEach((g) => g.el.classList.add(g.small ? 'cs-g2' : 'cs-g1'));
