@@ -41,3 +41,9 @@ Rules
 - Text colors: strong `#1A1A1A`, body `#4A4A4A`, muted `#6B7280`. Case study eyebrows use their project color.
 - Mockup UI drawn inside case studies (phones, browser frames) keeps its own small sizes; this system covers the page text around it.
 - Tokens live in `tokens.css` (`--type-*`, `--lh-*`, `--tracking-*`); classes live in `global.css`.
+
+## Hero and About headline (soft rose family)
+
+- Homepage hero: one big left-aligned sentence, `clamp(30px, 3.5vw, 50px)`, weight 400, line-height 1.25, in `--rose-ink`. Name, "product designer" and "a little easier" are mulberry (`--accent`); the two phrases are italic, the name is upright. Glyphs (bow, bunny) are `aria-hidden` and use `--rose-glyph`.
+- "Previously at" row: 18px lead size in `--rose-text`, names in mulberry weight 500, hairline `--rose-line` underneath.
+- About headline: "Hi, I'm Amy" 32px weight 400 with `--rose-gradient`; "The other side of me" 24px, same gradient. The line "Beyond Figma frames and user journeys" is sentence case 16px in `--rose-text`. This is the only sentence-case eyebrow; case study eyebrows stay uppercase.

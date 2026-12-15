@@ -16,6 +16,12 @@
   --text-muted: #6B7280;       /* card one-liners, footer text, logo */
   --text-soft: #6B7280;        /* nav links, hero intro (per Figma note) */
   --accent: #733559;           /* mulberry: active nav, cursor dot */
+  /* soft rose family for the hero and About headline (gradient runs mulberry to rose) */
+  --rose-ink: #B98AA2;         /* hero sentence */
+  --rose-text: #A08896;        /* quiet lines under or beside headlines */
+  --rose-glyph: #C9A3B6;       /* bows, bunny, little glyphs */
+  --rose-line: #E9D9DF;        /* hairline dividers */
+  --rose-gradient: linear-gradient(100deg, #733559 0%, #9C6A86 45%, #B07C97 100%);
   --line: #E5E7EB;
   --pearl: rgba(255, 255, 255, 0.78);
 
