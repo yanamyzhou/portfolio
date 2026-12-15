@@ -155,6 +155,40 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-mock { width: 100%; box-sizing: border-box; padding: 40px 0 0; height: 354px; overflow: hidden; border-radius: 10px; background: linear-gradient(160deg, #d9efe4 0%, #c3e3d6 55%, #a9d4c4 100%); }
   .cs-mock-row { display: flex; justify-content: center; align-items: flex-start; gap: 44px; }
 
+  .hmw { width: 100%; box-sizing: border-box; padding: 40px 44px; border-radius: 10px; background: #f4f1ff; color: #3b2a8c; font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 1.55; }
+  .crit { line-height: 1.4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 4px; font-family: Inter, system-ui, sans-serif; }
+  .crit span { display: block; font-size: 13px; color: #8a8f98; }
+  .crit b { display: block; margin: 4px 0 6px; font-size: 17px; font-weight: 500; color: #1a1a1a; }
+  .crit p { margin: 0; font-size: 15px; line-height: 1.5; color: #7a7f88; font-weight: 400; }
+  /* Designathon competitive analysis cards */
+  .ca-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; padding-top: 24px; }
+  .ca-card { border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; background: #fafaf9; font-family: Inter, system-ui, sans-serif; }
+  .ca-img { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border-bottom: 1px solid #eee; }
+  .ca-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .ca-body { padding: 20px 18px 22px; display: flex; flex-direction: column; }
+  .ca-body b { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+  .ca-tag { font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .ca-lab { margin-top: 16px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; }
+  .ca-pink { color: #ec7ba4; }
+  .ca-body p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #2b2b2b; }
+  /* Designathon typography options (font samples exported from Figma as vectors) */
+  .ty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+  .ty-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px 18px 18px; background: #fff; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; }
+  .ty-opt { font-size: 11px; line-height: 16px; color: #8a8f98; }
+  .ty-name { margin-top: 10px; font-size: 13px; line-height: 20px; font-weight: 600; color: #1a1a1a; }
+  .ty-sample { display: block; height: auto; max-width: 100%; margin: 16px 0 18px; }
+  .ty-cap { align-self: stretch; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 11px; line-height: 16px; color: #8a8f98; }
+  .ty-win { width: 100%; margin-top: 12px; padding: 26px 26px 22px; }
+  .ty-big { width: 490px; margin: 14px 0 20px; }
+  .ty-desc { margin: 0; max-width: 862px; font-size: 12px; line-height: 20px; color: #4a4a4a; }
+  .ty-hier { align-self: stretch; margin-top: 22px; padding-top: 22px; border-top: 1px solid #e5e7eb; }
+  .ty-aa { display: flex; align-items: flex-end; gap: 60px; margin-top: 12px; }
+  .ty-aa div { display: flex; flex-direction: column; gap: 6px; }
+  .ty-aa b { color: #141420; line-height: 1; }
+  .ty-aa small { font-size: 10px; color: #8a8f98; }
+  .ty-check { position: absolute; top: 0; right: 0; line-height: 0; }
+  .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
+
   /* rebuilt outcome / learnings / photos */
   .cs-outcome { width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(120deg, #fffbe6 0%, #fdeff4 45%, #e4eeff 100%); font: 400 30px/1.6 Inter, system-ui, sans-serif; color: #3d3d44; margin: 0; }
   .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: #ec7ba4; color: #fff; font-weight: 500; font-size: .92em; }
@@ -165,6 +199,49 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; width: 100%; }
   .cs-photos span { display: block; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #f3f3f3; }
   .cs-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* ---------- phones ---------- */
+  .cs-fig { transform-origin: top left; flex: none !important; }
+  .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win) {
+    width: auto !important; min-width: 0 !important; max-width: 100% !important;
+    height: auto !important; min-height: 0 !important; white-space: normal !important;
+  }
+  .cs-m .cs-main .flex-col:not(.cs-fig):not(.cs-fig *):not(.cs-phone *) { align-items: stretch !important; }
+  .cs-m .cs-tiles > * { flex: 1 1 96px !important; }
+  .cs-m .cs-tiles p { text-align: center; translate: none !important; left: auto !important; }
+  .cs-m .cs-main .cs-tiles [class*="size-[96px]"] { width: 84px !important; height: 84px !important; align-self: center; }
+  .cs-m .ty-big { width: 100% !important; height: auto !important; }
+  .cs-m .cs-main .cs-anchor { position: absolute !important; }
+  .cs-m .cs-main p, .cs-m .cs-main span { overflow-wrap: break-word; }
+  .cs-m .cs-stack { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
+  .cs-m .cs-main [class*="grid-cols-[max-content]"]:not(.cs-fig *) { grid-template-columns: minmax(0, 1fr) !important; display: grid; }
+  .cs-m .cs-main [class*="ml-["]:not(.cs-fig *) { margin-left: 0 !important; }
+  .cs-m .cs-col { flex-direction: column !important; align-items: stretch !important; }
+  .cs-m .cs-col > *, .cs-m .cs-stack > * { flex: 0 0 auto !important; }
+  .cs-m .cs-wrap { flex-wrap: wrap !important; }
+  .cs-m .cs-row { flex-wrap: nowrap !important; }
+  .cs-m .cs-row > * { flex-shrink: 1 !important; }
+  .cs-m .cs-phone { align-self: center; }
+  .cs-m .cs-next-card { width: 100%; }
+  .cs-m .cs-g1 { grid-template-columns: 1fr !important; }
+  .cs-m .cs-g1 > *, .cs-m .cs-g2 > * { grid-column: auto !important; grid-row: auto !important; }
+  .cs-m .cs-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .cs-m .cs-main img:not(.cs-fig img):not(.cs-phone img):not(.cs-photos img):not(.ca-img img) { height: auto !important; }
+  .cs-m .ty-grid, .cs-m .ca-grid, .cs-m .crit, .cs-m .cs-learn { grid-template-columns: 1fr !important; gap: 16px; }
+  .cs-m .cs-learn { gap: 28px; }
+  .cs-m .cs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cs-m .cs-outcome { font-size: 19px; padding: 24px 22px; border-radius: 16px; }
+  .cs-m .hmw { font-size: 18px; padding: 24px 22px; }
+  .cs-m .ty-win { padding: 22px 18px; }
+  .cs-m .ty-aa { gap: 24px; flex-wrap: wrap; }
+  .cs-m .cs-main .cs-mock, .cs-m .cs-main .cs-photos, .cs-m .cs-main .ca-grid, .cs-m .cs-main .ty-grid, .cs-m .cs-main .crit, .cs-m .cs-main .cs-learn, .cs-m .cs-main .cs-outcome, .cs-m .cs-main .hmw, .cs-m .cs-main .ty-win { width: 100% !important; align-self: stretch; box-sizing: border-box; }
+  .cs-m .cs-mock { height: auto !important; padding: 26px 0 0 !important; }
+  .cs-m .cs-mock-row { gap: 12px; }
+  .cs-m .cs-mock .cs-phone { --pw: 92px !important; margin-top: 0 !important; }
+  .cs-m .cs-mock .cs-phone:nth-child(2n+1) { margin-top: 24px !important; }
+  .cs-m .cs-next { padding-left: 20px !important; padding-right: 20px !important; }
+  .cs-m .cs-next { padding-top: 56px !important; padding-bottom: 64px !important; }
+  .cs-m .cs-next-grid { flex-direction: column; gap: 28px; align-items: center; }
 </style>
 
 <script>
@@ -184,12 +261,97 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
 </script>
 
 <script>
-  // Case study pages are laid out at 1440px. On narrower screens, scale the whole page to fit.
+  // Desktop and tablet: the page is laid out at 1440px and scaled to fit.
+  // Phones (< 760px): text reflows into one readable column; diagrams and image groups
+  // keep their designed layout and are scaled down as whole pictures.
   const fit = document.querySelector('[data-cs-fit]');
   const page = document.querySelector('[data-cs-page]');
   if (fit && page) {
-    const W = 1440;
+    const W = 1440, PHONE = 760;
+    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor';
+    let mobile = false, figs = [];
+
+    const toMobile = () => {
+      mobile = true;
+      page.style.transform = ''; page.style.margin = ''; fit.style.height = '';
+      const root = page.querySelector('.cs-main');
+      const all = [...root.querySelectorAll('*')].filter((el) => !el.closest(OWN));
+      const set = new Set();
+      for (const el of all) {
+        const cs = getComputedStyle(el);
+        if (cs.position === 'absolute' && el.textContent.trim()) {
+          const op = el.offsetParent;
+          if (op && op !== root && root.contains(op) && !op.closest(OWN)) set.add(op);
+        }
+      }
+      for (const el of all) {
+        if (el.querySelector(OWN)) continue;
+        if (el.offsetWidth >= 120 && el.offsetHeight >= 40 && !el.textContent.trim() &&
+            (el.matches('img, svg') || el.querySelector('img, svg, .slotimg'))) set.add(el);
+      }
+      figs = [...set].filter((f) => ![...set].some((g) => g !== f && g.contains(f)))
+        .map((el) => ({ el, w: el.offsetWidth, h: el.offsetHeight }));
+      // rows and grids, judged by their desktop layout
+      const rows = [], grids = [], stacks = [];
+      for (const el of all) {
+        if (figs.some((f) => f.el.contains(el))) continue;
+        const cs = getComputedStyle(el), kids = [...el.children].filter((k) => k.offsetWidth > 0);
+        // Figma stacks several items in one grid cell and places them with margins: turn into a column
+        if (cs.display.includes('grid') && kids.length >= 2 &&
+            kids.every((k) => getComputedStyle(k).gridRowStart === getComputedStyle(kids[0]).gridRowStart &&
+                              getComputedStyle(k).gridColumnStart === getComputedStyle(kids[0]).gridColumnStart)) {
+          const r = kids.map((k) => ({ k, top: k.offsetTop, left: k.offsetLeft, h: k.offsetHeight }))
+            .sort((a, b) => a.top - b.top || a.left - b.left);
+          stacks.push({ el, r });
+          continue;
+        }
+        if (kids.length < 2 || el.offsetWidth < 420) continue;
+        if (cs.display.includes('flex') && cs.flexDirection === 'row')
+          rows.push({ el, wide: kids.some((k) => k.offsetWidth >= 200), icon: kids.some((k) => k.offsetWidth < 48), tiles: kids.length > 2 && kids.every((k) => k.offsetWidth >= 110 && k.offsetWidth < 200) });
+        else if (cs.display.includes('grid') && cs.gridTemplateColumns.split(' ').length > 1)
+          grids.push({ el, small: kids.every((k) => k.offsetWidth < 240) });
+      }
+      figs.forEach((f) => { f.el.classList.add('cs-fig'); f.el.style.width = f.w + 'px'; f.el.style.height = f.h + 'px'; });
+      rows.forEach((r) => r.el.classList.add(r.icon ? 'cs-row' : r.wide ? 'cs-col' : 'cs-wrap', ...(r.tiles ? ['cs-tiles'] : [])));
+      grids.forEach((g) => g.el.classList.add(g.small ? 'cs-g2' : 'cs-g1'));
+      stacks.forEach((s) => {
+        s.el.classList.add('cs-stack');
+        s.r.forEach((it, i) => {
+          const gap = i ? it.top - (s.r[i - 1].top + s.r[i - 1].h) : 0;
+          it.k.style.setProperty('margin-top', Math.max(i ? 14 : 0, Math.min(gap, 48)) + 'px', 'important');
+          it.k.style.setProperty('margin-left', '0', 'important');
+        });
+      });
+      // tighten big desktop spacing for a phone
+      for (const el of all) {
+        if (figs.some((f) => f.el.contains(el))) continue;
+        const cs = getComputedStyle(el);
+        for (const k of ['paddingTop', 'paddingBottom', 'rowGap']) {
+          const v = parseFloat(cs[k]);
+          if (v > 36) el.style.setProperty(k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase()), Math.max(28, Math.round(v * 0.45)) + 'px', 'important');
+        }
+        const pl = parseFloat(cs.paddingLeft);
+        if (pl > 32 && el.offsetWidth > 600) { el.style.setProperty('padding-left', '22px', 'important'); el.style.setProperty('padding-right', '22px', 'important'); }
+      }
+      fit.classList.add('cs-m');
+      scaleFigs();
+    };
+    const scaleFigs = () => {
+      for (const f of figs) {
+        f.el.style.transform = ''; f.el.style.marginRight = ''; f.el.style.marginBottom = '';
+        const p = f.el.parentElement, cs = getComputedStyle(p);
+        const avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        const s = Math.min(1, avail / f.w);
+        if (s < 1) {
+          f.el.style.transform = `scale(${s})`;
+          f.el.style.marginRight = `${-f.w * (1 - s)}px`;
+          f.el.style.marginBottom = `${-f.h * (1 - s)}px`;
+        }
+      }
+    };
     const apply = () => {
+      if (mobile) { scaleFigs(); return; }
+      if (fit.clientWidth < PHONE) { toMobile(); return; }
       const s = Math.min(1, fit.clientWidth / W);
       if (s < 1) {
         page.style.transform = `scale(${s})`;
@@ -201,10 +363,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         fit.style.height = '';
       }
     };
-    apply();
+    const start = () => apply();
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    if (fit.clientWidth >= PHONE) apply();
     window.addEventListener('resize', apply);
-    window.addEventListener('load', apply);
     if (document.fonts) document.fonts.ready.then(apply);
-    new ResizeObserver(apply).observe(page);
+    new ResizeObserver(() => { if (!mobile) apply(); }).observe(page);
   }
 </script>

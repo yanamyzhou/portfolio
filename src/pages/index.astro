@@ -15,6 +15,14 @@ import { projects } from '../site.js';
   <section class="container work" aria-label="Selected work">
     <div class="grid">
       {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+      <div class="soon reveal" aria-label="New case study coming soon">
+        <div class="soon__media">
+          <span class="soon__sheen" aria-hidden="true"></span>
+          <span class="soon__pill">Coming soon</span>
+        </div>
+        <h2 class="soon__title">New case study</h2>
+        <p class="soon__blurb">In the works. Check back soon.</p>
+      </div>
     </div>
   </section>
 </Base>
@@ -38,6 +46,42 @@ import { projects } from '../site.js';
   .hero__intro strong { font-weight: 400; color: var(--text-strong); }
 
   .work { padding-block: var(--s-56) var(--s-120); }
+
+  /* coming soon card: same footprint as a project card, not clickable */
+  .soon { display: block; cursor: default; }
+  .soon__media {
+    position: relative;
+    aspect-ratio: 624 / 384;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(60% 70% at 20% 25%, #fde3ee 0%, transparent 70%),
+      radial-gradient(55% 65% at 80% 30%, #e6e4ff 0%, transparent 70%),
+      radial-gradient(70% 80% at 55% 95%, #fff3dc 0%, transparent 70%),
+      #faf7fb;
+  }
+  .soon__sheen {
+    position: absolute; inset: -40%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.65) 50%, transparent 60%);
+    animation: soon-sheen 5.5s ease-in-out infinite;
+  }
+  @keyframes soon-sheen { 0% { transform: translateX(-35%); } 60%, 100% { transform: translateX(35%); } }
+  @media (prefers-reduced-motion: reduce) { .soon__sheen { animation: none; } }
+  .soon__pill {
+    position: relative;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(124, 42, 84, .14);
+    color: var(--accent);
+    font-size: var(--fs-16);
+    letter-spacing: .01em;
+    box-shadow: 0 8px 24px rgba(124, 42, 84, .08);
+  }
+  .soon__title { margin-top: var(--s-24); font-size: var(--fs-20); font-weight: 400; letter-spacing: -0.01em; color: var(--text-strong); }
+  .soon__blurb { margin-top: var(--s-4); font-size: var(--fs-16); color: var(--text-muted); }
   .grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

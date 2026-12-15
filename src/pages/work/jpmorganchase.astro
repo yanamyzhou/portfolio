@@ -2,11 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
 import '../../styles/case-studies/jpmorganchase.css';
+
+const toc = [
+  ['Overview', null],
+  ['Impact', 'MY IMPACT'],
+  ['Context', 'THE CHALLENGE'],
+  ['Workflow', 'MAPPING THE WORKFLOW'],
+  ['Iterations', 'DESIGN ITERATIONS'],
+  ['Final Design', 'FINAL EXPERIENCE'],
+  ['Outcome', 'OUTCOME'],
+  ['What I Learned', 'REFLECTION'],
+];
 ---
 <Base
   current="work"
   title="JPMorganChase Commercial Loan Portal · Amy Zhou"
   description="Designing a unified loan repricing workflow for commercial banking."
 >
-  <CaseStudy slug="jpmorganchase" />
+  <CaseStudy slug="jpmorganchase" toc={toc} />
 </Base>
