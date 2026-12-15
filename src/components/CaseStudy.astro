@@ -137,6 +137,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* ---------- Spacing system (see src/styles/TYPOGRAPHY.md) ---------- */
   .cs-page p[id^="sec-"] { text-transform: uppercase; }
   .cs-gap { display: block; height: var(--space-paragraph); }
+  /* Nav and footer line up with the case study column (912px at full size) */
+  body:has([data-cs-page]) .nav__inner, body:has([data-cs-page]) .footer__inner { max-width: calc(var(--cs-w, 912px) + var(--gutter) * 2); }
+  /* Readable line length: long paragraphs stop at about 80 characters */
+  .cs-page p[class*="w-[912px]"]:not(.cs-mock *):not(.cs-phone *), .cs-page div[class*="w-[912px]"][class*="whitespace-pre-wrap"] { max-width: 720px; }
   /* Index numbers: one style everywhere (Figma: 14px, #8B92A0) */
   .cs-page .cs-num, .mo-text span, .cs-learn .n, .crit span { font-size: var(--type-small) !important; line-height: 16px !important; font-weight: 400 !important; color: var(--text-index) !important; letter-spacing: var(--tracking-body) !important; }
   .cs-page {
@@ -154,13 +158,13 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   [id^='sec-'] { scroll-margin-top: 130px; }
 
   /* sticky section tabs, sit in the left margin of the 1440px layout */
-  .cs-toc { position: absolute; left: min(0px, calc((1440px - 100vw) / 2 + 8px)); top: 0; bottom: 0; width: 250px; pointer-events: none; z-index: 5; }
+  .cs-toc { position: absolute; left: var(--rail-x, 8px); top: 0; bottom: 0; width: 250px; pointer-events: none; z-index: 5; }
   .cs-toc-inner { position: sticky; top: 130px; padding-left: 34px; white-space: nowrap; pointer-events: auto; font-family: var(--font-sans); }
-  .cs-back { display: inline-block; font-size: var(--type-body); color: #6b7280; text-decoration: none; margin-bottom: 40px; }
+  .cs-back { display: inline-block; font-size: var(--type-small); color: #6b7280; text-decoration: none; margin-bottom: 40px; }
   .cs-back:hover { color: #111; }
   .cs-toc ol { list-style: none; margin: 0; padding: 0; width: 160px; }
-  .cs-toc li { margin: 0 0 14px; }
-  .cs-toc a[data-toc] { position: relative; display: block; font-size: var(--type-body); line-height: 1.35; color: #9a9aa3; text-decoration: none; transition: color .2s; }
+  .cs-toc li { margin: 0 0 12px; }
+  .cs-toc a[data-toc] { position: relative; display: block; font-size: var(--type-small); line-height: 1.35; color: #9a9aa3; text-decoration: none; transition: color .2s; }
   .cs-toc a[data-toc]:hover { color: #444; }
   .cs-toc a[data-toc].is-active { color: #111; font-weight: 500; }
   .cs-toc a[data-toc].is-active::before { content: '\2731'; position: absolute; left: -18px; top: 0; font-size: 12px; color: #111; }
@@ -397,7 +401,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   if (page) {
     const css = getComputedStyle(document.documentElement);
     const px = (v, d) => parseFloat(css.getPropertyValue(v)) || d;
-    const EB_H = px('--space-eyebrow-heading', 8), H_BODY = px('--space-heading-body', 16), H_VIS = px('--space-text-visual', 32);
+    const EB_H = px('--space-eyebrow-heading', 8), H_BODY = px('--space-heading-body', 16), H_VIS = px('--space-text-visual', 32), SECTION = px('--space-section', 120);
     const sc = page.getBoundingClientRect().width / 1440 || 1;
     const R = (el) => el.getBoundingClientRect();
     const isText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.replace(/\u200b/g, '').trim());
@@ -423,6 +427,15 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
       const all = [...page.querySelectorAll('.cs-main *')];
       const h = all.find((el) => el.hasAttribute('data-cs-h') && (eb.compareDocumentPosition(el) & 4));
       if (!h || parseFloat(getComputedStyle(h).fontSize) < 20) continue;
+      // previous section > this eyebrow
+      let prev = null, pb = -Infinity;
+      for (const el of all) {
+        if (el.contains(eb) || !(el.compareDocumentPosition(eb) & 4) || el.closest('.cs-toc, .cs-anchor')) continue;
+        if (!(isText(el) || isBox(el))) continue;
+        const r = R(el); if (r.height === 0 || r.bottom > R(eb).top + 2) continue;
+        if (r.bottom > pb) { pb = r.bottom; prev = el; }
+      }
+      if (prev && prev.closest('.cs-main')) shift(branchOf(prev, eb), prev, eb, SECTION);
       // eyebrow > heading
       shift(branchOf(eb, h), eb, h, EB_H);
       // heading > whatever comes next
@@ -563,16 +576,21 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     const apply = () => {
       if (mobile) { scaleFigs(); return; }
       if (fit.clientWidth < PHONE) { toMobile(); return; }
-      const s = Math.min(1, fit.clientWidth / W);
+      // Keep text at full size down to 1360px wide by cropping the empty outer margins of the 1440 layout;
+      // only scale below that. The rail always sits 8px from the window's left edge.
+      const vw = fit.clientWidth, FIT = 1360;
+      const s = Math.min(1, vw / FIT);
       if (s < 1) {
         page.style.transform = `scale(${s})`;
-        page.style.margin = '0';
+        page.style.margin = `0 0 0 ${(vw - W * s) / 2}px`;
         fit.style.height = `${page.offsetHeight * s}px`;
       } else {
         page.style.transform = '';
         page.style.margin = '';
         fit.style.height = '';
       }
+      page.style.setProperty('--rail-x', `${(W - vw / s) / 2 + 8}px`);
+      document.documentElement.style.setProperty('--cs-w', `${912 * s}px`);
     };
     const start = () => apply();
     if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
