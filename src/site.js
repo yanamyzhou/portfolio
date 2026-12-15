@@ -16,6 +16,7 @@ export const projects = [
     alt: 'JPMorganChase Commercial Loan Portal repricing screen in a browser window',
     color: 'var(--card-jpmc)',
     layout: 'browser-raw',
+    video: '/videos/card-jpmc.mp4',
   },
   {
     slug: 'orange-county-designathon',
@@ -24,7 +25,8 @@ export const projects = [
     image: '/images/card-designathon.webp',
     alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
     color: 'var(--card-designathon)',
-    layout: 'browser',
+    layout: 'browser-raw',
+    video: '/videos/dz-walkthrough.mp4',
   },
   {
     slug: 'markit',
@@ -34,6 +36,7 @@ export const projects = [
     alt: 'Three iPhone screens from the markit grocery app',
     color: 'var(--card-markit)',
     layout: 'full',
+    video: '/videos/mk-hero.mp4',
   },
   {
     slug: 'anteater-awards',
@@ -42,6 +45,7 @@ export const projects = [
     image: '/images/card-anteater.webp',
     alt: 'UCI Anteater Awards nominations website homepage in a browser window',
     color: 'var(--card-anteater)',
-    layout: 'browser',
+    layout: 'windows',
+    video: '/videos/card-anteater.mp4',
   },
 ];
