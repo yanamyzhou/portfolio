@@ -10,7 +10,7 @@
 
   /* Color */
   --bg: #FAF9F8;               /* porcelain pearl */
-  --footer-bg: #F2EAEB;        /* blush */
+  --footer-bg: #EFE3E8;        /* soft mulberry-tinted pearl */
   --text-strong: #1A1A1A;      /* name, card titles, footer headings */
   --text-body: #4A4A4A;        /* case study body */
   --text-muted: #6B7280;       /* card one-liners, footer text, logo */
@@ -27,7 +27,7 @@
 
   /* Project card gradients (top color fades to porcelain) */
   --card-jpmc: #A8BDF4;
-  --card-designathon: #EEC3D3;
+  --card-designathon: #F5D9E4;
   --card-markit: #9BD6B1;
   --card-anteater: #A6CAEC;
 
