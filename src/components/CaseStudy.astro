@@ -61,16 +61,15 @@ html = html.replace(/<p class="[^"]*">\s*\u200b\s*<\/p>/g, '<span class="cs-gap"
 html = html.replace(/<p class="([^"]*)"([^>]*)>\s*(0[1-9])\s*<\/p>/g, '<p class="$1 cs-num"$2>$3</p>');
 
 // "Next up": the two other case studies
+const projectTitle = projects.find((p) => p.slug === slug)?.title ?? '';
 const idx = projects.findIndex((p) => p.slug === slug);
 const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p) => p.slug !== slug);
 ---
 <div class="cs-fit" data-cs-fit style={`background:${background}`}>
-  <div class="jp cs-page" data-cs-page style={`background:${background}`}>
-    <div class="cs-main">
     {tocItems.length > 0 && (
       <aside class="cs-toc" aria-label="On this page">
         <div class="cs-toc-inner">
-          <a class="cs-back" href="/">&larr; Back</a>
+          <p class="cs-back"><a href="/" class="cs-back-link">&larr; Work</a><span class="cs-back-sep">/</span><span class="cs-back-name">{projectTitle}</span></p>
           <ol>
             {tocItems.map((t) => (
               <li><a href={`#${t.id}`} data-toc={t.id}>{t.label}</a></li>
@@ -79,6 +78,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         </div>
       </aside>
     )}
+  <div class="jp cs-page" data-cs-page style={`background:${background}`}>
+    <div class="cs-main">
     <Fragment set:html={html} />
     </div>
     {next.length > 0 && (
@@ -157,17 +158,22 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-main { position: relative; }
   [id^='sec-'] { scroll-margin-top: 130px; }
 
-  /* sticky section tabs, sit in the left margin of the 1440px layout */
-  .cs-toc { position: absolute; left: var(--rail-x, 8px); top: 0; bottom: 0; width: 250px; pointer-events: none; z-index: 5; }
-  .cs-toc-inner { position: sticky; top: 130px; padding-left: 34px; white-space: nowrap; pointer-events: auto; font-family: var(--font-sans); }
-  .cs-back { display: inline-block; font-size: var(--type-small); color: #6b7280; text-decoration: none; margin-bottom: 40px; }
-  .cs-back:hover { color: #111; }
-  .cs-toc ol { list-style: none; margin: 0; padding: 0; width: 160px; }
-  .cs-toc li { margin: 0 0 12px; }
-  .cs-toc a[data-toc] { position: relative; display: block; font-size: var(--type-small); line-height: 1.35; color: #9a9aa3; text-decoration: none; transition: color .2s; }
-  .cs-toc a[data-toc]:hover { color: #444; }
-  .cs-toc a[data-toc].is-active { color: #111; font-weight: 500; }
-  .cs-toc a[data-toc].is-active::before { content: '\2731'; position: absolute; left: -18px; top: 0; font-size: 12px; color: #111; }
+  /* Side rail: pinned to the window. Breadcrumb near the top, section list centered. */
+  .cs-toc { --k: var(--cs-s, 1); position: fixed; left: 8px; top: 0; bottom: 0; width: calc((100vw - var(--cs-w, 912px)) / 2 - 16px); pointer-events: none; z-index: 5; transition: opacity .25s; }
+  .cs-toc.is-hidden { opacity: 0; visibility: hidden; }
+  .cs-toc-inner { position: absolute; inset: 0; padding-left: calc(34px * var(--k)); font-family: var(--font-sans); }
+  .cs-back { position: absolute; left: calc(34px * var(--k)); top: 112px; margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: calc(16px * var(--k)); line-height: 1.3; white-space: nowrap; pointer-events: auto; max-width: calc(100% - 34px * var(--k) - 8px); }
+  .cs-back-link, .cs-back-sep { flex: none; }
+  .cs-back-link { color: #9a9aa3; text-decoration: none; transition: color .2s; }
+  .cs-back-link:hover { color: var(--accent); }
+  .cs-back-sep { color: #cfcfd6; }
+  .cs-back-name { color: #2f2529; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .cs-toc ol { position: absolute; left: calc(34px * var(--k)); right: 8px; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; pointer-events: auto; }
+  .cs-toc li { margin: 0; }
+  .cs-toc a[data-toc] { position: relative; display: block; font-size: calc(16px * var(--k)); line-height: 1.7; color: #a8a8b0; text-decoration: none; transition: color .2s; }
+  .cs-toc a[data-toc]:hover { color: #6b5560; }
+  .cs-toc a[data-toc].is-active { color: var(--accent); }
+  .cs-toc a[data-toc].is-active::before { content: ''; position: absolute; left: -22px; top: .85em; width: 6px; height: 6px; margin-top: -3px; background: var(--accent); }
   @media (max-width: 900px) { .cs-toc { display: none; } }
 
   /* next up */
@@ -378,7 +384,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   const links = [...document.querySelectorAll('a[data-toc]')];
   if (links.length) {
     const anchors = links.map((a) => document.getElementById(a.dataset.toc)).filter(Boolean);
+    const rail = document.querySelector('.cs-toc');
+    const nextEl = document.querySelector('.cs-next');
     const onScroll = () => {
+      if (rail && nextEl) rail.classList.toggle('is-hidden', nextEl.getBoundingClientRect().top < window.innerHeight * 0.7);
       let cur = 0;
       anchors.forEach((el, i) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = i; });
       links.forEach((a, i) => a.classList.toggle('is-active', i === cur));
@@ -589,6 +598,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         page.style.margin = '';
         fit.style.height = '';
       }
+      document.documentElement.style.setProperty('--cs-s', String(s));
       page.style.setProperty('--rail-x', `${(W - vw / s) / 2 + 8}px`);
       document.documentElement.style.setProperty('--cs-w', `${912 * s}px`);
     };
