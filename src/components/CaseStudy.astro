@@ -253,10 +253,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-mock { width: 100%; box-sizing: border-box; padding: 40px 0 0; height: 354px; overflow: hidden; border-radius: 10px; background: linear-gradient(160deg, #d9efe4 0%, #c3e3d6 55%, #a9d4c4 100%); }
   .cs-mock-row { display: flex; justify-content: center; align-items: flex-start; gap: 44px; }
 
-  .hmw { position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 56px 64px; border-radius: 28px; border: 1px solid #F3DCE6; background: linear-gradient(135deg, #FFFBF2 0%, #FDEFF4 50%, #E9F0FF 100%); font-family: var(--font-sans); font-style: normal; display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 300px; }
+  .hmw { position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(135deg, #FFFBF2 0%, #FDEFF4 50%, #E9F0FF 100%); font-family: var(--font-sans); font-style: normal; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
   .hmw > * { position: relative; margin: 0; }
   .hmw .hmw-eb { font-size: var(--type-small); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: #f984a9; }
-  .hmw .hmw-t { max-width: 640px; font-size: 32px; line-height: 1.3; font-weight: 500; color: #2A2A33; }
+  .hmw .hmw-t { max-width: 600px; font-size: var(--type-statement); line-height: 1.4; font-weight: 500; color: #2A2A33; }
   .hmw .hmw-t span { color: #f984a9; }
   .hmw > img.hmw-star { position: absolute; height: auto; filter: drop-shadow(0 6px 14px rgba(238,125,155,.35)); pointer-events: none; }
   .crit { line-height: 1.4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 4px; font-family: var(--font-sans); }
@@ -406,7 +406,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
   /* rebuilt outcome / learnings / photos */
-  .cs-outcome { width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(120deg, #fffbe6 0%, #fdeff4 45%, #e4eeff 100%); font: 400 var(--type-statement)/1.6 var(--font-sans); color: #3d3d44; margin: 0; }
+  .cs-outcome { width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(135deg, #FFFBF2 0%, #FDEFF4 50%, #E9F0FF 100%); font: 500 var(--type-statement)/1.4 var(--font-sans); color: #2A2A33; margin: 0; }
   .cs-outcome.jp { background: linear-gradient(120deg, #eef7fd 0%, #e6effc 50%, #f1eefb 100%); }
   .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 1px solid #e5e7eb; box-sizing: border-box; color: #1a1a1a; font-weight: 500; font-size: .92em; }
   .cs-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; padding-bottom: 26px; box-sizing: border-box; font-family: var(--font-sans); }
@@ -467,8 +467,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-m .cs-outcome { font-size: 19px; padding: 24px 22px; border-radius: 16px; }
   .cs-m .cs-main .dz-s2 > div > div:first-child.cs-fig { aspect-ratio: 925 / 387; flex: none !important; width: 100% !important; max-width: 100% !important; height: auto !important; margin: 0 !important; transform: none !important; }
   .cs-m .cs-main .cs-stats > div > div { padding-top: 24px !important; padding-bottom: 24px !important; justify-content: flex-start !important; }
-  .cs-m .hmw { padding: 32px 24px; border-radius: 20px; }
-  .cs-m .hmw .hmw-t { font-size: 22px; max-width: none; }
+  .cs-m .hmw { padding: 28px 24px; border-radius: 16px; }
+  .cs-m .hmw .hmw-t { font-size: 19px; max-width: none; }
   .cs-m .hmw > img.hmw-star { display: none; }
   .cs-m .ty-win { padding: 22px 18px; }
   .cs-m .ty-aa { gap: 24px; flex-wrap: wrap; }
