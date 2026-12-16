@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
   <div class="container footer__inner">
     <div class="footer__intro">
       <h2 class="footer__title">Let's work together</h2>
-      <p class="footer__tagline">{site.tagline}</p>
+      <p class="footer__tagline">{site.tagline} <span aria-hidden="true">🧋</span></p>
       <p class="footer__copy">© Amy Zhou, {year}</p>
     </div>
     <div class="footer__cols">
@@ -70,8 +70,8 @@ const year = new Date().getFullYear();
     color: var(--text-muted);
     margin-bottom: var(--s-12);
   }
-  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); }
-  .footer ul a { font-size: var(--fs-14); color: var(--text-strong); transition: color 0.2s ease; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer ul a { font-size: 15px; line-height: 1.4; color: var(--text-strong); transition: color 0.2s ease; }
   .footer ul a:hover { color: var(--accent); }
 
   @media (max-width: 720px) {
