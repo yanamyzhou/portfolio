@@ -43,6 +43,9 @@ const links = [
   }
   .nav.is-scrolled { border-bottom-color: rgba(115, 53, 89, 0.08); background: rgba(255, 255, 255, 0.42); box-shadow: 0 6px 24px rgba(60, 30, 50, 0.04); }
   .nav__inner {
+    /* edge to edge: logo hard left, links hard right, same on every page */
+    max-width: none;
+    padding-inline: clamp(20px, 3.5vw, 56px);
     display: flex;
     align-items: center;
     justify-content: space-between;
