@@ -322,7 +322,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .dz-s2 img { transform: scale(1.1); transform-origin: center; }
   .dz-s3 { border: 1px solid #e5e7eb; box-sizing: border-box; }
   .dz-trio > div, .dz-walk, .mo-vid, .ill-tile, .cs-photos img { border: 1px solid #e5e7eb; box-sizing: border-box; }
-  .cs-stats > div { background: #FDEFF4 !important; border: 1px solid #F6D5E2; box-sizing: border-box; }
+  .cs-stats > div { background: #fff !important; border: 1px solid #e5e7eb; box-sizing: border-box; }
+  .cs-stats p { color: var(--stat-color, #C23A73) !important; font-weight: 400 !important; }
   .dz-trio { margin-top: 10px; }
   /* one shared gap between side-by-side cards on every case study */
   .cs-page, .cs-main { --card-gap: 12px; }
@@ -591,6 +592,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   }
   };
   spacingPass();
+  { const eb = document.querySelector('.cs-main p[id^="sec-"]'); if (eb) document.querySelectorAll('.cs-stats').forEach((el) => el.style.setProperty('--stat-color', getComputedStyle(eb).color)); }
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
