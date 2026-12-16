@@ -72,6 +72,20 @@ const projectTitle = thisProject?.title ?? '';
 const [heroBefore, heroRest] = html.split('<!--cs-hero-->');
 const [, heroAfter] = (heroRest ?? '').split('<!--/cs-hero-->');
 const hasHero = heroRest !== undefined && heroAfter !== undefined && !!thisProject;
+// heroFirst: cover on top, then the title block, then the details row (all inside the same column wrapper)
+let heroPre = heroBefore, heroHead = '', heroOpen = '';
+const heroFirst = hasHero && !!thisProject?.heroFirst;
+if (heroFirst) {
+  const iHead = heroBefore.indexOf('<div data-cs-head');
+  const OPEN = '<div class="content-stretch flex flex-col gap-[24px] items-start relative shrink-0">';
+  const iOpen = heroBefore.lastIndexOf(OPEN);
+  if (iHead > -1 && iOpen > iHead) {
+    heroPre = heroBefore.slice(0, iHead);
+    heroHead = heroBefore.slice(iHead, iOpen);
+    heroOpen = heroBefore.slice(iOpen);
+  }
+}
+const heroReordered = heroFirst && !!heroHead;
 const idx = projects.findIndex((p) => p.slug === slug);
 const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p) => p.slug !== slug);
 ---
@@ -89,12 +103,23 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
       </aside>
     )}
   <div class="jp cs-page" data-cs-page style={`background:${background}`}>
-    <div class="cs-main">
+    <div class:list={['cs-main', { 'cs-hero-first': heroReordered }]}>
     {hasHero ? (
       <>
-        <Fragment set:html={heroBefore} />
-        <div class="cs-hero-media"><CardMedia project={thisProject} index={0} /></div>
-        <Fragment set:html={heroAfter} />
+        {heroReordered ? (
+          <>
+            <Fragment set:html={heroPre + heroOpen} />
+            <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} /></div>
+            <Fragment set:html={heroHead} />
+            <Fragment set:html={heroAfter} />
+          </>
+        ) : (
+          <>
+            <Fragment set:html={heroBefore} />
+            <div class="cs-hero-media"><CardMedia project={thisProject} index={0} /></div>
+            <Fragment set:html={heroAfter} />
+          </>
+        )}
       </>
     ) : (
       <Fragment set:html={html} />
@@ -160,6 +185,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   [data-cs-head] p { max-width: none !important; text-align: left; }
   /* Role / timeline / team / skills: no rules, four even columns, small muted label over a darker value */
   [data-cs-meta] { margin-top: 16px; }
+  .cs-hero-first [data-cs-head] { margin-top: 16px; }
   [data-cs-meta] > div { gap: 0 !important; }
   [data-cs-meta] .h-px { display: none !important; }
   [data-cs-meta] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 24px !important; row-gap: 0 !important; padding: 0 !important; }
@@ -430,22 +456,24 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   // The rail list starts a little below the breadcrumb (never touching it). The title block is pushed
   // down so its first line ("DESIGN LEAD • 2025") sits on the same line as "Overview".
   const alignRail = () => {
-    const head = document.querySelector<HTMLElement>('[data-cs-head]');
-    const eb = head && head.querySelector('p');
+    const hf = document.querySelector('.cs-hero-first');
+    const mover = hf ? document.querySelector<HTMLElement>('.cs-hero-media--first') : document.querySelector<HTMLElement>('[data-cs-head]');
+    const eb = hf ? mover : mover && mover.querySelector('p');
     const back = document.querySelector<HTMLElement>('.cs-back');
     const ol = document.querySelector<HTMLElement>('.cs-toc ol');
     const first = ol && ol.querySelector('a[data-toc]');
     const page = document.querySelector<HTMLElement>('[data-cs-page]');
-    if (!head || !eb || !back || !ol || !first || !page) return;
+    if (!mover || !eb || !back || !ol || !first || !page) return;
     const k = parseFloat(getComputedStyle(back).fontSize) / 14 || 1;
     ol.style.top = back.getBoundingClientRect().bottom + 30 * k + 'px';
     ol.style.transform = 'none';
-    head.style.marginTop = '0px';
+    mover.style.marginTop = '0px';
     const sc = page.getBoundingClientRect().width / 1440 || 1;
     const f = first.getBoundingClientRect();
     const e = eb.getBoundingClientRect();
-    const delta = f.top + f.height / 2 - (e.top + window.scrollY + e.height / 2) - window.scrollY * 0;
-    head.style.marginTop = Math.max(0, Math.round((delta / sc) * 10) / 10) + 'px';
+    // eyebrow-first pages: the eyebrow line sits level with "Overview"; cover-first pages: the cover's top edge does
+    const delta = hf ? f.top - (e.top + window.scrollY) : f.top + f.height / 2 - (e.top + window.scrollY + e.height / 2);
+    mover.style.marginTop = Math.max(0, Math.round((delta / sc) * 10) / 10) + 'px';
   };
   alignRail();
   window.addEventListener('load', alignRail);
