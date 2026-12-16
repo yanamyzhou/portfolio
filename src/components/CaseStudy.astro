@@ -178,13 +178,15 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-page .text-\[40px\][style*="font-weight:500"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-h1) !important; line-height: 1.15 !important; }
   /* Section eyebrows (THE CHALLENGE, RESEARCH...) keep their project color */
   .cs-page p[id^="sec-"] { font-size: var(--type-small) !important; font-weight: 500 !important; letter-spacing: var(--tracking-label) !important; }
-  .hmw { font-size: var(--type-lead) !important; font-weight: 500 !important; }
+  .hmw { font-size: var(--type-lead) !important; font-weight: 400 !important; }
   /* ---------- Spacing system (see src/styles/TYPOGRAPHY.md) ---------- */
   .cs-page p[id^="sec-"] { text-transform: uppercase; }
   [data-cs-head] { width: 100%; align-self: flex-start; }
   [data-cs-head] p { max-width: none !important; text-align: left; }
   /* Role / timeline / team / skills: no rules, four even columns, small muted label over a darker value */
-  [data-cs-meta] { margin-top: 16px; }
+  [data-cs-meta] { margin-top: 16px; min-height: 0 !important; height: auto !important; }
+  [data-cs-meta] *:not(.h-px) { min-height: 0 !important; }
+  [data-cs-meta] [class*="h-["] { height: auto !important; }
   .cs-hero-first [data-cs-head] { margin-top: 16px; }
   [data-cs-meta] > div { gap: 0 !important; }
   [data-cs-meta] .h-px { display: none !important; }
@@ -198,7 +200,6 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-m [data-cs-meta] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 24px !important; }
   .cs-gap { display: block; height: var(--space-paragraph); }
   /* Readable line length: long paragraphs stop at about 80 characters */
-  .cs-page p[class*="w-[912px]"]:not(.cs-mock *):not(.cs-phone *), .cs-page div[class*="w-[912px]"][class*="whitespace-pre-wrap"] { max-width: 720px; }
   /* Index numbers: one style everywhere (Figma: 14px, #8B92A0) */
   .cs-page .cs-num, .mo-text span, .cs-learn .n, .crit span { font-size: var(--type-small) !important; line-height: 16px !important; font-weight: 400 !important; color: var(--text-index) !important; letter-spacing: var(--tracking-body) !important; }
   .cs-page {
@@ -233,10 +234,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-toc a[data-toc].is-active { color: var(--accent); }
   .cs-toc a[data-toc].is-active::before { content: ''; position: absolute; left: -22px; top: .85em; width: 6px; height: 6px; margin-top: -3px; background: var(--accent); border-radius: 50%; }
   @media (max-width: 900px) { .cs-toc { display: none; } }
+  .cs-main > div > div[class*="pb-[150px]"] { padding-bottom: 0 !important; }
 
   /* next up */
-  .cs-next { width: 100%; padding: 120px 0 140px; border-top: 1px solid #efefef; margin-top: 60px; text-align: center; background: #fff; }
-  .cs-next-eyebrow { font: 500 var(--type-small)/1 var(--font-sans); letter-spacing: var(--tracking-label); color: #6B7280; margin: 0 0 40px; }
+  .cs-next { width: 100%; padding: 80px 0 100px; border-top: 1px solid #efefef; margin-top: 40px; text-align: center; background: #fff; }
+  .cs-next-eyebrow { font: 500 var(--type-small)/1 var(--font-sans); letter-spacing: var(--tracking-label); color: #6B7280; margin: 0 0 32px; }
   .cs-next-grid { display: flex; gap: 40px; justify-content: center; }
   .cs-next-card { width: 440px; text-align: left; text-decoration: none; color: #111; display: block; }
   .cs-next-thumb { display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #f4f1f3; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
@@ -252,7 +254,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-mock { width: 100%; box-sizing: border-box; padding: 40px 0 0; height: 354px; overflow: hidden; border-radius: 10px; background: linear-gradient(160deg, #d9efe4 0%, #c3e3d6 55%, #a9d4c4 100%); }
   .cs-mock-row { display: flex; justify-content: center; align-items: flex-start; gap: 44px; }
 
-  .hmw { width: 100%; box-sizing: border-box; padding: 40px 44px; border-radius: 10px; background: #f4f1ff; color: #3b2a8c; font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 1.55; }
+  .hmw { width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(120deg, #fffbe6 0%, #fdeff4 45%, #e4eeff 100%); color: #3d3d44; font-family: var(--font-sans); font-style: normal; font-weight: 400; font-size: var(--type-statement); line-height: 1.6; }
   .crit { line-height: 1.4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 4px; font-family: var(--font-sans); }
   .crit span { display: block; font-size: 13px; color: #8a8f98; }
   .crit b { display: block; margin: 4px 0 6px; font-size: 17px; font-weight: 500; color: #1a1a1a; }
@@ -496,7 +498,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   // Spacing system: every section header gets the same rhythm, whatever the Figma frame did.
   // eyebrow > heading 8px, heading > first paragraph 16px, heading > a card/visual 32px.
   const normed = []; // [element, its style before the spacing pass], so the phone layout can start clean
-  if (page) {
+  const spacingPass = () => {
+  if (!page) return;
+  normed.splice(0).forEach(([el, css]) => { el.style.cssText = css; });
+  {
     const css = getComputedStyle(document.documentElement);
     const px = (v, d) => parseFloat(css.getPropertyValue(v)) || d;
     const EB_H = px('--space-eyebrow-heading', 8), H_BODY = px('--space-heading-body', 16), H_VIS = px('--space-text-visual', 32), SECTION = px('--space-section', 120);
@@ -506,8 +511,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     const isBox = (el) => el.matches('img, video, .slotimg, .cs-outcome') || (el.offsetHeight > 40 && el.offsetWidth > 120 && (getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(getComputedStyle(el).borderTopWidth) > 0));
     const fixed = (el) => / h-\[/.test(' ' + (el.getAttribute('class') || '')) || el.style.height;
     // move `branch` so the gap between `above` and `below` becomes `want`; undo it if the layout didn't follow
+    // the bottom edge you can actually see: a box that overflows a clipping frame ends where the frame does
+    const visBottom = (el) => { let b = R(el).bottom; for (let a = el.parentElement; a && a !== page; a = a.parentElement) { const o = getComputedStyle(a); if (o.overflow !== 'visible' || o.overflowY !== 'visible') b = Math.min(b, R(a).bottom); } return b; };
     const shift = (branch, above, below, want) => {
-      const gap = () => (R(below).top - R(above).bottom) / sc;
+      const gap = () => (R(below).top - visBottom(above)) / sc;
       const delta = want - gap();
       if (Math.abs(delta) < 1) return;
       const saved = [[branch, branch.style.cssText]];
@@ -524,20 +531,23 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     for (const eb of page.querySelectorAll('p[id^="sec-"]')) {
       const all = [...page.querySelectorAll('.cs-main *')];
       const h = all.find((el) => el.hasAttribute('data-cs-h') && (eb.compareDocumentPosition(el) & 4));
-      if (!h || parseFloat(getComputedStyle(h).fontSize) < 20) continue;
+      if (!h) continue;
+      const smallH = parseFloat(getComputedStyle(h).fontSize) < 20; // a sub-section whose "heading" is a list title: gets section + eyebrow spacing only
       // previous section > this eyebrow
       let prev = null, pb = -Infinity;
       for (const el of all) {
         if (el.contains(eb) || !(el.compareDocumentPosition(eb) & 4) || el.closest('.cs-toc, .cs-anchor')) continue;
         if (!(isText(el) || isBox(el))) continue;
         const r = R(el); if (r.height === 0 || r.bottom > R(eb).top + 2) continue;
-        if (r.bottom > pb) { pb = r.bottom; prev = el; }
+        const vb = visBottom(el);
+        if (vb > pb) { pb = vb; prev = el; }
       }
-      const metaEl = prev && prev.closest('[data-cs-meta]');
-      if (metaEl) shift(branchOf(metaEl, eb), metaEl, eb, 80);
+      const metaEl = (prev && prev.closest('[data-cs-meta]')) || (eb === page.querySelector('p[id^="sec-"]') ? page.querySelector('[data-cs-meta]') : null);
+      if (metaEl) shift(branchOf(metaEl, eb), (prev && prev.closest('[data-cs-meta]')) ? prev : metaEl, eb, 80);
       else if (prev && prev.closest('.cs-main')) shift(branchOf(prev, eb), prev, eb, SECTION);
       // eyebrow > heading
       shift(branchOf(eb, h), eb, h, EB_H);
+      if (smallH) continue;
       // heading > whatever comes next
       const hb = R(h).bottom;
       let next = null, top = Infinity;
@@ -552,6 +562,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
       shift(branchOf(h, next), h, next, para ? H_BODY : H_VIS);
     }
   }
+  };
+  spacingPass();
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
@@ -697,7 +709,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
     if (fit.clientWidth >= PHONE) apply();
     window.addEventListener('resize', apply);
-    if (document.fonts) document.fonts.ready.then(apply);
+    // fonts and images change text heights after the first pass: measure the spacing again once they settle
+    const respace = () => { if (mobile) return; spacingPass(); apply(); alignRail(); };
+    if (document.fonts) document.fonts.ready.then(() => { respace(); });
+    window.addEventListener('load', () => setTimeout(respace, 150));
     new ResizeObserver(() => { if (!mobile) apply(); }).observe(page);
   }
 
