@@ -326,7 +326,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .dz-trio { margin-top: 10px; }
   /* the shared "Exploration 01 / Final direction" pill: one fill on every case study */
   .cs-main div[class*="rounded-[99px]"][class*="border-[#e5e7eb]"] { background: #f3f4f6; }
-  .dz-live { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font: 500 16px/1.4 var(--font-sans); color: #4458C4; text-decoration: none; transition: color .2s, gap .2s; }
+  .dz-live { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: -10px; font: 500 16px/1.4 var(--font-sans); color: #4458C4; text-decoration: none; transition: color .2s, gap .2s; }
   .dz-live:hover { color: #2E3F9E; gap: 10px; }
   .dz-live:focus-visible { outline: 2px solid #4458C4; outline-offset: 4px; border-radius: 4px; }
   .bm-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
@@ -343,10 +343,10 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .ill-tile img { display: block; }
   .ill-cloud { width: 84%; animation: ill-drift 7s ease-in-out infinite alternate; }
   .ill-starfield { position: absolute; inset: 0; }
-  .ill-star { position: absolute; filter: drop-shadow(0 0 10px rgba(255,255,255,.6)); animation: ill-twinkle 2.8s ease-in-out infinite; }
+  .ill-star { position: absolute; filter: drop-shadow(0 0 8px rgba(255,190,180,.5)); animation: ill-twinkle 2.8s ease-in-out infinite; }
   .ill-star.s1 { width: 30%; left: 14%; top: 22%; }
   .ill-star.s2 { width: 19%; left: 60%; top: 14%; animation-delay: -1s; }
-  .ill-star.s3 { width: 17%; left: 62%; top: 58%; animation-delay: -1.9s; }
+  .ill-star.s3 { width: 17%; left: 62%; top: 58%; transform: rotate(-14deg); animation-delay: -1.9s; }
   .ill-track { width: 86%; animation: ill-float 4.5s ease-in-out infinite alternate; }
   @keyframes ill-drift { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
   @keyframes ill-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
