@@ -26,10 +26,10 @@
   --pearl: rgba(255, 255, 255, 0.78);
 
   /* Project card gradients (top color fades to porcelain) */
-  --card-jpmc: #A8D4EE;
+  --card-jpmc: #A8BDF4;
   --card-designathon: #EEC3D3;
   --card-markit: #9BD6B1;
-  --card-anteater: #D3C8EE;
+  --card-anteater: #A6CAEC;
 
   /* ---------- Typography system (see src/styles/TYPOGRAPHY.md) ----------
      One typeface: Figtree. Airy "Michelle" spacing: body +0.01em, headlines 0.
