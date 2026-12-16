@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { projects } from '../site.js';
+import CardMedia from './CardMedia.astro';
 const { slug, toc = [] } = Astro.props;
 const background = '#fff'; // case studies are always pure white, edge to edge
 
@@ -64,7 +65,12 @@ html = html.replace(/<p class="([^"]*)"([^>]*)>\s*(0[1-9])\s*<\/p>/g, '<p class=
 html = html.replace('<div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.1] not-italic relative shrink-0">', '<div data-cs-head class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.1] not-italic relative shrink-0">');
 
 // "Next up": the two other case studies
-const projectTitle = projects.find((p) => p.slug === slug)?.title ?? '';
+const thisProject = projects.find((p) => p.slug === slug);
+const projectTitle = thisProject?.title ?? '';
+// The first image on every case study is the project's card media from site.js (same component, same file)
+const [heroBefore, heroRest] = html.split('<!--cs-hero-->');
+const [, heroAfter] = (heroRest ?? '').split('<!--/cs-hero-->');
+const hasHero = heroRest !== undefined && heroAfter !== undefined && !!thisProject;
 const idx = projects.findIndex((p) => p.slug === slug);
 const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p) => p.slug !== slug);
 ---
@@ -83,7 +89,15 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     )}
   <div class="jp cs-page" data-cs-page style={`background:${background}`}>
     <div class="cs-main">
-    <Fragment set:html={html} />
+    {hasHero ? (
+      <>
+        <Fragment set:html={heroBefore} />
+        <div class="cs-hero-media"><CardMedia project={thisProject} index={0} /></div>
+        <Fragment set:html={heroAfter} />
+      </>
+    ) : (
+      <Fragment set:html={html} />
+    )}
     </div>
     {next.length > 0 && (
       <section class="cs-next" aria-label="Next up">
@@ -159,6 +173,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   }
   /* The site's global img/a rules must not fight the page's own sizing */
   .cs-page img { max-width: none; }
+  .cs-hero-media { width: 912px; max-width: 100%; flex: none; position: relative; }
   .cs-page { position: relative; }
   .cs-main { position: relative; }
   [id^='sec-'] { scroll-margin-top: 130px; }
@@ -401,6 +416,23 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
   }
+
+  // Line the rail's first line (the "← Work / Project" breadcrumb) up with the first line of the
+  // title block ("DESIGN LEAD • 2025"), as the page sits when it is first opened.
+  const alignRail = () => {
+    const eb = document.querySelector('[data-cs-head] p');
+    const back = document.querySelector<HTMLElement>('.cs-back');
+    if (!eb || !back) return;
+    const e = eb.getBoundingClientRect();
+    const b = back.getBoundingClientRect();
+    const top = e.top + window.scrollY + e.height / 2 - b.height / 2;
+    back.style.top = Math.max(0, Math.round(top * 10) / 10) + 'px';
+  };
+  alignRail();
+  window.addEventListener('load', alignRail);
+  window.addEventListener('resize', () => requestAnimationFrame(alignRail));
+  setTimeout(alignRail, 400);
+  setTimeout(alignRail, 1200);
 </script>
 
 <script>
