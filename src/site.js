@@ -27,6 +27,7 @@ export const projects = [
     color: 'var(--card-designathon)',
     layout: 'screen',
     video: '/videos/card-designathon.mp4',
+    heroFirst: true, // case study opens with the cover, then the title, then the details row
   },
   {
     slug: 'markit',
