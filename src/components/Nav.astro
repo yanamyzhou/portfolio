@@ -35,13 +35,21 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.5);
-    -webkit-backdrop-filter: blur(22px) saturate(1.8);
-    backdrop-filter: blur(22px) saturate(1.8);
+    /* tinted with the page color itself (not white), so it reads as part of the page, just frosted */
+    /* at the very top it is fully clear, so it melts into the page wash with no visible band */
+    background: rgba(250, 249, 248, 0);
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
+    transition: border-color 0.3s ease, background-color 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
   }
-  .nav.is-scrolled { border-bottom-color: rgba(115, 53, 89, 0.08); background: rgba(255, 255, 255, 0.42); box-shadow: 0 6px 24px rgba(60, 30, 50, 0.04); }
+  /* once content scrolls under it, it frosts with the page tint */
+  .nav.is-scrolled {
+    border-bottom-color: var(--rose-line);
+    background: rgba(250, 249, 248, 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
   .nav__inner {
     /* edge to edge: logo hard left, links hard right, same on every page */
     max-width: none;
