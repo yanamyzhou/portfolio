@@ -189,6 +189,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   [data-cs-meta] > div { gap: 0 !important; }
   [data-cs-meta] .h-px { display: none !important; }
   [data-cs-meta] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 24px !important; row-gap: 0 !important; padding: 0 !important; }
+  [data-cs-meta] .grid > .col-1 { order: 1; } [data-cs-meta] .grid > .col-2 { order: 2; } [data-cs-meta] .grid > .col-3 { order: 3; } [data-cs-meta] .grid > .col-4 { order: 4; }
+  [data-cs-meta] .grid > div { width: auto !important; justify-self: stretch !important; }
   [data-cs-meta] .grid > div > div { gap: 6px !important; }
   [data-cs-meta] .grid p { white-space: normal !important; text-align: left; margin: 0; }
   [data-cs-meta] .grid > div > div > div:first-child p { font-size: 12px !important; line-height: 16px !important; font-weight: 500 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #6B7280 !important; }
