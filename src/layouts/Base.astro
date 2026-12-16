@@ -67,23 +67,19 @@ const {
       const CLICKABLE = 'a[href], button, [role="button"], label[for], summary, select, input[type="checkbox"], input[type="radio"], input[type="submit"]';
       if (fine && cursor) {
         document.documentElement.classList.add('has-cursor');
-        let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let x = innerWidth / 2, y = innerHeight / 2;
+        // The dot sticks to the pointer with no easing, so it never trails behind
+        const place = () => { cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
         window.addEventListener('mousemove', (e) => {
           x = e.clientX; y = e.clientY;
+          place();
           cursor.classList.add('is-active');
           const t = e.target instanceof Element ? e.target : null;
           cursor.classList.toggle('is-project', !!t?.closest('[data-cursor="project"]'));
           cursor.classList.toggle('is-link', !!t?.closest(CLICKABLE) && !t?.closest('[data-cursor="project"]'));
         });
         document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
-        const loop = () => {
-          const k = reduce ? 1 : 0.22;
-          cx += (x - cx) * k; cy += (y - cy) * k;
-          cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-          requestAnimationFrame(loop);
-        };
-        loop();
+        place();
       }
     </script>
   </body>
