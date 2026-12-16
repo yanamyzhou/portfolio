@@ -308,6 +308,9 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .an-vid { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; border: 1px solid #e5e7eb; box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
   .mo-vid { border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 40px rgba(53, 79, 153, .14); }
   .dz-walk { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 44px rgba(15, 23, 42, .12); }
+  .dz-live { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font: 500 16px/1.4 var(--font-sans); color: #4458C4; text-decoration: none; transition: color .2s, gap .2s; }
+  .dz-live:hover { color: #2E3F9E; gap: 10px; }
+  .dz-live:focus-visible { outline: 2px solid #4458C4; outline-offset: 4px; border-radius: 4px; }
   .bm-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
   .bm-trio .bm-view { box-shadow: 0 10px 24px rgba(53, 79, 153, .12); }
   .cs-m .bm-trio { grid-template-columns: 1fr; gap: 14px; }
