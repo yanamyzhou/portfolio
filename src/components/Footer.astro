@@ -3,19 +3,11 @@ import { site } from '../site.js';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__intro">
-      <h2 class="footer__title">Let's work together</h2>
-      <p class="footer__tagline">{site.tagline}</p>
-      <p class="footer__copy">© Amy Zhou, {year}</p>
-    </div>
-    <div class="footer__cols">
-      <div>
-        <h3 class="footer__heading">Contact</h3>
-        <ul>
-          <li><a href={site.email}>Email</a></li>
-          <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__intro">
+        <h2 class="footer__title">Let's work together</h2>
+        <p class="footer__tagline">{site.tagline}</p>
       </div>
       <div>
         <h3 class="footer__heading">Navigation</h3>
@@ -25,24 +17,32 @@ const year = new Date().getFullYear();
           <li><a href={site.resume} target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </div>
+      <div>
+        <h3 class="footer__heading">Contact</h3>
+        <ul>
+          <li><a href={site.email}>Email</a></li>
+          <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
     </div>
+    <p class="footer__copy">© Amy Zhou, {year}</p>
   </div>
 </footer>
 
 <style>
-  /* Compact footer: sits on the same width as the page content, small type, tight rhythm */
+  /* Open footer: no fill, one thin rose line, three columns, centered credit */
   .footer {
     position: relative;
     z-index: 1;
-    background: var(--footer-bg);
-    border-top: 1px solid #E4D3DA;
+    background: transparent;
+    border-top: 1px solid var(--rose-line);
+    padding-block: var(--s-56) var(--s-32);
   }
   .footer__inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
     gap: var(--s-40);
-    padding-block: var(--s-56);
+    align-items: start;
   }
   .footer__title {
     font-size: var(--fs-24);
@@ -53,15 +53,16 @@ const year = new Date().getFullYear();
   }
   .footer__tagline {
     margin-top: var(--s-8);
+    max-width: 300px;
     font-size: var(--fs-16);
     color: var(--text-muted);
   }
   .footer__copy {
-    margin-top: var(--s-24);
+    margin-top: var(--s-56);
+    text-align: center;
     font-size: var(--fs-12);
-    color: var(--text-muted);
+    color: #A39AA0;
   }
-  .footer__cols { display: flex; gap: var(--s-56); }
   .footer__heading {
     font-size: var(--fs-12);
     font-weight: 500;
@@ -75,6 +76,9 @@ const year = new Date().getFullYear();
   .footer ul a:hover { color: var(--accent); }
 
   @media (max-width: 720px) {
-    .footer__inner { flex-direction: column; gap: var(--s-32); padding-block: var(--s-40); }
+    .footer { padding-block: var(--s-40) var(--s-24); }
+    .footer__inner { grid-template-columns: 1fr 1fr; gap: var(--s-32) var(--s-24); }
+    .footer__intro { grid-column: 1 / -1; }
+    .footer__copy { margin-top: var(--s-40); }
   }
 </style>
