@@ -62,6 +62,7 @@ html = html.replace(/<p class="[^"]*">\s*\u200b\s*<\/p>/g, '<span class="cs-gap"
 html = html.replace(/<p class="([^"]*)"([^>]*)>\s*(0[1-9])\s*<\/p>/g, '<p class="$1 cs-num"$2>$3</p>');
 
 // Title block (role • year + project name): tag it so it can sit flush left with the content
+html = html.replace('<!--/cs-hero-->\n<div class="', '<!--/cs-hero-->\n<div data-cs-meta class="');
 html = html.replace('<div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.1] not-italic relative shrink-0">', '<div data-cs-head class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.1] not-italic relative shrink-0">');
 
 // "Next up": the two other case studies
@@ -119,7 +120,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* Pure white behind the whole page, including the nav and the area outside the 1440px layout */
   html, body { background: #fff !important; }
   .bg-clouds { display: none !important; }
-  .nav { background: #fff !important; }
+  .nav { background: rgba(255, 255, 255, 0.55) !important; }
+  .nav.is-scrolled { background: rgba(255, 255, 255, 0.45) !important; }
   .slotimg {
     position: absolute;
     inset: 0;
@@ -156,6 +158,16 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-page p[id^="sec-"] { text-transform: uppercase; }
   [data-cs-head] { width: 100%; align-self: flex-start; }
   [data-cs-head] p { max-width: none !important; text-align: left; }
+  /* Role / timeline / team / skills: four even columns, one hairline above and below, equal breathing room */
+  [data-cs-meta] { margin-top: 8px; }
+  [data-cs-meta] > div { gap: 0 !important; }
+  [data-cs-meta] .h-px { background: var(--rose-line) !important; }
+  [data-cs-meta] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 24px !important; row-gap: 0 !important; padding: 28px 0 !important; }
+  [data-cs-meta] .grid > div > div { gap: 10px !important; }
+  [data-cs-meta] .grid p { white-space: normal !important; text-align: left; margin: 0; }
+  [data-cs-meta] .grid > div > div > div:first-child p { font-size: 12px !important; line-height: 16px !important; font-weight: 500 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #8a8a93 !important; }
+  [data-cs-meta] .grid > div > div > div:not(:first-child) p { font-size: 16px !important; line-height: 24px !important; font-weight: 400 !important; color: #2f2529 !important; }
+  .cs-m [data-cs-meta] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 24px !important; }
   .cs-gap { display: block; height: var(--space-paragraph); }
   /* Nav and footer line up with the case study column (912px at full size) */
   body:has([data-cs-page]) .nav__inner, body:has([data-cs-page]) .footer__inner { max-width: calc(var(--cs-w, 912px) + var(--gutter) * 2); }
@@ -193,7 +205,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-toc a[data-toc] { position: relative; display: block; font-size: calc(14px * var(--k)); line-height: 1.75; color: #a8a8b0; text-decoration: none; transition: color .2s; }
   .cs-toc a[data-toc]:hover { color: #6b5560; }
   .cs-toc a[data-toc].is-active { color: var(--accent); }
-  .cs-toc a[data-toc].is-active::before { content: ''; position: absolute; left: -22px; top: .85em; width: 6px; height: 6px; margin-top: -3px; background: var(--accent); }
+  .cs-toc a[data-toc].is-active::before { content: ''; position: absolute; left: -22px; top: .85em; width: 6px; height: 6px; margin-top: -3px; background: var(--accent); border-radius: 50%; }
   @media (max-width: 900px) { .cs-toc { display: none; } }
 
   /* next up */
@@ -490,7 +502,9 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
         const r = R(el); if (r.height === 0 || r.bottom > R(eb).top + 2) continue;
         if (r.bottom > pb) { pb = r.bottom; prev = el; }
       }
-      if (prev && prev.closest('.cs-main')) shift(branchOf(prev, eb), prev, eb, SECTION);
+      const metaEl = prev && prev.closest('[data-cs-meta]');
+      if (metaEl) shift(branchOf(metaEl, eb), metaEl, eb, 80);
+      else if (prev && prev.closest('.cs-main')) shift(branchOf(prev, eb), prev, eb, SECTION);
       // eyebrow > heading
       shift(branchOf(eb, h), eb, h, EB_H);
       // heading > whatever comes next
