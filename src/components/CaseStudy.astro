@@ -158,12 +158,12 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-page p[id^="sec-"] { text-transform: uppercase; }
   [data-cs-head] { width: 100%; align-self: flex-start; }
   [data-cs-head] p { max-width: none !important; text-align: left; }
-  /* Role / timeline / team / skills: four even columns, one hairline above and below, equal breathing room */
-  [data-cs-meta] { margin-top: 8px; }
+  /* Role / timeline / team / skills: no rules, four even columns, small muted label over a darker value */
+  [data-cs-meta] { margin-top: 16px; }
   [data-cs-meta] > div { gap: 0 !important; }
-  [data-cs-meta] .h-px { background: var(--rose-line) !important; }
-  [data-cs-meta] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 24px !important; row-gap: 0 !important; padding: 28px 0 !important; }
-  [data-cs-meta] .grid > div > div { gap: 10px !important; }
+  [data-cs-meta] .h-px { display: none !important; }
+  [data-cs-meta] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 24px !important; row-gap: 0 !important; padding: 0 !important; }
+  [data-cs-meta] .grid > div > div { gap: 6px !important; }
   [data-cs-meta] .grid p { white-space: normal !important; text-align: left; margin: 0; }
   [data-cs-meta] .grid > div > div > div:first-child p { font-size: 12px !important; line-height: 16px !important; font-weight: 500 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #8a8a93 !important; }
   [data-cs-meta] .grid > div > div > div:not(:first-child) p { font-size: 16px !important; line-height: 24px !important; font-weight: 400 !important; color: #2f2529 !important; }
