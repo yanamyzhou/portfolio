@@ -397,6 +397,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .ca-sec .ca-lab { display: none; }
   .ca-sec p { margin: 0; font-size: 15px; line-height: 24px; color: #374151; }
   .ca-card > .ca-sec:nth-child(4) p { color: #1a1a1a; }
+  /* Sub-section titles and row labels: one pattern for every case study */
+  .cs-main .cs-sub { font-size: 16px !important; line-height: 20px !important; font-weight: 500 !important; color: #1a1a1a !important; text-transform: none !important; letter-spacing: 0 !important; white-space: normal; margin: 0; }
+  .cs-main .cs-rowlab { font-size: 12px !important; line-height: 16px !important; letter-spacing: .08em !important; color: #4b5563 !important; font-weight: 500 !important; text-transform: uppercase !important; }
+  .cs-main .cs-rowbody { font-size: 15px !important; line-height: 24px !important; color: #374151 !important; letter-spacing: 0 !important; }
+  .cs-main .tp-pill { background: #f3f4f6 !important; border: 1px solid #e5e7eb; box-sizing: border-box; }
   /* Designathon typography options (font samples exported from Figma as vectors) */
   .ty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--card-gap); width: 100%; }
   .ty-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px 18px 18px; background: #fff; font-family: var(--font-sans); box-sizing: border-box; }
@@ -621,6 +626,34 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
       if (!next) continue;
       const para = isText(next) && !isBox(next) && parseFloat(getComputedStyle(next).fontSize) <= 18 && !next.matches('[id^="sec-"], .cs-num');
       shift(branchOf(h, next), h, next, para ? H_BODY : H_VIS);
+    }
+    // sub-section titles (Brand elements, Award group overview...): 32px under body text, 56px under a visual, 16px above their content
+    const SUB_FIRST = H_VIS, SUB_NEXT = 56, SUB_BELOW = 16;
+    for (const sub of page.querySelectorAll('.cs-main .cs-sub')) {
+      const all = [...page.querySelectorAll('.cs-main *')];
+      let prev = null, pb = -Infinity;
+      for (const el of all) {
+        if (el.contains(sub) || !(el.compareDocumentPosition(sub) & 4) || el.closest('.cs-toc, .cs-anchor')) continue;
+        if (!(isText(el) || isBox(el))) continue;
+        const r = R(el); if (r.height === 0 || r.bottom > R(sub).top + 2) continue;
+        const vb = visBottom(el);
+        if (vb > pb) { pb = vb; prev = el; }
+      }
+      if (prev) {
+        // the first title in a section sits 32px under the intro text; later ones 56px under the visual above
+        const ebs = [...page.querySelectorAll('p[id^="sec-"]')].filter((e) => e.compareDocumentPosition(sub) & 4);
+        const secStart = ebs[ebs.length - 1];
+        const earlier = [...page.querySelectorAll('.cs-main .cs-sub')].some((o) => o !== sub && (o.compareDocumentPosition(sub) & 4) && (!secStart || (secStart.compareDocumentPosition(o) & 4)));
+        shift(branchOf(prev, sub), prev, sub, earlier ? SUB_NEXT : SUB_FIRST);
+      }
+      let next = null, top = Infinity;
+      for (const el of all) {
+        if (el.contains(sub) || sub.contains(el) || !(sub.compareDocumentPosition(el) & 4) || el.closest('.cs-toc')) continue;
+        if (!(isText(el) || isBox(el))) continue;
+        const r = R(el); if (r.height === 0 || r.top < R(sub).bottom - 2) continue;
+        if (r.top < top - 0.5) { top = r.top; next = el; }
+      }
+      if (next) shift(branchOf(sub, next), sub, next, SUB_BELOW);
     }
   }
   };
