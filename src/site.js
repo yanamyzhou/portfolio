@@ -36,7 +36,7 @@ export const projects = [
     alt: 'Three iPhone screens from the markit grocery app',
     color: 'var(--card-markit)',
     layout: 'full',
-    video: '/videos/mk-hero.mp4',
+    video: '/videos/mk-card.mp4',
   },
   {
     slug: 'anteater-awards',
