@@ -14,18 +14,26 @@ body {
   font-size: var(--fs-16);
   line-height: 1.5;
   color: var(--text-strong);
-  /* "Final 4" page background: four soft glows over porcelain, scrolling with the page */
+  /* Page background: matches the Final Homepage board; the About page swaps its glows via body.bg-about */
   background:
-    radial-gradient(50% 20% at 78% 8%, #F6ECEE 0%, rgba(246, 236, 238, 0) 70%),
-    radial-gradient(40% 18% at 10% 30%, #F1EEF6 0%, rgba(241, 238, 246, 0) 70%),
-    radial-gradient(45% 18% at 85% 55%, #F4EFE8 0%, rgba(244, 239, 232, 0) 70%),
-    radial-gradient(50% 20% at 20% 80%, #F6ECEE 0%, rgba(246, 236, 238, 0) 70%),
+    radial-gradient(ellipse 1000px 360px at 30% 90px, #F6E3E8 0%, rgba(246, 227, 232, 0) 70%),
+    radial-gradient(ellipse 720px 270px at 90% 180px, #F1EEF6 0%, rgba(241, 238, 246, 0) 70%),
     #FBF9F8;
+  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Final About Me board background */
+body.bg-about {
+  background:
+    radial-gradient(ellipse 800px 520px at 30% 100px, #F7E4E9, transparent),
+    radial-gradient(ellipse 450px 500px at 100% 260px, #F0ECF5, transparent),
+    #FAF8F7;
+  background-repeat: no-repeat;
 }
 
 main { flex: 1; position: relative; z-index: 1; }
