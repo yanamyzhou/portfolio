@@ -32,10 +32,16 @@ const links = [
 
 <style>
   .nav {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 50;
-    background: transparent;
+    background: rgba(251, 249, 248, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
   }
+  .nav.is-scrolled { border-bottom-color: #EBDDE2; background: rgba(251, 249, 248, 0.86); }
   .nav__inner {
     display: flex;
     align-items: center;
