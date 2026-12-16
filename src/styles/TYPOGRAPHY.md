@@ -46,4 +46,4 @@ Rules
 
 - Homepage hero: one big left-aligned sentence, `clamp(30px, 3.5vw, 50px)`, weight 400, line-height 1.25, in `--rose-ink`. Name, "product designer" and "a little easier" are mulberry (`--accent`); the two phrases are italic, the name is upright. Glyphs (bow, bunny) are `aria-hidden` and use `--rose-glyph`.
 - "Previously at" row: 18px lead size in `--rose-text`, names in mulberry weight 500, hairline `--rose-line` underneath.
-- About headline: "Hi, I'm Amy" 32px weight 400 with `--rose-gradient`; "The other side of me" 24px, same gradient. The line "Beyond Figma frames and user journeys" is sentence case 16px in `--rose-text`. This is the only sentence-case eyebrow; case study eyebrows stay uppercase.
+- About headline: "Hi, I'm Amy" 32px weight 400 in solid mulberry (`--accent`); section titles ("The other side of me", "Currently", "Experience") are solid mulberry too, no gradient. The line "Beyond Figma frames and user journeys" is sentence case 16px in `--rose-text`. This is the only sentence-case eyebrow; case study eyebrows stay uppercase.

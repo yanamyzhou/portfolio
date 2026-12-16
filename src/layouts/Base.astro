@@ -9,6 +9,7 @@ const {
   title = 'Amy Zhou · Product Designer',
   description = 'Amy Zhou is a product designer who designs products that make everyday experiences a little easier.',
   current = 'work',
+  bodyClass = '',
 } = Astro.props;
 ---
 <!doctype html>
@@ -24,7 +25,7 @@ const {
     <meta name="theme-color" content="#FAF9F8" />
     <link rel="icon" type="image/png" href="/images/logo-az.png" />
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="bg-clouds" aria-hidden="true">
