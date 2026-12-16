@@ -71,8 +71,6 @@ const experience = [
       <div class="notes">
         {notes.map((n) => (
           <div class="note" style={`--rot: ${n.rot}; --paper: ${n.paper}; --back1: ${n.back1}; --back2: ${n.back2}; --fold: ${n.fold};`}>
-            <span class="note__pinshadow" aria-hidden="true"></span>
-            <span class="note__pin" aria-hidden="true"></span>
             <span class="note__back note__back--1" aria-hidden="true"></span>
             <span class="note__back note__back--2" aria-hidden="true"></span>
             <div class="note__paper">
@@ -84,8 +82,6 @@ const experience = [
           </div>
         ))}
         <a class="note spot" href={song.href} target="_blank" rel="noopener" aria-label={`Listen to ${song.title} by ${song.artist} on Spotify`} style="--rot: 1.6deg; --paper: #E8F1FA; --back1: #E1E9F2; --back2: #DEE7F0; --fold: #D5DDE6;">
-          <span class="note__pinshadow" aria-hidden="true"></span>
-          <span class="note__pin" aria-hidden="true"></span>
           <span class="note__back note__back--1" aria-hidden="true"></span>
           <span class="note__back note__back--2" aria-hidden="true"></span>
           <span class="note__paper note__paper--song">
@@ -224,7 +220,7 @@ const experience = [
   .block { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; display: flex; flex-direction: column; gap: var(--s-40); }
   .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 24px 4px 8px; align-items: stretch; }
 
-  /* Sticky notes: a stack of sheets, a dog-ear, a soft top shadow and a pin */
+  /* Sticky notes: a stack of sheets, a dog-ear, and a soft top shadow */
   .note {
     position: relative;
     display: flex;
@@ -255,12 +251,6 @@ const experience = [
     background: linear-gradient(135deg, #fff 0%, var(--fold) 70%);
     clip-path: polygon(100% 0, 0 100%, 0 0);
     filter: drop-shadow(-1px -1px 2px rgba(60, 40, 50, 0.12));
-  }
-  .note__pinshadow { position: absolute; top: 8px; left: 50%; width: 20px; height: 7px; margin-left: -7px; border-radius: 50%; background: rgba(60, 40, 50, 0.16); filter: blur(1.5px); z-index: 2; }
-  .note__pin {
-    position: absolute; top: -8px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; z-index: 3;
-    background: radial-gradient(circle at 35% 30%, #fff 0 10%, #D6B0C3 32%, #B98AA2 66%, #98687F 100%);
-    box-shadow: 0 3px 5px rgba(115, 53, 89, 0.30), inset 0 -2px 3px rgba(115, 53, 89, 0.18);
   }
 
   /* Listening note */
