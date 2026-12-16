@@ -362,7 +362,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .ill-tile img { display: block; }
   .ill-cloud { width: 66%; animation: ill-drift 7s ease-in-out infinite alternate; }
   .ill-starfield { position: absolute; inset: 0; }
-  .ill-star { position: absolute; filter: drop-shadow(0 2px 3px rgba(238,125,155,.55)) drop-shadow(0 6px 12px rgba(244,150,170,.35)); animation: ill-star 3.6s ease-in-out infinite; }
+  .ill-star { position: absolute; animation: ill-star 3.6s ease-in-out infinite; }
   .ill-star.s1 { width: 30%; left: 14%; top: 22%; }
   .ill-star.s2 { width: 19%; left: 60%; top: 14%; animation-delay: -1s; }
   .ill-star.s3 { width: 17%; left: 62%; top: 58%; --r: -14deg; animation-delay: -1.9s; }
@@ -408,7 +408,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* rebuilt outcome / learnings / photos */
   .cs-outcome { width: 100%; box-sizing: border-box; padding: 40px 44px 42px; border-radius: 20px; background: linear-gradient(120deg, #fffbe6 0%, #fdeff4 45%, #e4eeff 100%); font: 400 var(--type-statement)/1.6 var(--font-sans); color: #3d3d44; margin: 0; }
   .cs-outcome.jp { background: linear-gradient(120deg, #eef7fd 0%, #e6effc 50%, #f1eefb 100%); }
-  .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 0 1px rgba(26, 26, 26, 0.08); color: #1a1a1a; font-weight: 500; font-size: .92em; }
+  .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 1px solid #e5e7eb; box-sizing: border-box; color: #1a1a1a; font-weight: 500; font-size: .92em; }
   .cs-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; padding-bottom: 26px; box-sizing: border-box; font-family: var(--font-sans); }
   .cs-learn .n { color: #f984a9; font-weight: 300; font-size: 16px; margin: 0 0 16px; }
   .cs-learn h4 { font-weight: 500; font-size: 17px; line-height: 1.35; color: #1a1a1a; margin: 0 0 12px; }
