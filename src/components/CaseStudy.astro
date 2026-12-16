@@ -417,16 +417,25 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
     window.addEventListener('resize', onScroll);
   }
 
-  // Line the rail's first line (the "← Work / Project" breadcrumb) up with the first line of the
-  // title block ("DESIGN LEAD • 2025"), as the page sits when it is first opened.
+  // The rail list starts a little below the breadcrumb (never touching it). The title block is pushed
+  // down so its first line ("DESIGN LEAD • 2025") sits on the same line as "Overview".
   const alignRail = () => {
-    const eb = document.querySelector('[data-cs-head] p');
+    const head = document.querySelector<HTMLElement>('[data-cs-head]');
+    const eb = head && head.querySelector('p');
     const back = document.querySelector<HTMLElement>('.cs-back');
-    if (!eb || !back) return;
+    const ol = document.querySelector<HTMLElement>('.cs-toc ol');
+    const first = ol && ol.querySelector('a[data-toc]');
+    const page = document.querySelector<HTMLElement>('[data-cs-page]');
+    if (!head || !eb || !back || !ol || !first || !page) return;
+    const k = parseFloat(getComputedStyle(back).fontSize) / 14 || 1;
+    ol.style.top = back.getBoundingClientRect().bottom + 30 * k + 'px';
+    ol.style.transform = 'none';
+    head.style.marginTop = '0px';
+    const sc = page.getBoundingClientRect().width / 1440 || 1;
+    const f = first.getBoundingClientRect();
     const e = eb.getBoundingClientRect();
-    const b = back.getBoundingClientRect();
-    const top = e.top + window.scrollY + e.height / 2 - b.height / 2;
-    back.style.top = Math.max(0, Math.round(top * 10) / 10) + 'px';
+    const delta = f.top + f.height / 2 - (e.top + window.scrollY + e.height / 2) - window.scrollY * 0;
+    head.style.marginTop = Math.max(0, Math.round((delta / sc) * 10) / 10) + 'px';
   };
   alignRail();
   window.addEventListener('load', alignRail);
