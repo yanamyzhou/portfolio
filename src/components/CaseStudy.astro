@@ -310,6 +310,20 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .an-vid { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; border: 1px solid #e5e7eb; box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
   .mo-vid { border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 40px rgba(53, 79, 153, .14); }
   .dz-walk { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 44px rgba(15, 23, 42, .12); }
+  /* Designathon: Stage 2 row spans the full column, text is readable, Stage 3 gets the same border as every other image */
+  .dz-s2 { width: 912px !important; }
+  .dz-s2 > div { width: 100% !important; gap: 24px !important; }
+  .dz-s2 > div > div:first-child { flex: 1 1 0 !important; min-width: 0 !important; height: 300px !important; }
+  .dz-s2 [class*="h-[270"] { height: 298px !important; }
+  .dz-s2 > div > div:last-child { width: 264px !important; flex: none !important; }
+  .dz-s2 > div > div:last-child p { white-space: normal !important; width: auto !important; font-size: 14px !important; line-height: 22px !important; }
+  .dz-s2 > div > div:last-child p[class*="text-[13px]"] { font-size: 16px !important; line-height: 22px !important; }
+  .dz-s3 { border: 1px solid #e5e7eb; box-sizing: border-box; }
+  .dz-trio > div, .dz-walk, .mo-vid, .ill-tile, .cs-photos img { border: 1px solid #e5e7eb; box-sizing: border-box; }
+  .cs-stats > div { background: #EEF3FC !important; border: 1px solid #D9E5F7; box-sizing: border-box; }
+  .dz-trio { margin-top: 10px; }
+  /* the shared "Exploration 01 / Final direction" pill: one fill on every case study */
+  .cs-main div[class*="rounded-[99px]"][class*="border-[#e5e7eb]"] { background: #f3f4f6; }
   .dz-live { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font: 500 16px/1.4 var(--font-sans); color: #4458C4; text-decoration: none; transition: color .2s, gap .2s; }
   .dz-live:hover { color: #2E3F9E; gap: 10px; }
   .dz-live:focus-visible { outline: 2px solid #4458C4; outline-offset: 4px; border-radius: 4px; }
