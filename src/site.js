@@ -25,8 +25,8 @@ export const projects = [
     image: '/images/card-designathon.webp',
     alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
     color: 'var(--card-designathon)',
-    layout: 'browser-raw',
-    video: '/videos/dz-walkthrough.mp4',
+    layout: 'screen',
+    video: '/videos/card-designathon.mp4',
   },
   {
     slug: 'markit',
