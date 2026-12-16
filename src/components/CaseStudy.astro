@@ -169,8 +169,6 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   [data-cs-meta] .grid > div > div > div:not(:first-child) p { font-size: 16px !important; line-height: 24px !important; font-weight: 400 !important; color: #2f2529 !important; }
   .cs-m [data-cs-meta] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 24px !important; }
   .cs-gap { display: block; height: var(--space-paragraph); }
-  /* Nav and footer line up with the case study column (912px at full size) */
-  body:has([data-cs-page]) .nav__inner, body:has([data-cs-page]) .footer__inner { max-width: calc(var(--cs-w, 912px) + var(--gutter) * 2); }
   /* Readable line length: long paragraphs stop at about 80 characters */
   .cs-page p[class*="w-[912px]"]:not(.cs-mock *):not(.cs-phone *), .cs-page div[class*="w-[912px]"][class*="whitespace-pre-wrap"] { max-width: 720px; }
   /* Index numbers: one style everywhere (Figma: 14px, #8B92A0) */
