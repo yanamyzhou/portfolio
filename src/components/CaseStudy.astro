@@ -347,23 +347,25 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-m .mo-row.flip .mo-text { order: 0; }
   /* Designathon illustration system: clouds, stars, tracks */
   .ill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--card-gap); width: 100%; font-family: var(--font-sans); }
-  .ill-card { margin: 0; }
-  .ill-tile { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(165deg, #354F99 0%, #5a78c4 55%, #A6CDF6 100%); }
+  .ill-card { margin: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; padding-bottom: 22px; text-align: center; }
+  .ill-tile { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; background: #fff; }
+  .ill-card .ill-tile { border: 0; border-radius: 0; }
   .ill-tile img { display: block; }
-  .ill-cloud { width: 84%; animation: ill-drift 7s ease-in-out infinite alternate; }
+  .ill-cloud { width: 66%; animation: ill-drift 7s ease-in-out infinite alternate; }
   .ill-starfield { position: absolute; inset: 0; }
-  .ill-star { position: absolute; filter: drop-shadow(0 0 8px rgba(255,190,180,.5)); animation: ill-twinkle 2.8s ease-in-out infinite; }
+  .ill-star { position: absolute; filter: drop-shadow(0 2px 3px rgba(238,125,155,.55)) drop-shadow(0 6px 12px rgba(244,150,170,.35)); animation: ill-star 3.6s ease-in-out infinite; }
   .ill-star.s1 { width: 30%; left: 14%; top: 22%; }
   .ill-star.s2 { width: 19%; left: 60%; top: 14%; animation-delay: -1s; }
-  .ill-star.s3 { width: 17%; left: 62%; top: 58%; transform: rotate(-14deg); animation-delay: -1.9s; }
-  .ill-track { width: 86%; animation: ill-float 4.5s ease-in-out infinite alternate; }
+  .ill-star.s3 { width: 17%; left: 62%; top: 58%; --r: -14deg; animation-delay: -1.9s; }
+  .ill-track { width: 64%; animation: ill-float 4.5s ease-in-out infinite alternate; }
   @keyframes ill-drift { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+  @keyframes ill-star { 0%, 100% { transform: translateY(0) scale(1) rotate(var(--r, 0deg)); } 50% { transform: translateY(-6%) scale(1.07) rotate(calc(var(--r, 0deg) + 4deg)); } }
   @keyframes ill-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
   @keyframes ill-float { from { transform: translateY(4%) rotate(-1deg); } to { transform: translateY(-4%) rotate(1deg); } }
   @media (prefers-reduced-motion: reduce) { .ill-cloud, .ill-star, .ill-track { animation: none; } }
-  .ill-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
-  .ill-card figcaption b { font-size: 15px; font-weight: 500; color: #1a1a1a; }
-  .ill-card figcaption span { font-size: 13px; color: #6b7280; }
+  .ill-card figcaption { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 0; padding: 0 16px; font-family: var(--font-sans); }
+  .ill-card figcaption b { font-size: 17px; font-weight: 500; color: #1a1a1a; }
+  .ill-card figcaption span { font-size: 14px; line-height: 1.4; color: #6b6b73; }
   .cs-m .ill-grid { grid-template-columns: 1fr !important; }
   /* Designathon competitive analysis cards */
   .ca-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--card-gap); width: 100%; padding-top: 24px; }
