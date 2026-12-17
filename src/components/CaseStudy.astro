@@ -233,6 +233,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .cs-toc a[data-toc].is-active { color: var(--accent); }
   .cs-toc a[data-toc].is-active::before { content: ''; position: absolute; left: -22px; top: .85em; width: 6px; height: 6px; margin-top: -3px; background: var(--accent); border-radius: 50%; }
   @media (max-width: 900px) { .cs-toc { display: none; } }
+  html[data-cs-norail] .cs-toc { display: none; }
   .cs-main > div > div[class*="pb-[150px]"] { padding-bottom: 0 !important; }
 
   /* next up */
@@ -351,13 +352,22 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .bm-trio .bm-view { box-shadow: 0 10px 24px rgba(53, 79, 153, .12); }
   .cs-m .bm-trio { grid-template-columns: 1fr; gap: 14px; }
   @media (prefers-reduced-motion: reduce) { .bm-scroll, .bm-pan, .bm-cloud, .bm-sparkles, .bm-swap { animation: none !important; } .bm-swap.b { opacity: 0; } }
+  .ko-card { width: 912px; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 36px 36px 40px; border-radius: 20px; border: 1px solid #e9edf1; background: linear-gradient(110deg, #ffffff 0%, #f6f8fb 60%, #edf2f8 100%); }
+  .ko-text { flex: 1 1 0; min-width: 0; max-width: 420px; }
+  .ko-label { margin: 0; font-size: 13px; letter-spacing: .12em; color: #0f3832; }
+  .ko-sent { margin: 12px 0 0; font-size: 22px; line-height: 32px; color: #141412; }
+  .ko-art { flex: none; width: 344px; }
+  .ko-svg { display: block; width: 100%; height: auto; }
+  .cs-m .ko-card { display: block; padding: 24px 20px 24px; }
+  .cs-m .ko-sent { font-size: 20px; line-height: 29px; }
+  .cs-m .ko-art { width: 100%; max-width: 344px; margin: 24px auto 0; }
   .mt-row { display: flex; gap: 44px; border-top: 1px solid #e5e7eb; padding: 28px 0 30px; }
-  .mt-row > .mt-title { flex: 0 0 260px; }
+  .mt-row > .mt-title { flex: 0 0 250px; }
   .mt-row > .mt-items { flex: 1 1 0; min-width: 0; }
   .mt-items { display: flex; flex-direction: column; gap: 12px; }
-  .mt-item { display: flex; gap: 12px; align-items: flex-start; }
+  .mt-item { display: flex; gap: 10px; align-items: flex-start; }
   .mt-item > p { flex: 1 1 0; min-width: 0; }
-  .mt-item > .cs-mark { flex: 0 0 16px !important; min-width: 16px !important; }
+  .mt-item > .cs-mark { flex: 0 0 18px !important; min-width: 18px !important; overflow: visible; }
   .tt-rows { width: 912px; max-width: 100%; margin-top: 8px; font-family: 'Graphik Trial', Inter, system-ui, sans-serif; }
   .tt-row { display: flex; gap: 32px; padding: 44px 0; border-top: 1px solid #eceef1; }
   .tt-row:last-child { padding-bottom: 8px; }
@@ -486,7 +496,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.ko-card):not(.ko-card *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -712,7 +722,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows';
+    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card';
     let mobile = false, figs = [];
 
     const toMobile = () => {
@@ -835,8 +845,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
       if (fit.clientWidth < PHONE) { toMobile(); return; }
       // Keep text at full size down to 1360px wide by cropping the empty outer margins of the 1440 layout;
       // only scale below that. The rail always sits 8px from the window's left edge.
+      // Browser zoom (pinch / Cmd +) shrinks the window in CSS pixels, so the page must NOT keep shrinking
+      // to fit or it cancels the zoom. The column holds at MAXS and only scales once it would overflow.
       const vw = fit.clientWidth, FIT = 1360, MAXS = 0.94; // MAXS: content column a touch narrower, more air at the sides
-      const s = Math.min(MAXS, vw / FIT);
+      const s = vw >= FIT ? MAXS : Math.min(MAXS, (vw - 48) / 912);
+      document.documentElement.toggleAttribute('data-cs-norail', (vw - 912 * s) / 2 - 16 < 176);
       if (s < 1) {
         page.style.transform = `scale(${s})`;
         page.style.margin = `0 0 0 ${(vw - W * s) / 2}px`;
