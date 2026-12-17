@@ -387,9 +387,11 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .mt-item > p { flex: 1 1 0; min-width: 0; }
   .mt-item > .cs-mark { flex: 0 0 18px !important; min-width: 18px !important; overflow: visible; }
   .tt-rows { width: 912px; max-width: 100%; margin-top: 8px; font-family: 'Graphik Trial', Inter, system-ui, sans-serif; }
-  .tt-row { display: block; padding: 34px 0; border-top: 1px solid #eceef1; }
-  .tt-row:first-child { border-top: 0; padding-top: 16px; }
-  .tt-row:last-child { padding-bottom: 8px; }
+  .tt-row { display: block; box-sizing: border-box; background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); padding: 32px 32px 30px; margin-top: 24px; }
+  .tt-row:first-child { margin-top: 0; }
+  .tt-rows { counter-reset: tt; }
+  .tt-row { counter-increment: tt; }
+  .tt-label::before { content: counter(tt, decimal-leading-zero) "\00a0 \00a0·\00a0 \00a0"; }
   .tt-left { display: block; }
   .tt-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; font-weight: 400; }
   .tt-head { font-size: 20px; line-height: 28px; color: #141412; font-weight: 500; margin-top: 8px; max-width: 760px; }
@@ -402,7 +404,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .tt-sol { display: block; margin-top: 18px; font-size: 15px; line-height: 24px; color: #141412; }
   .tt-sol-l { display: inline; margin-right: 8px; font-size: 15px; line-height: 24px; color: #141412; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 0; }
   .tt-sol-t { display: inline; font-size: 15px; line-height: 24px; color: #141412; font-weight: 400; margin: 0; }
-  .cs-m .tt-row { display: block !important; padding: 28px 0; }
+  .cs-m .tt-row { display: block !important; padding: 22px 18px 22px; margin-top: 16px; }
   .cs-m .tt-pair { display: block !important; margin-top: 18px; }
   .cs-m .tt-col + .tt-col { margin-top: 18px; }
   .cs-m .tt-sol { display: block !important; margin-top: 14px; }
