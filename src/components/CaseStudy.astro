@@ -351,6 +351,15 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .bm-trio .bm-view { box-shadow: 0 10px 24px rgba(53, 79, 153, .12); }
   .cs-m .bm-trio { grid-template-columns: 1fr; gap: 14px; }
   @media (prefers-reduced-motion: reduce) { .bm-scroll, .bm-pan, .bm-cloud, .bm-sparkles, .bm-swap { animation: none !important; } .bm-swap.b { opacity: 0; } }
+  .mt-row { display: flex; gap: 44px; border-top: 1px solid #e5e7eb; padding: 28px 0 30px; }
+  .mt-row > .mt-title { flex: 0 0 260px; }
+  .mt-row > .mt-items { flex: 1 1 0; min-width: 0; }
+  .mt-items { display: flex; flex-direction: column; gap: 12px; }
+  .mt-item { display: flex; gap: 12px; align-items: flex-start; }
+  .mt-item > p { flex: 1 1 0; min-width: 0; }
+  .mt-item > .cs-mark { flex: 0 0 16px !important; min-width: 16px !important; }
+  .cs-m .mt-row { display: block !important; padding: 22px 0 24px; }
+  .cs-m .mt-row > .mt-title { margin-bottom: 14px !important; }
   .cs-m .mo-rows { gap: 40px; }
   .cs-m .mo-row { grid-template-columns: 1fr !important; gap: 16px; }
   .cs-m .mo-row.flip .mo-text { order: 0; }
