@@ -352,6 +352,8 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .bm-trio .bm-view { box-shadow: 0 10px 24px rgba(53, 79, 153, .12); }
   .cs-m .bm-trio { grid-template-columns: 1fr; gap: 14px; }
   @media (prefers-reduced-motion: reduce) { .bm-scroll, .bm-pan, .bm-cloud, .bm-sparkles, .bm-swap { animation: none !important; } .bm-swap.b { opacity: 0; } }
+  .rs-media { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+  .rs-media img { position: absolute; display: block; max-width: none; height: auto; pointer-events: none; }
   .ko-card { width: 912px; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 28px 28px 40px; border-radius: 20px; border: 1px solid #e9edf1; background: linear-gradient(110deg, #ffffff 0%, #f6f8fb 60%, #edf2f8 100%); }
   .ko-text { flex: 1 1 0; min-width: 0; max-width: 560px; }
   .ko-label { margin: 0; font-size: 13px; letter-spacing: .12em; color: #0f3832; }
