@@ -358,6 +358,26 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   .mt-item { display: flex; gap: 12px; align-items: flex-start; }
   .mt-item > p { flex: 1 1 0; min-width: 0; }
   .mt-item > .cs-mark { flex: 0 0 16px !important; min-width: 16px !important; }
+  .tt-rows { width: 912px; max-width: 100%; margin-top: 8px; font-family: 'Graphik Trial', Inter, system-ui, sans-serif; }
+  .tt-row { display: flex; gap: 32px; padding: 44px 0; border-top: 1px solid #eceef1; }
+  .tt-row:last-child { padding-bottom: 8px; }
+  .tt-left { flex: 0 0 244px; display: flex; flex-direction: column; }
+  .tt-label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; font-weight: 500; }
+  .tt-head { font-size: 22px; line-height: 29px; color: #141412; font-weight: 500; margin-top: 10px; }
+  .tt-body { font-size: 15px; line-height: 24px; color: #6b7280; font-weight: 300; margin-top: 12px; }
+  .tt-sol { margin-top: 24px; background: #f1f7f4; border: 1px solid #e2ece7; border-radius: 14px; padding: 16px 18px 18px; min-height: 134px; box-sizing: border-box; }
+  .tt-sol-l { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; font-weight: 500; }
+  .tt-sol-t { font-size: 16px; line-height: 25px; color: #141412; font-weight: 300; margin-top: 8px; }
+  .tt-pair { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tt-col { display: flex; flex-direction: column; min-height: 0; }
+  .tt-cap { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; font-weight: 500; margin-bottom: 10px; }
+  .tt-panel { flex: 1; position: relative; background: #f3f4f6; border-radius: 16px; overflow: hidden; }
+  .tt-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cs-m .tt-row { display: block !important; padding: 32px 0; }
+  .cs-m .tt-pair { display: block !important; margin-top: 24px; }
+  .cs-m .tt-col + .tt-col { margin-top: 20px; }
+  .cs-m .tt-panel { flex: none; aspect-ratio: auto; }
+  .cs-m .tt-panel img { position: static; width: 100%; height: auto; }
   .cs-m .mt-row { display: block !important; padding: 22px 0 24px; }
   .cs-m .mt-row > .mt-title { margin-bottom: 14px !important; }
   .cs-m .mo-rows { gap: 40px; }
@@ -466,7 +486,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -692,7 +712,7 @@ const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p)
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio';
+    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows';
     let mobile = false, figs = [];
 
     const toMobile = () => {
