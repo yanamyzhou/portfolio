@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
+import PasswordGate from '../../components/PasswordGate.astro';
 import '../../styles/case-studies/jpmorganchase.css';
 
 const toc = [
@@ -21,5 +22,6 @@ const toc = [
   title="JPMorganChase Commercial Loan Portal · Amy Zhou"
   description="Designing a unified loan repricing workflow for commercial banking."
 >
+  <PasswordGate hash="7902b3dcfca443a08aad96dbfde6c388f0991ed5e04597fd48088c73a4fb5162" />
   <CaseStudy slug="jpmorganchase" toc={toc} />
 </Base>
