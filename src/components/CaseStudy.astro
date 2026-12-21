@@ -86,8 +86,9 @@ if (heroFirst) {
   }
 }
 const heroReordered = heroFirst && !!heroHead;
-const idx = projects.findIndex((p) => p.slug === slug);
-const next = [1, 2].map((n) => projects[(idx + n) % projects.length]).filter((p) => p.slug !== slug);
+const listed = projects.filter((p) => !p.hidden);
+const idx = listed.findIndex((p) => p.slug === slug);
+const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) % listed.length]).filter((p) => p.slug !== slug);
 ---
 <div class="cs-fit" data-cs-fit style={`background:${background}`}>
     {tocItems.length > 0 && (
