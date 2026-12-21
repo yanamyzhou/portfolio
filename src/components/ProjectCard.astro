@@ -1,7 +1,7 @@
 ---
 import CardMedia from './CardMedia.astro';
 const { project, index = 0 } = Astro.props;
-const { slug, title, blurb, color } = project;
+const { slug, title, blurb, color, company } = project;
 ---
 <a
   href={`/work/${slug}/`}
@@ -10,6 +10,7 @@ const { slug, title, blurb, color } = project;
   style={`--card-color: ${color}; transition-delay: ${(index % 2) * 90}ms;`}
 >
   <CardMedia project={project} index={index} />
+  {company && <p class="card__company">{company}</p>}
   <h2 class="card__title">{title}</h2>
   <p class="card__blurb">{blurb}</p>
 </a>
@@ -21,6 +22,12 @@ const { slug, title, blurb, color } = project;
   .card:hover .card__media video { transform: translateY(-6px) scale(1.015); }
   .card:hover .card__media--screen video { transform: scale(1.015); }
   .card:hover .card__media--full video { transform: scale(1.03); }
+  .card__company {
+    margin-top: var(--s-24);
+    font-size: var(--fs-14, 14px);
+    color: var(--text-muted);
+  }
+  .card__company + .card__title { margin-top: var(--s-4); }
   .card__title {
     margin-top: var(--s-24);
     font-size: var(--type-h3);
