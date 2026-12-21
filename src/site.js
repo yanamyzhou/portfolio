@@ -11,7 +11,7 @@ export const projects = [
   {
     slug: 'claris',
     title: 'CLARIS',
-    blurb: 'Designing a connected workspace for lending field exams',
+    blurb: 'A 0-to-1 platform that connects the fragmented field exam process',
     image: '/images/card-claris.webp',
     alt: 'CLARIS Field Exam execution screen in a browser window',
     color: 'var(--card-claris)',
@@ -19,8 +19,8 @@ export const projects = [
   },
   {
     slug: 'jpmorganchase',
-    title: 'JPMorganChase',
-    blurb: 'Designing a unified loan repricing workflow for commercial banking',
+    title: 'Commercial Loan Portal',
+    blurb: 'A unified loan repricing workflow for commercial banking',
     image: '/images/card-jpmc.webp',
     alt: 'JPMorganChase Commercial Loan Portal repricing screen in a browser window',
     color: 'var(--card-jpmc)',
@@ -30,7 +30,7 @@ export const projects = [
   {
     slug: 'markit',
     title: 'markit',
-    blurb: 'Designing one place to compare grocery prices across stores',
+    blurb: 'One app to compare grocery prices across stores (2nd of 9 teams)',
     image: '/images/card-markit.webp',
     alt: 'Three iPhone screens from the markit grocery app',
     color: 'var(--card-markit)',
@@ -40,7 +40,7 @@ export const projects = [
   {
     slug: 'orange-county-designathon',
     title: 'Orange County Designathon',
-    blurb: 'Designing the official website for a collegiate design hackathon',
+    blurb: 'The official website for a collegiate design hackathon',
     image: '/images/card-designathon.webp',
     alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
     color: 'var(--card-designathon)',
