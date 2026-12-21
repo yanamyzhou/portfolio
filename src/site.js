@@ -10,6 +10,7 @@ export const site = {
 export const projects = [
   {
     slug: 'claris',
+    company: 'JPMorganChase',
     title: 'CLARIS',
     blurb: 'A 0-to-1 platform that connects the fragmented field exam process',
     image: '/images/card-claris.webp',
@@ -19,6 +20,7 @@ export const projects = [
   },
   {
     slug: 'jpmorganchase',
+    company: 'JPMorganChase',
     title: 'Commercial Loan Portal',
     blurb: 'A unified loan repricing workflow for commercial banking',
     image: '/images/card-jpmc.webp',
