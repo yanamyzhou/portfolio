@@ -28,16 +28,6 @@ export const projects = [
     video: '/videos/card-jpmc.mp4',
   },
   {
-    slug: 'orange-county-designathon',
-    title: 'Orange County Designathon',
-    blurb: 'Designing the official website for a collegiate design hackathon',
-    image: '/images/card-designathon.webp',
-    alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
-    color: 'var(--card-designathon)',
-    layout: 'screen',
-    video: '/videos/card-designathon.mp4',
-  },
-  {
     slug: 'markit',
     title: 'markit',
     blurb: 'Designing one place to compare grocery prices across stores',
@@ -46,6 +36,16 @@ export const projects = [
     color: 'var(--card-markit)',
     layout: 'full',
     video: '/videos/mk-card.mp4',
+  },
+  {
+    slug: 'orange-county-designathon',
+    title: 'Orange County Designathon',
+    blurb: 'Designing the official website for a collegiate design hackathon',
+    image: '/images/card-designathon.webp',
+    alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
+    color: 'var(--card-designathon)',
+    layout: 'screen',
+    video: '/videos/card-designathon.mp4',
   },
   {
     slug: 'anteater-awards',
