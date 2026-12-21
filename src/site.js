@@ -9,6 +9,15 @@ export const site = {
 
 export const projects = [
   {
+    slug: 'claris',
+    title: 'CLARIS',
+    blurb: 'Designing a connected workspace for lending field exams',
+    image: '/images/card-claris.webp',
+    alt: 'CLARIS Field Exam execution screen in a browser window',
+    color: 'var(--card-claris)',
+    layout: 'browser',
+  },
+  {
     slug: 'jpmorganchase',
     title: 'JPMorganChase',
     blurb: 'Designing a unified loan repricing workflow for commercial banking',
