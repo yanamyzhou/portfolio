@@ -49,6 +49,7 @@ export const projects = [
   },
   {
     slug: 'anteater-awards',
+    hidden: true, // not listed on the site; the page still exists. Remove this line to bring it back.
     title: 'Anteater Awards',
     blurb: 'Elevating a campus recognition platform through strategic redesign',
     image: '/images/card-anteater.webp',
