@@ -637,8 +637,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   // down so its first line ("DESIGN LEAD • 2025") sits on the same line as "Overview".
   const alignRail = () => {
     const hf = document.querySelector('.cs-hero-first');
-    const mover = hf ? document.querySelector<HTMLElement>('.cs-hero-media--first') : document.querySelector<HTMLElement>('[data-cs-head]');
-    const eb = hf ? mover : mover && mover.querySelector('p');
+    const mover = hf ? document.querySelector<HTMLElement>('.cs-hero-media--first') : (document.querySelector<HTMLElement>('[data-cs-head]') || document.querySelector<HTMLElement>('.cl-root > div'));
+    const eb = hf ? mover : mover && (mover.querySelector('p') || mover);
     const back = document.querySelector<HTMLElement>('.cs-back');
     const ol = document.querySelector<HTMLElement>('.cs-toc ol');
     const first = ol && ol.querySelector('a[data-toc]');
