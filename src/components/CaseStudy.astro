@@ -391,6 +391,10 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .cl-root .cl-dd-l { width: auto !important; }
   .cs-m .cl-root .cl-scroll, .cs-m .cl-root .cl-scroll2 { overflow-x: auto; }
   .cs-m .cl-root .cl-scroll { padding-top: 40px; margin-top: 28px !important; }
+  .cl-tgb { font-family: inherit; font-size: 14px; line-height: 20px; padding: 6px 16px; border: 0; border-radius: 8px; cursor: pointer; background: transparent; color: #6b7280; font-weight: 400; }
+  .cl-tgb[aria-pressed="true"] { background: #f3f4f6; color: #141412; font-weight: 500; }
+  .cl-tgb:focus-visible { outline: 2px solid #00477B; outline-offset: 1px; }
+  .cl-fr[hidden] { display: none; }
   .ko-card { width: 912px; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 28px 28px 40px; border-radius: 20px; border: 1px solid #e9edf1; background: linear-gradient(110deg, #ffffff 0%, #f6f8fb 60%, #edf2f8 100%); }
   .ko-text { flex: 1 1 0; min-width: 0; max-width: 560px; }
   .ko-label { margin: 0; font-size: 13px; letter-spacing: .12em; color: #0f3832; }
@@ -922,5 +926,17 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     const set = () => p.style.setProperty('--vh', p.clientHeight + 'px');
     set();
     new ResizeObserver(set).observe(p);
+  });
+</script>
+
+<script>
+  // CLARIS Designing with AI: Initial prototype / My refinement toggles
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.cl-tgb') as HTMLElement | null;
+    if (!btn) return;
+    const group = btn.closest('.cl-tgl');
+    if (!group) return;
+    group.querySelectorAll('.cl-tgb').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    group.querySelectorAll('.cl-fr').forEach((f) => { (f as HTMLElement).hidden = (f as HTMLElement).dataset.v !== btn.dataset.v; });
   });
 </script>
