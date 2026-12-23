@@ -27,7 +27,8 @@
 
   /* Project card gradients (top color fades to porcelain) */
   --card-claris: #B5D8F2;
-  --card-jpmc: #D9C6EF;
+  --card-jpmc: #EDE0BD;
+  --card-jpmc-fade: #FAF7EE;
   --card-designathon: #F9CFE0;
   --card-markit: #BFE6CD;
   --card-anteater: #A6CAEC;

@@ -27,6 +27,7 @@ export const projects = [
     image: '/images/card-jpmc.webp',
     alt: 'JPMorganChase Commercial Loan Portal repricing screen in a browser window',
     color: 'var(--card-jpmc)',
+    fade: 'var(--card-jpmc-fade)',
     layout: 'screen-fit',
     video: '/videos/card-jpmc.mp4',
   },
