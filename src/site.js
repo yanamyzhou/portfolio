@@ -16,7 +16,7 @@ export const projects = [
     image: '/images/card-claris.webp',
     alt: 'CLARIS Field Exam workspace walkthrough',
     color: 'var(--card-claris)',
-    layout: 'screen-wide',
+    layout: 'screen-fit',
     video: '/videos/card-claris.mp4',
   },
   {
@@ -27,7 +27,7 @@ export const projects = [
     image: '/images/card-jpmc.webp',
     alt: 'JPMorganChase Commercial Loan Portal repricing screen in a browser window',
     color: 'var(--card-jpmc)',
-    layout: 'browser-raw',
+    layout: 'screen-fit',
     video: '/videos/card-jpmc.mp4',
   },
   {
@@ -37,7 +37,7 @@ export const projects = [
     image: '/images/card-markit.webp',
     alt: 'Three iPhone screens from the markit grocery app',
     color: 'var(--card-markit)',
-    layout: 'full',
+    layout: 'screen-fit',
     video: '/videos/mk-card.mp4',
   },
   {
