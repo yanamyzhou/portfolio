@@ -8,9 +8,11 @@ const { project, index = 0, intro = false } = Astro.props;
 const { image, alt, color, layout, video, fade } = project;
 const poster = video ? video.replace('.mp4', '.webp') : undefined;
 import peekaboo from './peekaboo.html?raw';
+import zeroToOne from './zero-to-one.html?raw';
 const peek = intro && project.peekabooIntro;
+const zero = intro && project.zeroIntro;
 ---
-<div data-intro={intro ? (peek ? 'peekaboo' : '') : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
+<div data-intro={intro ? (peek ? 'peekaboo' : zero ? 'zero' : '') : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
   {video ? (
     <video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster} aria-label={alt}>
       <source src={video} type="video/mp4" />
@@ -23,8 +25,9 @@ const peek = intro && project.peekabooIntro;
   ) : (
     <img src={image} alt={alt} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
   )}
-  {intro && !peek && <div class="card__intro" aria-hidden="true"><img src="/images/jpmc-wordmark.svg" alt="" decoding="async" /></div>}
+  {intro && !peek && !zero && <div class="card__intro" aria-hidden="true"><img src="/images/jpmc-wordmark.svg" alt="" decoding="async" /></div>}
   {peek && <div class="card__intro card__intro--pk pk" aria-hidden="true" set:html={peekaboo}></div>}
+  {zero && <div class="card__intro card__intro--pk zt" aria-hidden="true" set:html={zeroToOne}></div>}
 </div>
 {intro && <script is:inline>
   (function () {
@@ -37,7 +40,8 @@ const peek = intro && project.peekabooIntro;
       new IntersectionObserver(function (entries, obs) {
         if (!entries[0].isIntersecting) return;
         obs.disconnect();
-        var delay = card.getAttribute('data-intro') === 'peekaboo' ? 2550 : 1500;
+        var kind = card.getAttribute('data-intro');
+        var delay = kind === 'peekaboo' ? 2550 : kind === 'zero' ? 4100 : 1500;
         if (vid) { vid.pause(); vid.currentTime = 0; setTimeout(function () { vid.play().catch(function () {}); }, delay); }
         var imgs = Array.prototype.slice.call(card.querySelectorAll('.card__intro img'));
         Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })).then(function () {
@@ -130,6 +134,40 @@ const peek = intro && project.peekabooIntro;
   @keyframes pkWave { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
   @keyframes pkCloud { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes pkPulse { from { transform: scale(1); } to { transform: scale(.7) rotate(25deg); } }
+
+  /* CLARIS intro (Work page card only): six disconnected systems float around a "0", merge into it, it becomes "1", then the logo, then the prototype rises */
+  .card__media[data-intro="zero"][data-intro-ready].run video { animation-duration: .75s; animation-delay: 4.1s; }
+  .card__media[data-intro-ready].run .card__intro.zt { animation-delay: 4s; }
+  .zt { --u: calc(30cqw / 228); }
+  .zt .zt-bd { position: absolute; inset: 0; }
+  .run .zt .zt-bd { animation: ztOut .35s ease 3.3s forwards; }
+  .zt .ch { position: absolute; left: calc((var(--x) - 3.5) * 1cqw); top: calc(var(--y) * 1cqw); width: 16cqw; display: flex; flex-direction: column; align-items: center; gap: 1cqw; opacity: 0; transform: scale(0); }
+  .zt .ci { width: 9cqw; height: 9cqw; border-radius: 50%; background: #fff; box-shadow: 0 .5cqw 1.8cqw rgba(60,100,150,.22); display: flex; align-items: center; justify-content: center; }
+  .zt .ch svg { width: 4.6cqw; height: 4.6cqw; stroke: #2B4B7E; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .zt .ch b { font-size: 2cqw; font-weight: 600; color: #2B4B7E; white-space: nowrap; }
+  .run .zt .ch { animation: ztPop .45s cubic-bezier(.3,1.5,.5,1) var(--d) forwards, ztBob 1.2s ease-in-out .5s 1 alternate both, ztZip .5s cubic-bezier(.6,0,.9,.5) var(--z) forwards; }
+  @keyframes ztPop { to { opacity: 1; transform: scale(1); } }
+  @keyframes ztBob { from { margin-top: 0; } to { margin-top: -1.2cqw; } }
+  @keyframes ztZip { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translate(var(--mx), var(--my)) scale(.2); } }
+  .zt .dg { position: absolute; left: 0; right: 0; top: 50%; height: 30cqw; transform: translateY(-50%); text-align: center; }
+  .zt .dg b { position: absolute; left: 0; right: 0; top: 0; font-size: 22cqw; line-height: 1; font-weight: 600; color: #2B4B7E; }
+  .zt .dg .z { opacity: .35; }
+  .zt .dg .o { opacity: 0; transform: scale(.6); }
+  .zt .dg small { position: absolute; left: 0; right: 0; top: 24.5cqw; font-size: 2.6cqw; font-weight: 600; color: #4a5567; letter-spacing: .02em; }
+  .zt .dg small.s2 { opacity: 0; }
+  .run .zt .dg .z { animation: ztZOut .3s ease 2.5s forwards; }
+  .run .zt .dg .o { animation: ztOIn .5s cubic-bezier(.3,1.6,.5,1) 2.55s forwards; }
+  .run .zt .dg small.s1 { animation: ztZOut .25s ease 2.5s forwards; }
+  .run .zt .dg small.s2 { animation: ztFade .4s ease 2.6s forwards; }
+  @keyframes ztZOut { to { opacity: 0; transform: scale(.8); } }
+  @keyframes ztOIn { to { opacity: 1; transform: scale(1); } }
+  @keyframes ztFade { to { opacity: 1; } }
+  @keyframes ztOut { to { opacity: 0; transform: scale(.94); } }
+  .zt .lock { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: calc(18 * var(--u)); transform: translate(-50%, -50%); opacity: 0; }
+  .zt .lock .i { width: calc(63 * var(--u)); height: auto; display: block; }
+  .zt .lock .t { width: calc(147 * var(--u)); height: auto; display: block; }
+  .run .zt .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) 3.4s forwards; }
+  @keyframes ztUp { from { opacity: 0; transform: translate(-50%, -44%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 
   /* CLARIS and the loan portal: same inset and bottom bleed as Design-a-thon, anchored left so the nav/sidebar stays in frame */
   .card__media--screen-left video { object-position: left top; }

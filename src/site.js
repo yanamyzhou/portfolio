@@ -20,6 +20,7 @@ export const projects = [
     fitWhole: true,
     anchorLeft: true,
     video: '/videos/card-claris.mp4',
+    zeroIntro: true,
   },
   {
     slug: 'jpmorganchase',
