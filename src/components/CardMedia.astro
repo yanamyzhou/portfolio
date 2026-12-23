@@ -171,13 +171,19 @@ const zero = intro && project.zeroIntro;
 
   /* CLARIS and the loan portal: same inset and bottom bleed as Design-a-thon, anchored left so the nav/sidebar stays in frame */
   .card__media--screen-left video { object-position: left top; }
-  /* CLARIS: the whole recording, edge to edge, nothing cropped. It sits at the top of the same inset window;
-     the window's own navy sidebar and white canvas continue below the last frame to the card's bottom edge. */
+  /* CLARIS: the recording exactly as recorded (1280x698), whole, nothing cropped and nothing added below it.
+     It sits centered in the card with an even margin around it. */
   .card__media--screen-contain video {
-    object-fit: contain;
-    object-position: top center;
-    background: linear-gradient(90deg, #002A4E 0 14.4%, #EDEEF3 14.4% 21.2%, #FCFCFC 21.2% 100%);
+    height: calc(86.2cqw * 698 / 1280);
+    top: calc((100cqw * 384 / 624 - 86.2cqw * 698 / 1280) / 2);
+    object-fit: fill;
+    border-radius: 2.2cqw;
+    background: transparent;
   }
+  /* the card is taller than the video, so the intro starts it further below the card */
+  .card__media--screen-contain[data-intro-ready]:not(.run) video { transform: translateY(140%); }
+  .card__media--screen-contain[data-intro-ready].run video { animation-name: introRiseTall; }
+  @keyframes introRiseTall { from { transform: translateY(140%); } to { transform: none; } }
 
   /* Wide screen recording shown whole (no side crop), sitting on the bottom edge of the card */
   /* Design-a-thon spacing, but the recording is shown whole (no side crop) */
