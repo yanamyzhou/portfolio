@@ -110,14 +110,14 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         {heroReordered ? (
           <>
             <Fragment set:html={heroPre + heroOpen} />
-            <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} /></div>
+            <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} intro={thisProject.logoIntro || thisProject.peekabooIntro || thisProject.zeroIntro} /></div>
             <Fragment set:html={heroHead} />
             <Fragment set:html={heroAfter} />
           </>
         ) : (
           <>
             <Fragment set:html={heroBefore} />
-            <div class="cs-hero-media"><CardMedia project={thisProject} index={0} /></div>
+            <div class="cs-hero-media"><CardMedia project={thisProject} index={0} intro={thisProject.logoIntro || thisProject.peekabooIntro || thisProject.zeroIntro} /></div>
             <Fragment set:html={heroAfter} />
           </>
         )}
