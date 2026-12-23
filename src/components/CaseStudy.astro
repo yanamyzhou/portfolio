@@ -331,11 +331,12 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .dz-s2 img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center; }
   .dz-s3 { border: 1px solid #e5e7eb; box-sizing: border-box; }
   .dz-trio > div, .dz-walk, .mo-vid, .ill-tile, .cs-photos img { border: 1px solid #e5e7eb; box-sizing: border-box; }
-  .cs-stats > div { background: #fff !important; border: 1px solid #e5e7eb; box-sizing: border-box; }
-  .cs-stats p { font-weight: 400 !important; }
-  .cs-stats p { color: #6b7280 !important; }
-  .cs-stats p[class*="text-[34px]"] { color: var(--stat-color, #C23A73) !important; }
-  .cs-stats > div > div { justify-content: center !important; padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box; }
+  .cs-stats { grid-template-rows: auto !important; }
+  .cs-stats > div { background: var(--stat-fill, #f1f5f9) !important; border: 1px solid var(--stat-fill, #f1f5f9); border-radius: 16px !important; box-sizing: border-box; }
+  .cs-stats p { font-weight: 400 !important; white-space: normal !important; }
+  .cs-stats p { color: #4a5567 !important; font-size: 14px !important; line-height: 21px !important; }
+  .cs-stats p[class*="text-[34px]"] { color: var(--stat-color, #C23A73) !important; font-size: 34px !important; line-height: 34px !important; font-weight: 600 !important; letter-spacing: 0 !important; white-space: nowrap !important; }
+  .cs-stats > div > div { justify-content: flex-start !important; padding: 24px 20px !important; gap: 16px !important; box-sizing: border-box; }
   .dz-trio { margin-top: 10px; }
   /* one shared gap between side-by-side cards on every case study */
   .cs-page, .cs-main { --card-gap: 12px; }
@@ -780,7 +781,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   }
   };
   spacingPass();
-  { const eb = document.querySelector('.cs-main p[id^="sec-"]'); if (eb) document.querySelectorAll('.cs-stats').forEach((el) => el.style.setProperty('--stat-color', getComputedStyle(eb).color)); }
+  { const eb = document.querySelector('.cs-main p[id^="sec-"]'); const tone = { jpmorganchase: ['#865F42', '#F6F0EA'], markit: ['#0F3832', '#EAF3EE'], 'orange-county-designathon': ['#C23A73', '#FCEFF4'] }[location.pathname.split('/').filter(Boolean).pop()]; if (eb) document.querySelectorAll('.cs-stats').forEach((el) => { el.style.setProperty('--stat-color', tone ? tone[0] : getComputedStyle(eb).color); if (tone) el.style.setProperty('--stat-fill', tone[1]); }); }
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
