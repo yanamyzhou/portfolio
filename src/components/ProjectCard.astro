@@ -9,7 +9,7 @@ const { slug, title, blurb, color, company } = project;
   data-cursor="project"
   style={`--card-color: ${color}; transition-delay: ${(index % 2) * 90}ms;`}
 >
-  <CardMedia project={project} index={index} />
+  <CardMedia project={project} index={index} intro={project.logoIntro} />
   {company && <p class="card__company">{company}</p>}
   <h2 class="card__title">{title}</h2>
   <p class="card__blurb">{blurb}</p>

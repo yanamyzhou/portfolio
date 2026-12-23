@@ -4,11 +4,11 @@
  * first image of each case study, so the two are always exactly the same picture.
  * Everything comes from the project entry in src/site.js.
  */
-const { project, index = 0 } = Astro.props;
+const { project, index = 0, intro = false } = Astro.props;
 const { image, alt, color, layout, video, fade } = project;
 const poster = video ? video.replace('.mp4', '.webp') : undefined;
 ---
-<div class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
+<div data-intro={intro ? '' : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
   {video ? (
     <video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster} aria-label={alt}>
       <source src={video} type="video/mp4" />
@@ -21,7 +21,25 @@ const poster = video ? video.replace('.mp4', '.webp') : undefined;
   ) : (
     <img src={image} alt={alt} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
   )}
+  {intro && <div class="card__intro" aria-hidden="true"><img src="/images/jpmc-wordmark.svg" alt="" decoding="async" /></div>}
 </div>
+{intro && <script is:inline>
+  (function () {
+    var cards = document.querySelectorAll('.card__media[data-intro]');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cards.forEach(function (card) {
+      if (reduce || !('IntersectionObserver' in window)) return;
+      card.setAttribute('data-intro-ready', '');
+      var vid = card.querySelector('video');
+      new IntersectionObserver(function (entries, obs) {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        if (vid) { vid.pause(); vid.currentTime = 0; setTimeout(function () { vid.play().catch(function () {}); }, 1500); }
+        card.classList.add('run');
+      }, { threshold: 0.6 }).observe(card);
+    });
+  })();
+</script>}
 
 <style is:global>
   .card__media {
@@ -69,6 +87,19 @@ const poster = video ? video.replace('.mp4', '.webp') : undefined;
     background: var(--card-color);
     transform-origin: 50% 0;
   }
+
+
+  /* Logo intro (Work page card only): wordmark wipes in, then the prototype rises into place */
+  .card__intro { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; }
+  .card__intro img { width: 46cqw; height: auto; display: block; }
+  .card__media[data-intro-ready] .card__intro { display: flex; opacity: 0; }
+  .card__media[data-intro-ready]:not(.run) video { transform: translateY(105%); }
+  .card__media[data-intro-ready].run .card__intro { animation: introOut .5s cubic-bezier(.65,0,.35,1) 1.45s both; }
+  .card__media[data-intro-ready].run .card__intro img { animation: introWipe .8s var(--ease-out) .2s both; }
+  .card__media[data-intro-ready].run video { animation: introRise .7s cubic-bezier(.16,1,.3,1) 1.5s backwards; }
+  @keyframes introWipe { from { clip-path: inset(0 100% 0 0); transform: translateX(-1.6cqw); opacity: 0; } to { clip-path: inset(-5% 0 -5% 0); transform: none; opacity: 1; } }
+  @keyframes introOut { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(-9cqw) scale(.94); filter: blur(3px); } }
+  @keyframes introRise { from { transform: translateY(105%); } to { transform: none; } }
 
   /* CLARIS and the loan portal: same inset and bottom bleed as Design-a-thon, anchored left so the nav/sidebar stays in frame */
   .card__media--screen-left video { object-position: left top; }
