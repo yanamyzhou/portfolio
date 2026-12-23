@@ -72,6 +72,8 @@ const projectTitle = thisProject?.title ?? '';
 // The first image on every case study is the project's card media from site.js (same component, same file)
 const [heroBefore, heroRest] = html.split('<!--cs-hero-->');
 const [, heroAfter] = (heroRest ?? '').split('<!--/cs-hero-->');
+// optional spot inside the page where the project's prototype plays on its own (no card intro)
+const [bodyA, bodyB] = (heroAfter ?? '').split('<!--cs-proto-->');
 const hasHero = heroRest !== undefined && heroAfter !== undefined && !!thisProject;
 // heroFirst: cover on top, then the title block, then the details row (all inside the same column wrapper)
 let heroPre = heroBefore, heroHead = '', heroOpen = '';
@@ -113,13 +115,17 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
             <Fragment set:html={heroPre + heroOpen} />
             <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} intro={thisProject.logoIntro || thisProject.peekabooIntro || thisProject.zeroIntro} /></div>
             <Fragment set:html={heroHead} />
-            <Fragment set:html={heroAfter} />
+            <Fragment set:html={bodyA} />
+            {bodyB !== undefined && <div class="cs-hero-media cs-proto"><CardMedia project={thisProject} index={1} /></div>}
+            {bodyB !== undefined && <Fragment set:html={bodyB} />}
           </>
         ) : (
           <>
             <Fragment set:html={heroBefore} />
             <div class="cs-hero-media"><CardMedia project={thisProject} index={0} intro={thisProject.logoIntro || thisProject.peekabooIntro || thisProject.zeroIntro} /></div>
-            <Fragment set:html={heroAfter} />
+            <Fragment set:html={bodyA} />
+            {bodyB !== undefined && <div class="cs-hero-media cs-proto"><CardMedia project={thisProject} index={1} /></div>}
+            {bodyB !== undefined && <Fragment set:html={bodyB} />}
           </>
         )}
       </>
@@ -212,6 +218,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-page img { max-width: none; }
   .cs-hero-media { width: 912px; max-width: 100%; flex: none; position: relative; }
   .cl-root .cs-hero-media { margin-top: 24px; }
+  .cs-proto { margin-top: 24px; }
+  .cs-m .cs-main .cs-proto { margin-top: -56px; }
   .cs-page { position: relative; }
   .cs-main { position: relative; }
   [id^='sec-'] { scroll-margin-top: 130px; }
@@ -558,7 +566,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.ko-card):not(.ko-card *):not(.ia6):not(.ia6 *):not(.cl):not(.cl *):not(.cl-head):not(.cl-head *):not(.cl-sec):not(.cl-sec > *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-proto *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.ko-card):not(.ko-card *):not(.ia6):not(.ia6 *):not(.cl):not(.cl *):not(.cl-head):not(.cl-head *):not(.cl-sec):not(.cl-sec > *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -784,7 +792,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
+    const OWN = '.cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
     let mobile = false, figs = [];
 
     const toMobile = () => {
