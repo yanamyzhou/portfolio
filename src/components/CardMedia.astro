@@ -75,9 +75,11 @@ const poster = video ? video.replace('.mp4', '.webp') : undefined;
   .card__media--screen-wide video {
     position: absolute;
     left: 4cqw;
-    bottom: 0;
+    top: 6.9cqw;
     width: calc(100% - 8cqw);
-    height: auto;
+    height: calc(100% - 6.9cqw);
+    object-fit: cover;
+    object-position: 20% 0;
     border-radius: 2.2cqw 2.2cqw 0 0;
     box-shadow: 0 1.85cqw 9.2cqw rgba(60, 30, 50, 0.34), 0 0.3cqw 1.5cqw rgba(60, 30, 50, 0.12);
     background: var(--card-color);
