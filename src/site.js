@@ -16,7 +16,8 @@ export const projects = [
     image: '/images/card-claris.webp',
     alt: 'CLARIS Field Exam workspace walkthrough',
     color: 'var(--card-claris)',
-    layout: 'screen-fit',
+    layout: 'screen',
+    anchorLeft: true,
     video: '/videos/card-claris.mp4',
   },
   {
@@ -28,7 +29,8 @@ export const projects = [
     alt: 'JPMorganChase Commercial Loan Portal repricing screen in a browser window',
     color: 'var(--card-jpmc)',
     fade: 'var(--card-jpmc-fade)',
-    layout: 'screen-fit',
+    layout: 'screen',
+    anchorLeft: true,
     video: '/videos/card-jpmc.mp4',
   },
   {
