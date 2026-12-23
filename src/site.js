@@ -37,7 +37,7 @@ export const projects = [
     image: '/images/card-markit.webp',
     alt: 'Three iPhone screens from the markit grocery app',
     color: 'var(--card-markit)',
-    layout: 'screen-fit',
+    layout: 'full',
     video: '/videos/mk-card.mp4',
   },
   {
