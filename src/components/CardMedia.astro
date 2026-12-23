@@ -8,7 +8,7 @@ const { project, index = 0 } = Astro.props;
 const { image, alt, color, layout, video, fade } = project;
 const poster = video ? video.replace('.mp4', '.webp') : undefined;
 ---
-<div class:list={['card__media', `card__media--${layout}`]} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
+<div class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
   {video ? (
     <video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster} aria-label={alt}>
       <source src={video} type="video/mp4" />
@@ -69,6 +69,9 @@ const poster = video ? video.replace('.mp4', '.webp') : undefined;
     background: var(--card-color);
     transform-origin: 50% 0;
   }
+
+  /* CLARIS and the loan portal: same inset and bottom bleed as Design-a-thon, anchored left so the nav/sidebar stays in frame */
+  .card__media--screen-left video { object-position: left top; }
 
   /* Wide screen recording shown whole (no side crop), sitting on the bottom edge of the card */
   /* Design-a-thon spacing, but the recording is shown whole (no side crop) */
