@@ -12,8 +12,8 @@ import zeroToOne from './zero-to-one.html?raw';
 const peek = intro && project.peekabooIntro;
 const zero = intro && project.zeroIntro;
 ---
-<div data-intro={intro ? (peek ? 'peekaboo' : zero ? 'zero' : '') : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
-  {video ? (
+<div role={zero ? 'img' : undefined} aria-label={zero ? alt : undefined} data-intro={intro ? (peek ? 'peekaboo' : zero ? 'zero' : '') : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
+  {zero ? null : video ? (
     <video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster} aria-label={alt}>
       <source src={video} type="video/mp4" />
     </video>
@@ -136,8 +136,11 @@ const zero = intro && project.zeroIntro;
   @keyframes pkPulse { from { transform: scale(1); } to { transform: scale(.7) rotate(25deg); } }
 
   /* CLARIS intro (Work page card only): six disconnected systems float around a "0", merge into it, it becomes "1", then the logo, then the prototype rises */
-  .card__media[data-intro="zero"][data-intro-ready].run video { animation-duration: .75s; animation-delay: 4.1s; }
-  .card__media[data-intro-ready].run .card__intro.zt { animation-delay: 4s; }
+  /* Work card shows only this animation, no mockup: it ends on the logo and stays there */
+  .card__media[data-intro-ready].run .card__intro.zt { animation: none; opacity: 1; }
+  .card__media[data-intro="zero"]:not([data-intro-ready]) .card__intro.zt { display: block; }
+  .card__media[data-intro="zero"]:not([data-intro-ready]) .zt .zt-bd { display: none; }
+  .card__media[data-intro="zero"]:not([data-intro-ready]) .zt .lock { opacity: 1; }
   .zt { --u: calc(46cqw / 228); }
   .zt .zt-bd { position: absolute; inset: 0; }
   .run .zt .zt-bd { animation: ztOut .35s ease 3.3s forwards; }
