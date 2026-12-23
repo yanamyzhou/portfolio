@@ -391,6 +391,20 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .cl-root .cl-dd { flex-direction: column; align-items: stretch !important; gap: 20px !important; }
   .cs-m .cl-root .cl-dd-l { width: auto !important; }
   .cs-m .cl-root .cl-scroll, .cs-m .cl-root .cl-scroll2 { overflow-x: auto; }
+  /* "With CLARIS" box on phones: no sideways overflow, columns stack */
+  .cs-m .cl-root .cl-wc { padding: 22px 18px !important; overflow: hidden; }
+  .cs-m .cl-root .cl-steps > div { width: 20% !important; font-size: 12px !important; line-height: 16px; }
+  .cs-m .cl-root .cl-dots > div:first-child { left: 10% !important; right: 10% !important; }
+  .cs-m .cl-root .cl-dots > div:last-child > div { width: 20% !important; }
+  .cs-m .cl-root .cl-cols { flex-direction: column !important; margin-top: 22px !important; }
+  .cs-m .cl-root .cl-cols > div { border-left: 0 !important; padding: 20px 0 !important; }
+  .cs-m .cl-root .cl-cols > div + div { border-top: 1px solid #e8e8e8; }
+  .cs-m .cl-root .cl-cols > div:first-child { padding-top: 0 !important; }
+  .cs-m .cl-root .cl-cols > div:last-child { padding-bottom: 0 !important; }
+  /* the diagram legend stays on one line on phones */
+  .cs-m .cl-root .cl-legend { flex-wrap: nowrap !important; gap: 2vw !important; font-size: clamp(9.5px, 2.8vw, 12.5px) !important; white-space: nowrap; }
+  .cs-m .cl-root .cl-legend > span { gap: 4px !important; }
+  .cs-m .cl-root .cl-legend i { width: 13px !important; height: 9px !important; border-radius: 3px !important; flex: none; }
   .cs-m .cl-root .cl-scroll { padding-top: 40px; margin-top: 28px !important; }
   .cl-tgb { font-family: inherit; font-size: 14px; line-height: 20px; padding: 6px 16px; border: 0; border-radius: 8px; cursor: pointer; background: transparent; color: #6b7280; font-weight: 400; }
   .cl-tgb[aria-pressed="true"] { background: #f3f4f6; color: #141412; font-weight: 500; }
