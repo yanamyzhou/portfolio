@@ -14,9 +14,10 @@ export const projects = [
     title: 'CLARIS',
     blurb: 'A 0-to-1 platform that connects the fragmented field exam process',
     image: '/images/card-claris.webp',
-    alt: 'CLARIS Field Exam execution screen in a browser window',
+    alt: 'CLARIS Field Exam workspace walkthrough',
     color: 'var(--card-claris)',
-    layout: 'browser',
+    layout: 'screen',
+    video: '/videos/card-claris.mp4',
   },
   {
     slug: 'jpmorganchase',
