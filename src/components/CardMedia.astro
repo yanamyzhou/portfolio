@@ -14,7 +14,7 @@ const zero = intro && project.zeroIntro;
 ---
 <div role={zero ? 'img' : undefined} aria-label={zero ? alt : undefined} data-intro={intro ? (peek ? 'peekaboo' : zero ? 'zero' : '') : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
   {layout === 'phones' && phones ? (
-    <div class="phones" role="img" aria-label={alt}>
+    <div class="phones" data-frame={project.phoneFrame} role="img" aria-label={alt}>
       <div class="ph ph--l"><i class="ph__b b1"></i><i class="ph__b b2"></i><i class="ph__b b3"></i><i class="ph__b b4"></i><div class="ph__scr"><img src={phones.left} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /><b class="ph__isl"></b></div></div>
       <div class="ph ph--c"><i class="ph__b b1"></i><i class="ph__b b2"></i><i class="ph__b b3"></i><i class="ph__b b4"></i><div class="ph__scr"><video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster}><source src={video} type="video/mp4" /></video><b class="ph__isl"></b></div></div>
       <div class="ph ph--r"><i class="ph__b b1"></i><i class="ph__b b2"></i><i class="ph__b b3"></i><i class="ph__b b4"></i><div class="ph__scr"><img src={phones.right} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /><b class="ph__isl"></b></div></div>
@@ -107,21 +107,25 @@ const zero = intro && project.zeroIntro;
   .card__media--phones { padding: 0; display: block; container-type: inline-size;
     background: linear-gradient(180deg, var(--card-color) 0%, color-mix(in srgb, var(--card-color) 45%, #F7F5F7) 55%, #F7F5F7 100%); }
   .phones { position: absolute; inset: 0; }
-  /* iPhone Pro body measured from Michelle Liu's Screen Time Receipt mockup: body 70.6 x 146.6, rim + bezel about 3.9% of the width, corner radius about 15%, island 28.5% x 7.9% */
-  .ph { --w: 25.2cqw; position: absolute; width: var(--w); aspect-ratio: 70.6 / 146.6; padding: calc(var(--w) * .039); border-radius: calc(var(--w) * .15);
-    background: linear-gradient(135deg, #4b4b4f 0%, #303033 40%, #1f1f22 62%, #414145 100%);
-    box-shadow: 0 0 0 calc(var(--w) * .004) rgba(255,255,255,.14) inset, 0 1.2cqw 3cqw rgba(20, 50, 35, .12);
+  /* iPhone Pro body (70.6 x 146.6). Perfectly symmetric: one flat rim colour, one black bezel, no directional gradient, so left and right edges are identical. */
+  .phones { --rim: #232326; --rim-line: rgba(255,255,255,.22); --btn: #2f2f33; }
+  .phones[data-frame="steel"] { --rim: #8e8e93; --rim-line: rgba(255,255,255,.45); --btn: #7a7a7f; }
+  .phones[data-frame="natural"] { --rim: #c8c0b2; --rim-line: rgba(255,255,255,.55); --btn: #b3ab9d; }
+  .phones[data-frame="white"] { --rim: #e7e6e4; --rim-line: rgba(255,255,255,.9); --btn: #d2d1cf; }
+  .ph { --w: 25.2cqw; position: absolute; width: var(--w); aspect-ratio: 70.6 / 146.6; padding: calc(var(--w) * .03); border-radius: calc(var(--w) * .15);
+    background: var(--rim);
+    box-shadow: inset 0 0 0 calc(var(--w) * .0035) var(--rim-line), 0 1.2cqw 3cqw rgba(20, 50, 35, .12);
     transition: transform .7s var(--ease-out); }
-  .ph__b { position: absolute; width: calc(var(--w) * .012); background: linear-gradient(90deg, #3a3a3e, #5c5c60); }
+  .ph__b { position: absolute; width: calc(var(--w) * .012); background: var(--btn); }
   .ph__b.b1, .ph__b.b2, .ph__b.b3 { left: calc(var(--w) * -.01); border-radius: calc(var(--w) * .008) 0 0 calc(var(--w) * .008); }
   .ph__b.b1 { top: 20.6%; height: 4.4%; }
   .ph__b.b2 { top: 28.6%; height: 7.4%; }
   .ph__b.b3 { top: 38.3%; height: 7%; }
-  .ph__b.b4 { right: calc(var(--w) * -.01); top: 31.5%; height: 11.5%; border-radius: 0 calc(var(--w) * .008) calc(var(--w) * .008) 0; background: linear-gradient(270deg, #3a3a3e, #5c5c60); }
+  .ph__b.b4 { right: calc(var(--w) * -.01); top: 31.5%; height: 11.5%; border-radius: 0 calc(var(--w) * .008) calc(var(--w) * .008) 0; }
   .ph--l { left: 7.5cqw; top: 15.8cqw; }
   .ph--c { left: 37.4cqw; top: 5.5cqw; }
   .ph--r { left: 66.8cqw; top: 15.8cqw; }
-  .ph__scr { position: relative; width: 100%; height: 100%; border-radius: calc(var(--w) * .112); overflow: hidden; background: #FBF9F6; box-shadow: 0 0 0 calc(var(--w) * .016) #08080a; }
+  .ph__scr { position: relative; width: 100%; height: 100%; border-radius: calc(var(--w) * .12); overflow: hidden; background: #FBF9F6; box-shadow: 0 0 0 calc(var(--w) * .0095) #050506; }
   .ph__scr img, .ph__scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: none; }
   .ph__isl { position: absolute; top: calc(var(--w) * .03); left: 50%; width: calc(var(--w) * .285); height: calc(var(--w) * .079); transform: translateX(-50%); background: #000; border-radius: 999px; }
   .card:hover .card__media--phones .ph { transform: translateY(-1.2cqw); }
