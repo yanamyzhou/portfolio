@@ -104,10 +104,11 @@ const zero = intro && project.zeroIntro;
 
 
   /* markit: three iPhones (login, the live recording, grocery list), centre phone raised, side phones bleed off the bottom */
-  .card__media--phones { padding: 0; display: block; container-type: inline-size; }
+  .card__media--phones { padding: 0; display: block; container-type: inline-size;
+    background: linear-gradient(180deg, var(--card-color) 0%, color-mix(in srgb, var(--card-color) 45%, #F7F5F7) 55%, #F7F5F7 100%); }
   .phones { position: absolute; inset: 0; }
   .ph { --w: 25.2cqw; position: absolute; width: var(--w); aspect-ratio: 393 / 852; padding: calc(var(--w) * .024); border-radius: calc(var(--w) * .152); background: #0d0d0f;
-    box-shadow: 0 0 0 calc(var(--w) * .007) #4a4a4e, inset 0 0 0 calc(var(--w) * .006) #26262a, 0 2.4cqw 5cqw rgba(20, 50, 35, .22);
+    box-shadow: 0 0 0 calc(var(--w) * .007) #4a4a4e, inset 0 0 0 calc(var(--w) * .006) #26262a, 0 1.6cqw 3.6cqw rgba(20, 50, 35, .13);
     transition: transform .7s var(--ease-out); }
   .ph::before, .ph::after { content: ""; position: absolute; width: calc(var(--w) * .013); background: #34343a; border-radius: calc(var(--w) * .006); }
   .ph::before { left: calc(var(--w) * -.013); top: 17%; height: 13%; }
