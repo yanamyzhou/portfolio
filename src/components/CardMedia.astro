@@ -45,7 +45,23 @@ const zero = intro && project.zeroIntro;
         if (vid) { vid.pause(); vid.currentTime = 0; setTimeout(function () { vid.play().catch(function () {}); }, delay); }
         var imgs = Array.prototype.slice.call(card.querySelectorAll('.card__intro img'));
         Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })).then(function () {
-          requestAnimationFrame(function () { card.classList.add('run'); });
+          requestAnimationFrame(function () {
+            card.classList.add('run');
+            if (kind === 'zero') {
+              /* CLARIS card repeats like a GIF: hold the logo, fade out, restart */
+              (function loop() {
+                setTimeout(function () {
+                  card.classList.add('zfade');
+                  setTimeout(function () {
+                    card.classList.remove('run', 'zfade');
+                    void card.offsetWidth;
+                    card.classList.add('run');
+                    loop();
+                  }, 450);
+                }, 7000);
+              })();
+            }
+          });
         });
       }, { threshold: 0.6 }).observe(card);
     });
@@ -138,6 +154,7 @@ const zero = intro && project.zeroIntro;
   /* CLARIS intro (Work page card only): six disconnected systems float around a "0", merge into it, it becomes "1", then the logo, then the prototype rises */
   /* Work card shows only this animation, no mockup: it ends on the logo and stays there */
   .card__media[data-intro-ready].run .card__intro.zt { animation: none; opacity: 1; }
+  .card__media[data-intro-ready].run.zfade .card__intro.zt { opacity: 0; transition: opacity .4s ease; }
   .card__media[data-intro="zero"]:not([data-intro-ready]) .card__intro.zt { display: block; }
   .card__media[data-intro="zero"]:not([data-intro-ready]) .zt .zt-bd { display: none; }
   .card__media[data-intro="zero"]:not([data-intro-ready]) .zt .lock { opacity: 1; }
