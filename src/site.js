@@ -16,7 +16,7 @@ export const projects = [
     image: '/images/card-claris.webp',
     alt: 'CLARIS Field Exam workspace walkthrough',
     color: 'var(--card-claris)',
-    layout: 'screen',
+    layout: 'screen-wide',
     video: '/videos/card-claris.mp4',
   },
   {
