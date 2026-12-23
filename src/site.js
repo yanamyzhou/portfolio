@@ -35,6 +35,7 @@ export const projects = [
     anchorLeft: true,
     video: '/videos/card-jpmc.mp4',
     logoIntro: true,
+    logoOnly: true, // the card is just the wordmark, replaying like a GIF
   },
   {
     slug: 'markit',
@@ -55,7 +56,7 @@ export const projects = [
     alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
     color: 'var(--card-designathon)',
     layout: 'screen',
-    video: '/videos/card-designathon.mp4',
+    video: '/videos/card-designathon-loop.mp4',
     peekabooIntro: true,
   },
   {
