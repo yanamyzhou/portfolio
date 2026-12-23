@@ -55,7 +55,7 @@ const solo = intro && project.logoOnly;
           requestAnimationFrame(function () {
             card.classList.add('run');
             if (kind === 'peekaboo' && vid) {
-              /* Design-a-thon card repeats like a GIF: intro, one second of the live site, fade out, restart */
+              /* Design-a-thon card repeats like a GIF: intro, a second and a half of the live site, fade out, restart */
               vid.loop = false;
               (function cycle() {
                 setTimeout(function () {
@@ -70,7 +70,7 @@ const solo = intro && project.logoOnly;
                       card.classList.add('run');
                       cycle();
                     }, 450);
-                  }, 1000);
+                  }, 1500);
                 }, delay);
               })();
             }
