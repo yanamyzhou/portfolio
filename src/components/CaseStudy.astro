@@ -213,6 +213,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   /* The site's global img/a rules must not fight the page's own sizing */
   .cs-page img { max-width: none; }
   .cs-hero-media { width: 912px; max-width: 100%; flex: none; position: relative; }
+  .cl-root .cs-hero-media { margin-top: 24px; }
   .cs-page { position: relative; }
   .cs-main { position: relative; }
   [id^='sec-'] { scroll-margin-top: 130px; }
