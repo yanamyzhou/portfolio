@@ -50,7 +50,7 @@ export const projects = [
   },
   {
     slug: 'orange-county-designathon',
-    title: 'Orange County Designathon',
+    title: 'UCI Orange County Designathon',
     blurb: 'The official website for a collegiate design hackathon',
     image: '/images/card-designathon.webp',
     alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',

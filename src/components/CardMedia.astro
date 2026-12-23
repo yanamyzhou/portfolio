@@ -238,11 +238,11 @@ const solo = intro && project.logoOnly;
   @keyframes ztOIn { to { opacity: 1; transform: scale(1); } }
   @keyframes ztFade { to { opacity: 1; } }
   @keyframes ztOut { to { opacity: 0; transform: scale(.94); } }
-  .zt .lock { position: absolute; left: 50%; top: 46%; display: flex; align-items: center; gap: calc(18 * var(--u)); transform: translate(-50%, -50%); opacity: 0; }
+  .zt .lock { position: absolute; left: 50%; top: calc(50% - 5.95cqw); display: flex; align-items: center; gap: calc(18 * var(--u)); transform: translate(-50%, -50%); opacity: 0; }
   .zt .lock .i { width: calc(63 * var(--u)); height: auto; display: block; }
   .zt .lock .t { width: calc(147 * var(--u)); height: auto; display: block; }
-  /* JPMorganChase wordmark, centred under the CLARIS logo */
-  .zt .lock .jw { position: absolute; left: 50%; top: calc(100% + 4.4cqw); width: 21cqw; height: auto; margin-left: -10.5cqw; }
+  /* JPMorganChase wordmark: same width as the CLARIS logo above, ink flush with both of its edges */
+  .zt .lock .jw { position: absolute; left: -.37cqw; top: calc(100% + 4.6cqw); width: 46.76cqw; max-width: none; height: auto; }
   .run .zt .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) 4.6s forwards; }
   @keyframes ztUp { from { opacity: 0; transform: translate(-50%, -44%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 
