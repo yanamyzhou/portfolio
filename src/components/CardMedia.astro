@@ -8,7 +8,7 @@ const { project, index = 0 } = Astro.props;
 const { image, alt, color, layout, video, fade } = project;
 const poster = video ? video.replace('.mp4', '.webp') : undefined;
 ---
-<div class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
+<div class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
   {video ? (
     <video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster} aria-label={alt}>
       <source src={video} type="video/mp4" />
@@ -72,6 +72,13 @@ const poster = video ? video.replace('.mp4', '.webp') : undefined;
 
   /* CLARIS and the loan portal: same inset and bottom bleed as Design-a-thon, anchored left so the nav/sidebar stays in frame */
   .card__media--screen-left video { object-position: left top; }
+  /* CLARIS: the whole recording, edge to edge, nothing cropped. It sits at the top of the same inset window;
+     the window's own navy sidebar and white canvas continue below the last frame to the card's bottom edge. */
+  .card__media--screen-contain video {
+    object-fit: contain;
+    object-position: top center;
+    background: linear-gradient(90deg, #002A4E 0 14.4%, #EDEEF3 14.4% 21.2%, #FCFCFC 21.2% 100%);
+  }
 
   /* Wide screen recording shown whole (no side crop), sitting on the bottom edge of the card */
   /* Design-a-thon spacing, but the recording is shown whole (no side crop) */
