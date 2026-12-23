@@ -33,6 +33,7 @@ export const projects = [
     layout: 'screen',
     anchorLeft: true,
     video: '/videos/card-jpmc.mp4',
+    logoIntro: true,
   },
   {
     slug: 'markit',
