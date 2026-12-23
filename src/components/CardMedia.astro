@@ -116,7 +116,7 @@ const zero = intro && project.zeroIntro;
   .ph__scr { position: absolute; left: 4.5%; top: 1.8%; width: 91%; height: 96.4%; border-radius: 3.2cqw; overflow: hidden; background: #050506; z-index: 1; }
   .ph__scr img, .ph__scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: none; }
   .card:hover .card__media--phones .ph { transform: translateY(-1.2cqw); }
-  .card:hover .card__media--phones img, .card:hover .card__media--phones video { transform: none; }
+  .card:hover .card__media--phones .ph__scr img, .card:hover .card__media--phones .ph__scr video, .card:hover .card__media--phones .ph__frame { transform: none !important; transition: none !important; }
 
   /* Animated cards (same animations as the old site, on Amy's card colours) */
   .card__media video { display: block; transition: transform 0.7s var(--ease-out); }
