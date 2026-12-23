@@ -13,6 +13,7 @@ import path from 'node:path';
 
 import { projects } from '../site.js';
 import CardMedia from './CardMedia.astro';
+import ProjectCard from './ProjectCard.astro';
 const { slug, toc = [] } = Astro.props;
 const background = '#fff'; // case studies are always pure white, edge to edge
 
@@ -130,11 +131,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       <section class="cs-next" aria-label="Next up">
         <p class="cs-next-eyebrow">NEXT UP&hellip;</p>
         <div class="cs-next-grid">
-          {next.map((p) => (
-            <a class="cs-next-card" href={`/work/${p.slug}/`}>
-              <span class="cs-next-thumb"><img src={p.image} alt={p.alt} loading="lazy" decoding="async" /></span>
-              <span class="cs-next-title">{p.title}</span>
-            </a>
+          {next.map((p, i) => (
+            <div class="cs-next-card"><ProjectCard project={p} index={i} /></div>
           ))}
         </div>
       </section>
@@ -242,11 +240,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-next { width: 100%; padding: 80px 0 100px; border-top: 1px solid #efefef; margin-top: 40px; text-align: center; background: #fff; }
   .cs-next-eyebrow { font: 500 var(--type-small)/1 var(--font-sans); letter-spacing: var(--tracking-label); color: #6B7280; margin: 0 0 32px; }
   .cs-next-grid { display: flex; gap: 40px; justify-content: center; }
-  .cs-next-card { width: 440px; text-align: left; text-decoration: none; color: #111; display: block; }
-  .cs-next-thumb { display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #f4f1f3; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
-  .cs-next-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cs-next-card:hover .cs-next-thumb { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(60,40,70,.14); }
-  .cs-next-title { display: block; margin-top: 16px; font: 500 20px/1.3 var(--font-sans); }
+  .cs-next-card { width: 440px; text-align: left; }
+  .cs-next-card .card { cursor: pointer; }
 
   /* one iPhone mockup used across all case studies */
   .cs-phone { position: relative; flex: none; width: var(--pw, 134px); aspect-ratio: 436 / 915; filter: drop-shadow(0 calc(var(--pw, 134px) * .06) calc(var(--pw, 134px) * .09) rgba(24, 52, 40, .22)); }
@@ -254,6 +249,10 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-phone .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .cs-phone::after { content: ""; position: absolute; inset: 0; background: url(/images/work/markit/phone-frame.webp) center / 100% 100% no-repeat; pointer-events: none; }
   .cs-phone > i { display: none; }
+  /* iPhone 15 Pro frame (same as the Work card) */
+  .cs-phone.cs-phone--15 { aspect-ratio: 1306 / 2668; }
+  .cs-phone.cs-phone--15 .scr { left: 4.5%; top: 1.8%; width: 91%; height: 96.4%; border-radius: calc(var(--pw, 134px) * .125); background: #050506; }
+  .cs-phone.cs-phone--15::after { background: url(/images/work/markit/iphone-15-pro-frame.webp) center / 100% 100% no-repeat; }
   .cs-mock { width: 100%; box-sizing: border-box; padding: 40px 0 0; height: 354px; overflow: hidden; border-radius: 10px; background: linear-gradient(160deg, #d9efe4 0%, #c3e3d6 55%, #a9d4c4 100%); }
   .cs-mock-row { display: flex; justify-content: center; align-items: flex-start; gap: 44px; }
 
