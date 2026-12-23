@@ -17,6 +17,7 @@ export const projects = [
     alt: 'CLARIS Field Exam workspace walkthrough',
     color: 'var(--card-claris)',
     layout: 'screen',
+    fitWhole: true,
     anchorLeft: true,
     video: '/videos/card-claris.mp4',
   },
