@@ -54,6 +54,7 @@ export const projects = [
     color: 'var(--card-designathon)',
     layout: 'screen',
     video: '/videos/card-designathon.mp4',
+    peekabooIntro: true,
   },
   {
     slug: 'anteater-awards',
