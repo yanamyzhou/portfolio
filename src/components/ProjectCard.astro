@@ -1,7 +1,7 @@
 ---
 import CardMedia from './CardMedia.astro';
 const { project, index = 0 } = Astro.props;
-const { slug, title, blurb, color, company } = project;
+const { slug, title, blurb, color } = project;
 ---
 <a
   href={`/work/${slug}/`}
@@ -10,7 +10,6 @@ const { slug, title, blurb, color, company } = project;
   style={`--card-color: ${color}; transition-delay: ${(index % 2) * 90}ms;`}
 >
   <CardMedia project={project} index={index} intro={project.logoIntro || project.peekabooIntro || project.zeroIntro} />
-  {company && <p class="card__company">{company}</p>}
   <h2 class="card__title">{title}</h2>
   <p class="card__blurb">{blurb}</p>
 </a>
