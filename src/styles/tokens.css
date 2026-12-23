@@ -26,10 +26,10 @@
   --pearl: rgba(255, 255, 255, 0.78);
 
   /* Project card gradients (top color fades to porcelain) */
-  --card-claris: #B4D2E8;
-  --card-jpmc: #D4C3E5;
+  --card-claris: #B5D8F2;
+  --card-jpmc: #D9C6EF;
   --card-designathon: #F9CFE0;
-  --card-markit: #BDEBD3;
+  --card-markit: #BFE6CD;
   --card-anteater: #A6CAEC;
 
   /* ---------- Typography system (see src/styles/TYPOGRAPHY.md) ----------
