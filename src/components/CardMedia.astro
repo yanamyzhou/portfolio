@@ -224,11 +224,11 @@ const solo = intro && project.logoOnly;
   @keyframes ztPop { to { opacity: 1; transform: scale(1); } }
   @keyframes ztBob { from { margin-top: 0; } to { margin-top: -1.2cqw; } }
   @keyframes ztZip { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translate(var(--mx), var(--my)) scale(.2); } }
-  .zt .dg { position: absolute; left: 0; right: 0; top: 50%; height: 30cqw; transform: translateY(-50%); text-align: center; }
+  .zt .dg { position: absolute; left: 0; right: 0; top: calc(50% - 4cqw); height: 30cqw; transform: translateY(-50%); text-align: center; }
   .zt .dg b { position: absolute; left: 0; right: 0; top: 0; font-size: 22cqw; line-height: 1; font-weight: 600; color: #2B4B7E; }
   .zt .dg .z { opacity: .35; }
   .zt .dg .o { opacity: 0; transform: scale(.6); }
-  .zt .dg small { position: absolute; left: 0; right: 0; top: 24.5cqw; font-size: 2.6cqw; font-weight: 600; color: #4a5567; letter-spacing: .02em; }
+  .zt .dg small { position: absolute; left: 0; right: 0; top: 24cqw; font-size: 3cqw; font-weight: 600; color: #4a5567; }
   .zt .dg small.s2 { opacity: 0; }
   .run .zt .dg .z { animation: ztZOut .3s ease 2.8s forwards; }
   .run .zt .dg .o { animation: ztOIn .5s cubic-bezier(.3,1.6,.5,1) 2.85s forwards; }
@@ -238,9 +238,11 @@ const solo = intro && project.logoOnly;
   @keyframes ztOIn { to { opacity: 1; transform: scale(1); } }
   @keyframes ztFade { to { opacity: 1; } }
   @keyframes ztOut { to { opacity: 0; transform: scale(.94); } }
-  .zt .lock { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: calc(18 * var(--u)); transform: translate(-50%, -50%); opacity: 0; }
+  .zt .lock { position: absolute; left: 50%; top: 46%; display: flex; align-items: center; gap: calc(18 * var(--u)); transform: translate(-50%, -50%); opacity: 0; }
   .zt .lock .i { width: calc(63 * var(--u)); height: auto; display: block; }
   .zt .lock .t { width: calc(147 * var(--u)); height: auto; display: block; }
+  /* JPMorganChase wordmark, centred under the CLARIS logo */
+  .zt .lock .jw { position: absolute; left: 50%; top: calc(100% + 4.4cqw); width: 21cqw; height: auto; margin-left: -10.5cqw; }
   .run .zt .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) 4.6s forwards; }
   @keyframes ztUp { from { opacity: 0; transform: translate(-50%, -44%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 
