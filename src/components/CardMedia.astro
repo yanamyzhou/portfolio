@@ -74,10 +74,10 @@ const poster = video ? video.replace('.mp4', '.webp') : undefined;
   /* Design-a-thon spacing, but the recording is shown whole (no side crop) */
   .card__media--screen-fit {
     padding: 0; container-type: inline-size;
-    /* holds its hue longer before fading, and never fades all the way to gray-white */
+    /* clear top-to-bottom fade, ending almost white like the Design-a-thon card */
     background:
       radial-gradient(120% 80% at 85% 0%, rgba(255,255,255,0.3), transparent 60%),
-      linear-gradient(180deg, var(--card-color) 0%, var(--card-color) 32%, color-mix(in srgb, var(--card-color) 78%, #F7F5F7) 65%, color-mix(in srgb, var(--card-color) 45%, #F7F5F7) 100%);
+      linear-gradient(180deg, var(--card-color) 0%, color-mix(in srgb, var(--card-color) 55%, #FBFAFB) 45%, color-mix(in srgb, var(--card-color) 18%, #FBFAFB) 78%, #FBFAFB 100%);
   }
   .card__media--screen-fit video {
     position: absolute;
