@@ -85,7 +85,7 @@ const solo = intro && project.logoOnly;
                     card.classList.add('run');
                     loop();
                   }, 450);
-                }, kind === 'solo' ? 4000 : 7000);
+                }, +card.getAttribute('data-loop') || (kind === 'solo' ? 4000 : 7000));
               })();
             }
           });
@@ -215,12 +215,12 @@ const solo = intro && project.logoOnly;
   .card__media[data-intro="zero"]:not([data-intro-ready]) .zt .lock { opacity: 1; }
   .zt { --u: calc(46cqw / 228); }
   .zt .zt-bd { position: absolute; inset: 0; }
-  .run .zt .zt-bd { animation: ztOut .35s ease 4.5s forwards; }
+  .run .zt .zt-bd { animation: ztOut .35s ease calc(var(--t0, 0s) + 4.5s) forwards; }
   .zt .ch { position: absolute; left: calc((var(--x) - 3.5) * 1cqw); top: calc(var(--y) * 1cqw); width: 16cqw; display: flex; flex-direction: column; align-items: center; gap: 1cqw; opacity: 0; transform: scale(0); }
   .zt .ci { width: 9cqw; height: 9cqw; border-radius: 50%; background: #fff; box-shadow: 0 .5cqw 1.8cqw rgba(60,100,150,.22); display: flex; align-items: center; justify-content: center; }
   .zt .ch svg { width: 4.6cqw; height: 4.6cqw; stroke: #2B4B7E; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .zt .ch b { font-size: 2cqw; font-weight: 600; color: #2B4B7E; white-space: nowrap; }
-  .run .zt .ch { animation: ztPop .5s cubic-bezier(.3,1.5,.5,1) var(--d) forwards, ztBob 1.35s ease-in-out .56s 1 alternate both, ztZip .56s cubic-bezier(.6,0,.9,.5) var(--z) forwards; }
+  .run .zt .ch { animation: ztPop .5s cubic-bezier(.3,1.5,.5,1) calc(var(--t0, 0s) + var(--d)) forwards, ztBob 1.35s ease-in-out calc(var(--t0, 0s) + .56s) 1 alternate both, ztZip .56s cubic-bezier(.6,0,.9,.5) calc(var(--t0, 0s) + var(--z)) forwards; }
   @keyframes ztPop { to { opacity: 1; transform: scale(1); } }
   @keyframes ztBob { from { margin-top: 0; } to { margin-top: -1.2cqw; } }
   @keyframes ztZip { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translate(var(--mx), var(--my)) scale(.2); } }
@@ -230,10 +230,10 @@ const solo = intro && project.logoOnly;
   .zt .dg .o { opacity: 0; transform: scale(.6); }
   .zt .dg small { position: absolute; left: 0; right: 0; top: 24cqw; font-size: 3cqw; font-weight: 600; color: #4a5567; }
   .zt .dg small.s2 { opacity: 0; }
-  .run .zt .dg .z { animation: ztZOut .3s ease 2.8s forwards; }
-  .run .zt .dg .o { animation: ztOIn .5s cubic-bezier(.3,1.6,.5,1) 2.85s forwards; }
-  .run .zt .dg small.s1 { animation: ztZOut .25s ease 2.8s forwards; }
-  .run .zt .dg small.s2 { animation: ztFade .4s ease 2.9s forwards; }
+  .run .zt .dg .z { animation: ztZOut .3s ease calc(var(--t0, 0s) + 2.8s) forwards; }
+  .run .zt .dg .o { animation: ztOIn .5s cubic-bezier(.3,1.6,.5,1) calc(var(--t0, 0s) + 2.85s) forwards; }
+  .run .zt .dg small.s1 { animation: ztZOut .25s ease calc(var(--t0, 0s) + 2.8s) forwards; }
+  .run .zt .dg small.s2 { animation: ztFade .4s ease calc(var(--t0, 0s) + 2.9s) forwards; }
   @keyframes ztZOut { to { opacity: 0; transform: scale(.8); } }
   @keyframes ztOIn { to { opacity: 1; transform: scale(1); } }
   @keyframes ztFade { to { opacity: 1; } }
@@ -243,7 +243,21 @@ const solo = intro && project.logoOnly;
   .zt .lock .t { width: calc(147 * var(--u)); height: auto; display: block; }
   /* JPMorganChase wordmark: same width as the CLARIS logo above, ink flush with both of its edges */
   .zt .lock .jw { position: absolute; left: -.37cqw; top: calc(100% + 4.6cqw); width: 46.76cqw; max-width: none; height: auto; }
-  .run .zt .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) 4.6s forwards; }
+  /* one logo at a time: JPMorganChase either opens the story or closes it, at the same size and place as CLARIS */
+  .zt .jp1 { position: absolute; left: 50%; top: 50%; width: 46.76cqw; max-width: none; height: auto; transform: translate(-50%, -50%); opacity: 0; }
+  .zt--first, .zt--swap { --one: 1; }
+  .zt--first .lock .jw, .zt--swap .lock .jw { display: none; }
+  .zt--first .lock, .zt--swap .lock { top: 50%; }
+  .zt--first { --t0: 1.9s; }
+  .run .zt--first .jp1 { animation: ztJp .5s cubic-bezier(.2,.9,.3,1) .1s both, ztJpOut .4s cubic-bezier(.5,0,.8,.4) 1.6s forwards; }
+  .run .zt--swap .jp1 { animation: ztJp .55s cubic-bezier(.2,.9,.3,1) 6.75s both; }
+  .run .zt--first .dg { animation: ztDg .35s ease 1.95s both; }
+  @keyframes ztDg { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ztJp { from { opacity: 0; transform: translate(-50%, -38%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+  @keyframes ztJpOut { to { opacity: 0; transform: translate(-50%, -66%); } }
+  @keyframes ztLkOut { to { opacity: 0; transform: translate(-50%, -62%); } }
+  .run .zt .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) calc(var(--t0, 0s) + 4.6s) forwards; }
+  .run .zt--swap .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) calc(var(--t0, 0s) + 4.6s) forwards, ztLkOut .35s cubic-bezier(.5,0,.8,.4) 6.5s forwards; }
   @keyframes ztUp { from { opacity: 0; transform: translate(-50%, -44%); } to { opacity: 1; transform: translate(-50%, -50%); } }
 
   /* CLARIS and the loan portal: same inset and bottom bleed as Design-a-thon, anchored left so the nav/sidebar stays in frame */
