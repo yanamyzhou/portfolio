@@ -5,7 +5,7 @@
  * Everything comes from the project entry in src/site.js.
  */
 const { project, index = 0, intro = false } = Astro.props;
-const { image, alt, color, layout, video, fade } = project;
+const { image, alt, color, layout, video, fade, phones } = project;
 const poster = video ? video.replace('.mp4', '.webp') : undefined;
 import peekaboo from './peekaboo.html?raw';
 import zeroToOne from './zero-to-one.html?raw';
@@ -13,7 +13,13 @@ const peek = intro && project.peekabooIntro;
 const zero = intro && project.zeroIntro;
 ---
 <div role={zero ? 'img' : undefined} aria-label={zero ? alt : undefined} data-intro={intro ? (peek ? 'peekaboo' : zero ? 'zero' : '') : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
-  {zero ? null : video ? (
+  {layout === 'phones' && phones ? (
+    <div class="phones" role="img" aria-label={alt}>
+      <div class="ph ph--l"><div class="ph__scr"><img src={phones.left} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /><b class="ph__isl"></b></div></div>
+      <div class="ph ph--c"><div class="ph__scr"><video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster}><source src={video} type="video/mp4" /></video><b class="ph__isl"></b></div></div>
+      <div class="ph ph--r"><div class="ph__scr"><img src={phones.right} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /><b class="ph__isl"></b></div></div>
+    </div>
+  ) : zero ? null : video ? (
     <video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster} aria-label={alt}>
       <source src={video} type="video/mp4" />
     </video>
@@ -95,6 +101,25 @@ const zero = intro && project.zeroIntro;
     border-radius: 10px 10px 0 0;
     box-shadow: 0 10px 40px rgba(30, 60, 90, 0.14);
   }
+
+
+  /* markit: three iPhones (login, the live recording, grocery list), centre phone raised, side phones bleed off the bottom */
+  .card__media--phones { padding: 0; display: block; container-type: inline-size; }
+  .phones { position: absolute; inset: 0; }
+  .ph { --w: 25.2cqw; position: absolute; width: var(--w); aspect-ratio: 393 / 852; padding: calc(var(--w) * .024); border-radius: calc(var(--w) * .152); background: #0d0d0f;
+    box-shadow: 0 0 0 calc(var(--w) * .007) #4a4a4e, inset 0 0 0 calc(var(--w) * .006) #26262a, 0 2.4cqw 5cqw rgba(20, 50, 35, .22);
+    transition: transform .7s var(--ease-out); }
+  .ph::before, .ph::after { content: ""; position: absolute; width: calc(var(--w) * .013); background: #34343a; border-radius: calc(var(--w) * .006); }
+  .ph::before { left: calc(var(--w) * -.013); top: 17%; height: 13%; }
+  .ph::after { right: calc(var(--w) * -.013); top: 24%; height: 9%; }
+  .ph--l { left: 7.5cqw; top: 15.8cqw; }
+  .ph--c { left: 37.4cqw; top: 5.5cqw; }
+  .ph--r { left: 66.8cqw; top: 15.8cqw; }
+  .ph__scr { position: relative; width: 100%; height: 100%; border-radius: calc(var(--w) * .128); overflow: hidden; background: #FBF9F6; }
+  .ph__scr img, .ph__scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: none; }
+  .ph__isl { position: absolute; top: calc(var(--w) * .03); left: 50%; width: calc(var(--w) * .3); height: calc(var(--w) * .088); transform: translateX(-50%); background: #000; border-radius: 999px; }
+  .card:hover .card__media--phones .ph { transform: translateY(-1.2cqw); }
+  .card:hover .card__media--phones img, .card:hover .card__media--phones video { transform: none; }
 
   /* Animated cards (same animations as the old site, on Amy's card colours) */
   .card__media video { display: block; transition: transform 0.7s var(--ease-out); }

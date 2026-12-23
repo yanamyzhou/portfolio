@@ -43,8 +43,9 @@ export const projects = [
     image: '/images/card-markit.webp',
     alt: 'Three iPhone screens from the markit grocery app',
     color: 'var(--card-markit)',
-    layout: 'full',
-    video: '/videos/mk-card.mp4',
+    layout: 'phones',
+    phones: { left: '/images/work/markit/card-login.webp', right: '/images/work/markit/card-list.webp' },
+    video: '/videos/card-markit-phone.mp4',
   },
   {
     slug: 'orange-county-designathon',
