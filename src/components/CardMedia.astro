@@ -48,33 +48,31 @@ const solo = intro && project.logoOnly;
         if (!entries[0].isIntersecting) return;
         obs.disconnect();
         var kind = card.getAttribute('data-intro');
-        var delay = kind === 'peekaboo' ? 4300 : kind === 'zero' ? 4100 : 1500;
+        var delay = kind === 'peekaboo' ? 4150 : kind === 'zero' ? 4100 : 1500;
         if (vid) { vid.pause(); vid.currentTime = 0; if (kind !== 'peekaboo') setTimeout(function () { vid.play().catch(function () {}); }, delay); }
         var imgs = Array.prototype.slice.call(card.querySelectorAll('.card__intro img'));
         Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })).then(function () {
           requestAnimationFrame(function () {
             card.classList.add('run');
             if (kind === 'peekaboo' && vid) {
-              /* Design-a-thon card repeats like a GIF: intro, three sections of the site, fade out, restart */
+              /* Design-a-thon card repeats like a GIF: intro, one second of the live site, fade out, restart */
               vid.loop = false;
-              var playClip = function () { setTimeout(function () { vid.play().catch(function () {}); }, delay); };
-              vid.addEventListener('ended', function () {
+              (function cycle() {
                 setTimeout(function () {
-                  card.classList.add('zfade');
+                  vid.play().catch(function () {});
                   setTimeout(function () {
-                    vid.currentTime = 0;
-                    card.classList.remove('run', 'zfade');
-                    void card.offsetWidth;
-                    card.classList.add('run');
-                    playClip();
-                  }, 450);
-                }, 1000);
-              });
-              /* some browsers pause muted clips in background tabs: pick up where it stopped */
-              document.addEventListener('visibilitychange', function () {
-                if (!document.hidden && vid.paused && !vid.ended && vid.currentTime > 0) vid.play().catch(function () {});
-              });
-              playClip();
+                    vid.pause();
+                    card.classList.add('zfade');
+                    setTimeout(function () {
+                      vid.currentTime = 0;
+                      card.classList.remove('run', 'zfade');
+                      void card.offsetWidth;
+                      card.classList.add('run');
+                      cycle();
+                    }, 450);
+                  }, 1000);
+                }, delay);
+              })();
             }
             if (kind === 'zero' || kind === 'solo') {
               /* CLARIS and JPMorganChase cards repeat like a GIF: hold the logo, fade out, restart */
