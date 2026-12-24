@@ -15,6 +15,7 @@ export const projects = [
     blurb: 'A 0-to-1 platform that connects the fragmented field exam process',
     image: '/images/card-claris.webp',
     alt: 'CLARIS Field Exam workspace walkthrough',
+    animAlt: 'Animation: six disconnected systems become one connected field exam workspace, CLARIS',
     color: 'var(--card-claris)',
     layout: 'screen',
     fitWhole: true,
@@ -29,13 +30,13 @@ export const projects = [
     blurb: 'A unified loan repricing workflow for commercial banking',
     image: '/images/card-jpmc.webp',
     alt: 'JPMorganChase Commercial Loan Portal repricing screen in a browser window',
+    animAlt: 'JPMorganChase logo',
     color: 'var(--card-jpmc)',
     fade: 'var(--card-jpmc-fade)',
     layout: 'screen',
     anchorLeft: true,
     video: '/videos/card-jpmc.mp4',
-    logoIntro: true,
-    logoOnly: true, // the card is just the wordmark, replaying like a GIF
+    scene: { name: 'loan-portal', loop: 6.8 }, // light sweeping across the wordmark
   },
   {
     slug: 'markit',
@@ -43,10 +44,12 @@ export const projects = [
     blurb: 'One app to compare grocery prices across stores (2nd of 9 teams)',
     image: '/images/card-markit.webp',
     alt: 'Three iPhone screens from the markit grocery app',
+    animAlt: 'Animation: Amy and her mom share one grocery list, buy it all at the cheapest store, and eat hot pot together',
     color: 'var(--card-markit)',
     layout: 'phones',
     phones: { left: '/images/work/markit/card-login.webp', right: '/images/work/markit/card-list.webp' },
     video: '/videos/card-markit-phone.mp4',
+    scene: { name: 'markit', loop: 23.8, rate: 0.92 }, // one list, one stop: hot pot with Mom
   },
   {
     slug: 'orange-county-designathon',
@@ -54,10 +57,11 @@ export const projects = [
     blurb: 'The official website for a collegiate design hackathon',
     image: '/images/card-designathon.webp',
     alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
+    animAlt: 'Animation: animals play hide and peek in the clouds, then the Designathon 2025 website appears',
     color: 'var(--card-designathon)',
     layout: 'screen',
     video: '/videos/card-designathon-loop.mp4',
-    peekabooIntro: true,
+    scene: { name: 'designathon', loop: 7.75 }, // hide and peek
   },
   {
     slug: 'anteater-awards',
