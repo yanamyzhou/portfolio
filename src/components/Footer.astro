@@ -92,12 +92,13 @@ const year = new Date().getFullYear();
   /* the next stop: golden hour. The words sit on ivory, the street sits under them */
   .has-fb.has-ns .footer__inner{padding-bottom:0}
   .fb.ns:after{height:1px}.fb.ns .fb-in{bottom:0}
-  .fb.ns{background:linear-gradient(180deg,rgba(251,249,248,0) 0,rgba(248,236,238,.9) 34%,#F6E3E8 62%,#F3DAE2 86%)}
-  .ns-halo{position:absolute;left:380px;top:-86px;width:520px;height:300px;background:radial-gradient(closest-side,rgba(252,214,222,.85),rgba(246,208,220,.45) 42%,rgba(245,212,224,.16) 72%,rgba(245,200,216,0))}
-  .ns-sun{opacity:.55;filter:brightness(1.05) saturate(.8);position:absolute;left:552px;top:-27px;width:176px;height:176px;max-width:none}
+  .fb.ns{background:linear-gradient(180deg,rgba(251,249,248,0) 0,rgba(250,245,245,.9) 34%,#F8EEF0 62%,#F7E9ED 86%)}
+  .fb.ns img[src*=nsb]{filter:saturate(.6) brightness(1.035)}
+  .ns-halo{position:absolute;left:380px;top:-86px;width:520px;height:300px;background:radial-gradient(closest-side,rgba(255,226,158,.8),rgba(255,229,178,.42) 42%,rgba(255,233,200,.14) 72%,rgba(255,236,210,0))}
+  .ns-sun{opacity:.75;filter:hue-rotate(36deg) brightness(1.06) saturate(.9);position:absolute;left:552px;top:-27px;width:176px;height:176px;max-width:none}
   /* low warm light over the whole street, strongest near the sun, and its reflection on the road */
-  .ns-warm{position:absolute;left:0;top:0;width:1280px;height:134px;background:radial-gradient(520px 150px at 50% 46%,rgba(236,130,165,.28),rgba(238,148,180,.18) 55%,rgba(240,170,196,.12));mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(transparent 6%,#000 30%);mask-image:linear-gradient(transparent 6%,#000 30%)}
-  .ns-road{position:absolute;left:490px;top:108px;width:300px;height:40px;background:radial-gradient(closest-side,rgba(246,178,192,.5),rgba(246,188,204,0));mix-blend-mode:multiply}
+  .ns-warm{position:absolute;left:0;top:0;width:1280px;height:134px;background:radial-gradient(520px 150px at 50% 46%,rgba(236,150,180,.08),rgba(238,170,196,.05) 55%,rgba(240,188,208,.03));mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(transparent 6%,#000 30%);mask-image:linear-gradient(transparent 6%,#000 30%)}
+  .ns-road{position:absolute;left:490px;top:108px;width:300px;height:40px;background:radial-gradient(closest-side,rgba(255,220,150,.3),rgba(255,226,170,0));mix-blend-mode:multiply}
   .ns .fb-cl{animation:fbCl 19s ease-in-out var(--d) infinite alternate!important}
   .ns-lit{opacity:0;transition:opacity 1.6s calc(.8s + var(--d))}.go .ns-lit{opacity:.9}
   .ns-gl{position:absolute;width:60px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,104,.85),rgba(255,214,130,.3) 55%,rgba(255,226,150,0));opacity:0;transition:opacity 2s 1s}.go .ns-gl{opacity:.9}
