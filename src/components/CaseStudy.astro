@@ -355,7 +355,13 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-main div[class*="grid-cols-[____216px_216px_216px_216.01px]"] { gap: var(--card-gap) !important; grid-template-columns: repeat(4, 1fr) !important; }
   /* check / cross icons centre on the first text line */
   .cs-main div[class*="items-start"]:has(> div > div > [class*="size-[13px]"]) { align-items: flex-start !important; }
-  .cs-main div[class*="items-start"]:has(> div > div > [class*="size-[13px]"]) > div > div[class*="pt-["] { padding-top: 0 !important; margin-top: -2px !important; }
+  /* exploration bullets: every icon keeps its size and is centred on the first line of its text */
+  .cs-main:not(#_):not(#__) div[class*="items-start"]:has(> div > div > [class*="size-[13px]"]) > div:first-child { flex: 0 0 13px !important; width: 13px !important; }
+  .cs-main:not(#_):not(#__) div[class*="items-start"]:has(> div > div > [class*="size-[13px]"]) > div:nth-child(2) { flex: 0 1 auto; min-width: 0 !important; }
+  .cs-main:not(#_):not(#__) div[class*="items-start"]:has(> div > div > [class*="size-[13px]"]) > div:first-child > div { align-items: center !important; height: 17.6px !important; margin: 0 !important; padding: 0 !important; }
+  .cs-main:not(#_):not(#__) [class*="size-[13px]"]:has(> img) { flex: none !important; width: 13px !important; height: 13px !important; }
+  .cs-main:not(#_):not(#__) [class*="size-[13px]"] > img { width: 13px !important; height: 13px !important; }
+  .cs-main:not(#_):not(#__) [class*="size-[13px]"] > span > svg { display: block !important; width: 13px !important; height: 13px !important; }
   /* the shared "Exploration 01 / Final direction" pill: one fill on every case study */
   .cs-main div[class*="rounded-[99px]"][class*="border-[#e5e7eb]"] { background: #f3f4f6; }
   .mo-vid video, .mo-vid img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: left top; display: block; }
