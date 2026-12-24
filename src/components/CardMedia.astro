@@ -81,7 +81,7 @@ const solo = intro && project.logoOnly;
                 card._introTimer = setTimeout(function () {
                   card.classList.add('zfade');
                   card._introTimer = setTimeout(card.restartIntro, 450);
-                }, +card.getAttribute('data-loop') || (kind === 'solo' ? 4000 : 7000));
+                }, +card.getAttribute('data-loop') || (kind === 'solo' ? 4000 : 8000));
               };
               card.restartIntro = function () {
                 clearTimeout(card._introTimer);
@@ -219,7 +219,7 @@ const solo = intro && project.logoOnly;
   .card__media[data-intro="zero"]:not([data-intro-ready]) .zt .lock { opacity: 1; }
   .zt { --u: calc(46cqw / 228); }
   .zt .zt-bd { position: absolute; inset: 0; }
-  .run .zt .zt-bd { animation: ztOut .35s ease calc(var(--t0, 0s) + 4.5s) forwards; }
+  .run .zt .zt-bd { animation: ztOut .35s ease calc(var(--t0, 0s) + 5.4s) forwards; }
   .zt .ch { position: absolute; left: calc((var(--x) - 3.5) * 1cqw); top: calc(var(--y) * 1cqw); width: 16cqw; display: flex; flex-direction: column; align-items: center; gap: 1cqw; opacity: 0; transform: scale(0); }
   .zt .ci { width: 9cqw; height: 9cqw; border-radius: 50%; background: #fff; box-shadow: 0 .5cqw 1.8cqw rgba(60,100,150,.22); display: flex; align-items: center; justify-content: center; }
   .zt .ch svg { width: 4.6cqw; height: 4.6cqw; stroke: #2B4B7E; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -229,10 +229,18 @@ const solo = intro && project.logoOnly;
   @keyframes ztBob { from { margin-top: 0; } to { margin-top: -1.2cqw; } }
   @keyframes ztZip { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translate(var(--mx), var(--my)) scale(.2); } }
   .zt .dg { position: absolute; left: 0; right: 0; top: calc(50% - 4cqw); height: 30cqw; transform: translateY(-50%); text-align: center; }
-  .zt .dg small { position: absolute; left: 0; right: 0; top: 50%; margin-top: -2.8cqw; font-size: 4.3cqw; line-height: 1.3; font-weight: 600; color: #2B4B7E; }
+/* 6 systems count down to 1 workspace: each number changes as a system lands */
+  .zt .dg .n i { position: absolute; left: 0; right: 0; top: 0; font-style: normal; font-size: 22cqw; line-height: 1; font-weight: 600; color: #2B4B7E; opacity: 0; }
+  .zt .dg .n i:first-child { opacity: .38; }
+  .run .zt .dg .n i { animation: ztN .2s cubic-bezier(.3,1.5,.5,1) calc(var(--t0, 0s) + var(--a)) both, ztNo .01s linear calc(var(--t0, 0s) + var(--b)) forwards; }
+  .run .zt .dg .n i:first-child { animation: ztN .4s ease .05s both, ztNo .01s linear calc(var(--t0, 0s) + var(--b)) forwards; }
+  .run .zt .dg .n i:last-child { animation: ztN .5s cubic-bezier(.3,1.7,.5,1) calc(var(--t0, 0s) + var(--a)) both; }
+  @keyframes ztN { from { opacity: 0; transform: scale(.8); } to { opacity: var(--o); transform: none; } }
+  @keyframes ztNo { to { opacity: 0; } }
+  .zt .dg small { position: absolute; left: 0; right: 0; top: 24cqw; font-size: 3.4cqw; line-height: 1.3; font-weight: 600; color: #4a5567; }
   .zt .dg small.s2 { opacity: 0; transform: scale(.86); }
-  .run .zt .dg small.s1 { animation: ztZOut .25s ease calc(var(--t0, 0s) + 2.8s) forwards; }
-  .run .zt .dg small.s2 { animation: ztFade .5s cubic-bezier(.3,1.5,.5,1) calc(var(--t0, 0s) + 2.9s) forwards; }
+  .run .zt .dg small.s1 { animation: ztZOut .25s ease calc(var(--t0, 0s) + 3.2s) forwards; }
+  .run .zt .dg small.s2 { animation: ztFade .5s cubic-bezier(.3,1.5,.5,1) calc(var(--t0, 0s) + 3.42s) forwards; }
   @keyframes ztZOut { to { opacity: 0; transform: scale(.8); } }
   @keyframes ztFade { to { opacity: 1; transform: none; } }
   @keyframes ztOut { to { opacity: 0; transform: scale(.94); } }
@@ -252,23 +260,10 @@ const solo = intro && project.logoOnly;
   .zt[class*="zt--"] .lock .jw { display: none; }
   .zt[class*="zt--"] .lock { top: 50%; }
   @keyframes ztJp { from { opacity: 0; transform: translate(-50%, -38%); } to { opacity: 1; transform: translate(-50%, -50%); } }
-  @keyframes ztLogoOut { to { opacity: 0; transform: translate(-50%, -64%); } }
-  @keyframes ztDg { from { opacity: 0; } to { opacity: 1; } }
-  .run .zt .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) calc(var(--t0, 0s) + 4.6s) forwards; }
-  /* CLARIS opens, JPMorganChase closes */
-  .zt--open-claris { --t0: 2.2s; }
-  .run .zt--open-claris .lock { animation: ztUp .55s cubic-bezier(.2,.9,.3,1) .1s both, ztLogoOut .4s cubic-bezier(.5,0,.8,.4) 1.9s forwards; }
-  .run .zt--open-claris .jp1 { animation: ztJp .6s cubic-bezier(.2,.9,.3,1) 6.8s both; }
-  /* JPMorganChase opens, CLARIS closes */
-  .zt--open-jpmc { --t0: 2.2s; }
-  .run .zt--open-jpmc .jp1 { animation: ztJp .55s cubic-bezier(.2,.9,.3,1) .1s both, ztLogoOut .4s cubic-bezier(.5,0,.8,.4) 1.9s forwards; }
-  .run .zt--open-claris .dg, .run .zt--open-jpmc .dg { animation: ztDg .35s ease 2.25s both; }
-  /* the story first, then CLARIS, then JPMorganChase */
-  .run .zt--end-both .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) 4.6s forwards, ztLogoOut .4s cubic-bezier(.5,0,.8,.4) 6.9s forwards; }
-  .run .zt--end-both .jp1 { animation: ztJp .6s cubic-bezier(.2,.9,.3,1) 7.2s both; }
+  .run .zt .lock { animation: ztUp .6s cubic-bezier(.2,.9,.3,1) calc(var(--t0, 0s) + 5.5s) forwards; }
   /* the two side by side on the last frame */
   .zt--side .lock { display: none; }
-  .run .zt--side .duo { animation: ztSide .6s cubic-bezier(.2,.9,.3,1) 4.6s both; }
+  .run .zt--side .duo { animation: ztSide .6s cubic-bezier(.2,.9,.3,1) 5.5s both; }
   @keyframes ztSide { from { opacity: 0; transform: translateY(3cqw); } to { opacity: 1; transform: none; } }
   /* JPMorganChase stays at the top the whole time, CLARIS closes */
   .zt--top .jp1 { width: 25cqw; top: 6.6cqw; }
