@@ -1,0 +1,121 @@
+---
+/** About page, last thing: a little tea break. Tap or drag pearls, tea, milk and foam into the cup. */
+const items = [
+  ['Pearls', 'pearls'],
+  ['Tea', 'jasmine tea'],
+  ['Milk', 'milk'],
+  ['Foam', 'foam'],
+];
+---
+<section class="milk milk--beside" aria-labelledby="milk-sec">
+  <h2 class="milk__sec" id="milk-sec">Before you go</h2>
+  <div class="milk__box tea-own" data-at="-72,-24,113,160">
+    <div class="milk__copy">
+      <h3 class="milk__title tea-h">Let’s take a little tea break.</h3>
+      <p class="milk__say">This whole site runs on jasmine milk tea, so here’s one for you.</p>
+      <p class="tea-ask">Tap or drag the ingredients into the cup.</p>
+    </div>
+    <div class="milk__stage">
+      <div class="milk__art milk__art--b" aria-hidden="true"><i class="ta-tray"></i></div>
+      <span class="tea-cup"></span>
+      <div class="milk__art milk__art--f" aria-hidden="true"></div>
+      {items.map(([name, label], i) => <button class="tea-it" type="button" data-i={i} aria-label={`Add ${label}`}><u></u><span>{name}</span></button>)}
+      <div class="tea-note">
+        <span class="tea-sig" role="img" aria-label="Made with love, Amy"><img src="/images/play/made-with-love.svg" alt="" width="402" height="62" /><svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 25C9 19 3 14 3.6 8.6C4 4 10.4 2.6 14.6 8.4C17.6 2.4 25.4 2.6 26 8C26.6 14 20 19.6 15 25Z" pathLength="1" /></svg></span>
+        <button class="tea-go" type="button" hidden>Make another</button>
+      </div>
+      <span class="sr-only" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { tea } from '../scripts/tea.js';
+  const root = document.querySelector<HTMLElement>('.milk__box');
+  /* only loads its drawings when you get close to it */
+  if (root) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); tea(root); } }, { rootMargin: '700px 0px' }).observe(root.closest('.milk')!);
+</script>
+
+<style is:global>
+  /* one small painted thing, centered, the last thing on the page.
+     --u is one drawing unit; everything on the stage is placed in units, with the cup standing at 44, 122 */
+  .milk { position: relative; overflow-x: clip; margin-inline: calc(var(--gutter) * -1); padding: var(--s-24) var(--gutter) 0; }
+  .milk::before { content: ""; position: absolute; inset: 0 var(--gutter) auto; border-top: 1px solid #E8E3E3; }
+  .milk__sec { font-size: var(--type-h2); line-height: var(--lh-heading); font-weight: 500; letter-spacing: var(--tracking-display); color: var(--accent); width: fit-content; }
+  .milk__box { --u: 2.1px; --label: 25; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: var(--s-24); }
+  .milk__copy { position: relative; }
+  .milk__title { font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: var(--tracking-display); color: var(--accent); }
+  .milk__copy p { margin: 0; font-size: var(--type-lead); line-height: var(--lh-body); color: #8A7080; text-wrap: balance; }
+  .milk__copy .milk__say { margin-top: 12px; }
+  .milk__copy .tea-ask { margin-top: 18px; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--accent); transition: opacity .25s; }
+  .milk__stage { position: relative; z-index: 2; flex: none; width: calc(var(--u) * 274); height: calc(var(--u) * 122); margin: 26px 0 132px; }
+  .milk__art { position: absolute; left: calc(var(--u) * 93); top: 0; pointer-events: none; }
+  .milk__art--f { z-index: 1; }
+  .milk__art i, .milk__art img { position: absolute; display: block; max-width: none; background-size: 100% 100%; background-repeat: no-repeat; }
+  .ta-tray { left: calc(var(--u) * -108); top: calc(var(--u) * 103); width: calc(var(--u) * 304); height: calc(var(--u) * 42); background-image: url(/images/play/tray.webp); }
+
+  /* beside: the same two columns as Experience */
+  @media (min-width: 1001px) {
+    .milk--beside { display: grid; grid-template-columns: 320px 1fr; column-gap: 48px; align-items: start; }
+    .milk--beside .milk__box { display: contents; }
+    .milk--beside .milk__sec { grid-area: 1 / 1; }
+    .milk--beside .milk__copy { grid-area: 1 / 1; margin-top: 76px; text-align: left; }
+    .milk--beside .milk__stage { grid-area: 1 / 2; justify-self: center; margin-top: 40px; }
+  }
+
+  .tea-cv { position: absolute; pointer-events: none; max-width: none; }
+  .tea-cup { transition: opacity .15s; }
+  .swap .tea-cup, .swap .tea-note { opacity: 0; }
+  .tea-cup { position: absolute; left: calc(var(--u) * 93); top: 0; display: block; width: calc(var(--u) * 88); height: calc(var(--u) * 122); }
+  .tea-ask[hidden], .tea-go[hidden] { display: none; }
+  .tea-ask.dim, .busy .tea-ask { opacity: 0; }
+  /* when the drink is done: a handwritten note, then a quiet way to go again */
+  .tea-note { position: absolute; z-index: 2; left: calc(var(--u) * 137); top: calc(100% + var(--u) * 27); transform: translateX(-50%); width: max-content; display: grid; justify-items: center; gap: 2px; }
+  .tea-sig { display: flex; align-items: flex-end; gap: 6px; visibility: hidden; }
+  .tea-sig img { width: 268px; height: auto; display: block; clip-path: inset(-20% 100% -20% 0); }
+  .tea-sig svg { width: 24px; height: 23px; margin-bottom: 14px; overflow: visible; transform: rotate(8deg); }
+  .tea-sig path { fill: none; stroke: #D96C90; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .done .tea-sig { visibility: visible; }
+  .done .tea-sig img { clip-path: inset(-20% 0 -20% 0); transition: clip-path 1.2s cubic-bezier(.45,.1,.5,.95) .1s; }
+  .done .tea-sig path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease-in-out 1.2s; }
+  .tea-go { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 14px; font-size: 14px; font-weight: 500; line-height: 24px; color: #8A7080; text-decoration: underline; text-decoration-color: #E3BFD0; text-decoration-thickness: 1.5px; text-underline-offset: 5px; animation: teaIn .4s 1.2s both; transition: color .2s, text-decoration-color .2s; }
+  .tea-go:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .tea-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 8px; animation: none; }
+  @keyframes teaIn { from { opacity: 0; } }
+
+  .tea-it { all: unset; box-sizing: border-box; position: absolute !important; z-index: 2; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
+  .tea-it:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .tea-own.drag, .tea-own.drag .tea-it { cursor: grabbing; }
+  .tea-it span { position: absolute; left: 50%; top: calc(100% + var(--u) * var(--label)); transform: translateX(-50%); font-size: 16px; line-height: 1.2; color: var(--text-body); white-space: nowrap; transition: color .2s, opacity .25s; }
+  .tea-it:hover span { color: var(--accent); }
+  .tea-it u { position: absolute; right: -6px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); text-decoration: none; box-shadow: 0 0 0 2.5px #FBF9F8; transition: transform .25s cubic-bezier(.3,1.7,.5,1), background .2s, opacity .2s; }
+  .tea-it u::before, .tea-it u::after { content: ""; position: absolute; left: 6.5px; top: 11px; width: 11px; height: 2px; border-radius: 2px; background: #fff; transition: transform .25s; }
+  .tea-it u::after { transform: rotate(90deg); }
+  .tea-it:hover u { transform: scale(1.15); }
+  .tea-it.in { cursor: default; }
+  .tea-it.in u { background: #7FAE86; transform: none; }
+  .tea-it.in u::before { width: 7px; transform: translate(-1px, 2.4px) rotate(45deg); }
+  .tea-it.in u::after { width: 12px; transform: translate(1.4px, .3px) rotate(-50deg); }
+  /* foam only makes sense last: quiet at first, then it asks for attention */
+  .tea-own:not(.ready):not(.done) .tea-it[data-i="3"]:not(.in) u { opacity: .45; }
+  .tea-own.ready .tea-it[data-i="3"]:not(.in) u { animation: teaPulse 1.5s ease-in-out infinite; }
+  @keyframes teaPulse { 50% { transform: scale(1.2); } }
+
+  .tea-own.done .tea-it u, .tea-own.done .tea-it span { opacity: 0; }
+  .tea-own.done .tea-it { pointer-events: none; }
+
+  /* the piece being dragged */
+  .tea-gh { position: fixed; left: 0; top: 0; z-index: 9998; pointer-events: none; background: url(/images/play/tea.webp) 0 0 / 1300% 200% no-repeat; filter: drop-shadow(0 8px 9px rgba(115,53,89,.2)); will-change: transform; }
+  .tea-grab, .tea-grab * { user-select: none !important; -webkit-user-select: none !important; }
+
+  @media (max-width: 700px) {
+    .milk__box { --u: min(2.1px, calc((100vw - 20px) / 306)); }
+    .tea-it span { font-size: 14px; }
+    .milk__stage { margin-top: 18px; }
+    .tea-sig img { width: 232px; }
+    .tea-it::before { content: ""; position: absolute; inset: -8px -6px; }
+    .tea-it u { width: 20px; height: 20px; right: -5px; }
+    .tea-it u::before, .tea-it u::after { left: 5px; top: 9px; width: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tea-own .tea-it u, .tea-go { animation: none !important; } .done .tea-sig img, .done .tea-sig path { transition: none; } }
+</style>
