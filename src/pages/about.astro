@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import PhotoFlip from '../components/PhotoFlip.astro';
+import Shelf from '../components/Shelf.astro';
 
 // Resting tilt (--r) for each polaroid
 const polaroids = [
@@ -10,19 +12,6 @@ const polaroids = [
   { label: 'Traveler',             src: '/images/about/travel.jpg',    alt: 'Amy on the Great Wall',          tilt: '-1.3deg', pos: 'center 55%' },
   { label: 'Milk Tea Enthusiast',  src: '/images/about/milk-tea.jpg',  alt: 'Amy with a milk tea',            tilt: '0.8deg',  pos: 'center' },
 ];
-
-// Sticky notes: resting tilt, paper color, the two stacked sheets behind, and the folded corner
-const notes = [
-  { label: 'loving',   text: 'Ikebana (Japanese flower arranging)', rot: '-1.5deg', paper: '#FCEAF0', back1: '#F4E2E8', back2: '#F1E0E6', fold: '#E7D7DC' },
-  { label: 'learning', text: 'Animation',                           rot: '1deg',    paper: '#F0EBF8', back1: '#E8E3F0', back2: '#E6E1EE', fold: '#DCD8E4' },
-  { label: 'watching', text: 'Queen of Tears',                      rot: '-0.8deg', paper: '#E8F3EC', back1: '#E1EBE4', back2: '#DEE9E2', fold: '#D5DFD9' },
-];
-const song = {
-  href: 'https://open.spotify.com/track/6DtRTnDhhHgSqkUCvCKOJ4',
-  title: '苦茶 - 心动版',
-  artist: 'Yihuik苡慧, Aioz',
-  cover: '/images/about/bitter-tea.jpg',
-};
 
 const experience = [
   { role: 'Product Designer',                 org: 'JPMorganChase',     when: 'Aug 2026 – Present' },
@@ -46,9 +35,7 @@ const experience = [
         <p>That curiosity led me to study Business Administration and Informatics at UC Irvine and discover product design. Outside of design, you’ll find me sipping jasmine milk tea, planning my next trip, or going down a Xiaohongshu (Rednote) rabbit hole for inspiration.</p>
       </div>
     </div>
-    <figure class="portrait reveal" style="transition-delay: 160ms">
-      <img src="/images/about/portrait.jpg" alt="Portrait of Amy" width="952" height="1190" />
-    </figure>
+    <PhotoFlip />
   </section>
 
   <section class="container other" aria-labelledby="other-title">
@@ -68,42 +55,7 @@ const experience = [
   <section class="container details" aria-label="Currently and experience">
     <div class="block reveal">
       <h2 class="section-title">Currently</h2>
-      <div class="notes">
-        {notes.map((n) => (
-          <div class="note" style={`--rot: ${n.rot}; --paper: ${n.paper}; --back1: ${n.back1}; --back2: ${n.back2}; --fold: ${n.fold};`}>
-            <span class="note__back note__back--1" aria-hidden="true"></span>
-            <span class="note__back note__back--2" aria-hidden="true"></span>
-            <div class="note__paper">
-              <span class="note__top" aria-hidden="true"></span>
-              <p class="note__label">{n.label}</p>
-              <p class="note__text">{n.text}</p>
-            </div>
-            <span class="note__fold" aria-hidden="true"></span>
-          </div>
-        ))}
-        <a class="note spot" href={song.href} target="_blank" rel="noopener" aria-label={`Listen to ${song.title} by ${song.artist} on Spotify`} style="--rot: 1.6deg; --paper: #E8F1FA; --back1: #E1E9F2; --back2: #DEE7F0; --fold: #D5DDE6;">
-          <span class="note__back note__back--1" aria-hidden="true"></span>
-          <span class="note__back note__back--2" aria-hidden="true"></span>
-          <span class="note__paper note__paper--song">
-            <span class="note__top" aria-hidden="true"></span>
-            <span class="note__label">listening</span>
-            <span class="song">
-              <img src={song.cover} alt={`Album cover for ${song.title}`} width="56" height="56" loading="lazy" decoding="async" />
-              <span class="song__meta">
-                <span class="song__title">{song.title}</span>
-                <span class="song__artist">{song.artist}</span>
-              </span>
-            </span>
-            <span class="song__track" aria-hidden="true"><span class="song__bar"></span></span>
-            <span class="song__controls" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg>
-              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"></path></svg>
-            </span>
-          </span>
-          <span class="note__fold" aria-hidden="true"></span>
-        </a>
-      </div>
+      <Shelf />
     </div>
 
     <div class="block block--exp reveal">
@@ -151,23 +103,6 @@ const experience = [
     color: var(--rose-glyph);
   }
   .intro__body { display: flex; flex-direction: column; gap: var(--s-16); color: #8A7080; font-size: var(--type-lead); line-height: var(--lh-body); }
-
-  /* Polaroid portrait */
-  .portrait {
-    box-sizing: border-box;
-    width: min(270px, 100%);
-    align-self: center;
-    margin: 0 12px;
-    padding: 12px 12px 34px;
-    background: #fff;
-    border: 1px solid #EEE4E8;
-    border-radius: 5px;
-    box-shadow: 0 12px 28px rgba(120, 60, 90, 0.15);
-    transform: rotate(5deg);
-  }
-  .portrait.reveal:not(.is-visible) { transform: translateY(16px) rotate(5deg); }
-  .portrait img { display: block; width: 100%; aspect-ratio: 476 / 595; object-fit: cover; border-radius: 2px; }
-  @media (min-width: 900px) { .portrait { margin-top: 50px; } }
 
   /* ---------- Shared section heading ---------- */
   .section-head { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; }
@@ -218,58 +153,6 @@ const experience = [
   /* ---------- Currently + Experience ---------- */
   .details { padding-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(96px, 10vw, 144px); display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); }
   .block { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; display: flex; flex-direction: column; gap: var(--s-40); }
-  .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 24px 4px 8px; align-items: stretch; }
-
-  /* Sticky notes: a stack of sheets, a dog-ear, and a soft top shadow */
-  .note {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: inherit;
-    transform: rotate(var(--rot));
-    filter: drop-shadow(0 10px 14px rgba(115, 53, 89, 0.10)) drop-shadow(0 1px 1px rgba(60, 40, 50, 0.06));
-  }
-  .note__back { position: absolute; inset: 0; border-radius: 3px; }
-  .note__back--1 { transform: translate(4px, 5px) rotate(1.2deg); background: var(--back1); box-shadow: 0 1px 2px rgba(60, 40, 50, 0.06); }
-  .note__back--2 { transform: translate(2px, 2.5px) rotate(-0.6deg); background: var(--back2); }
-  .note__paper {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    background: var(--paper);
-    padding: 26px 20px 30px;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
-    border-radius: 3px 3px 0 3px;
-  }
-  .note__top { position: absolute; left: 0; right: 0; top: 0; height: 34px; background: linear-gradient(180deg, rgba(60, 40, 50, 0.05), rgba(60, 40, 50, 0)); }
-  .note__label { margin: 0; font-size: 13px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
-  .note__text { margin: 12px 0 0; font-size: var(--type-lead); line-height: 1.4; color: var(--text-body); }
-  .note__fold {
-    position: absolute; right: 0; bottom: 0; width: 26px; height: 26px;
-    background: linear-gradient(135deg, #fff 0%, var(--fold) 70%);
-    clip-path: polygon(100% 0, 0 100%, 0 0);
-    filter: drop-shadow(-1px -1px 2px rgba(60, 40, 50, 0.12));
-  }
-
-  /* Listening note */
-  .note__paper--song { min-height: 108px; }
-  .song { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
-  .song img { display: block; width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 6px; background: #D9E3F0; }
-  .song__meta { min-width: 0; }
-  .song__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.35; color: var(--text-body); transition: color 0.2s ease; }
-  .song__artist { display: block; margin-top: 2px; font-size: 13px; color: #6B6B6B; }
-  .song__track { display: block; height: 3px; border-radius: 2px; background: rgba(26, 26, 26, 0.15); margin-top: 12px; overflow: hidden; }
-  .song__bar { display: block; width: 38%; height: 100%; background: #1A1A1A; transition: background-color 0.2s ease; }
-  .song__controls { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 10px; }
-  .song__controls svg { fill: #1A1A1A; transition: fill 0.2s ease; }
-  /* hover and keyboard focus make it obvious this one is a link */
-  .spot:hover .song__title, .spot:focus-visible .song__title { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .spot:hover .song__bar, .spot:focus-visible .song__bar { background: var(--accent); }
-  .spot:hover .song__controls svg, .spot:focus-visible .song__controls svg { fill: var(--accent); }
-  .spot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
   /* Experience */
   .block--exp { display: grid; grid-template-columns: 320px 1fr; gap: var(--s-40) 48px; align-items: start; }
   .exp__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rose-line); line-height: 1.4; }
@@ -281,21 +164,18 @@ const experience = [
   /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
     .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
-    .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
   }
   @media (max-width: 760px) {
     .intro { padding-top: 40px; }
     .intro__text { padding-top: 0; }
-    .portrait { margin-inline: auto; }
     .block--exp { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .notes { grid-template-columns: minmax(0, 1fr); }
     .exp__row { flex-direction: column; gap: 2px; }
     .exp__when { white-space: normal; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .polaroid, .polaroid.is-visible:hover, .polaroid.is-visible:focus-visible, .song__title, .song__bar, .song__controls svg { transition: none; }
+    .polaroid, .polaroid.is-visible:hover, .polaroid.is-visible:focus-visible { transition: none; }
   }
 </style>

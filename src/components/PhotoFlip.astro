@@ -1,0 +1,74 @@
+---
+/** About page portrait. Flip it over to find a bunny, then feed it a carrot (tap or drag). */
+---
+<div class="me-photo reveal" style="transition-delay: 160ms">
+  <div class="me-flip">
+    <button class="me-face me-front" type="button" aria-label="Flip the photo over">
+      <img class="p" src="/images/about/portrait.jpg" alt="Portrait of Amy" width="952" height="1190" draggable="false" />
+      <span class="me-cap">Flip me</span>
+    </button>
+    <div class="me-face me-back bn" inert>
+      <button class="bn-x" type="button" aria-label="Flip back to the photo">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.4A6.4 6.4 0 1 1 3.8 12M4 4.4V8.6H8.2" /></svg>
+      </button>
+      <div class="bn-g"></div>
+      <img class="bn-b" src="/images/play/bunny.webp" alt="Bunny painted by Amy" draggable="false" />
+      {[0, 1, 2].map((i) => <button class="bn-c" type="button" data-i={i} aria-label="Feed the bunny a carrot"><img src="/images/play/carrot.webp" alt="" draggable="false" /></button>)}
+      <span class="sr-only" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bunny } from '../scripts/bunny.js';
+  const root = document.querySelector('.me-photo');
+  if (root) bunny(root);
+</script>
+
+<style is:global>
+  .me-flip:focus-visible{outline:2px solid #733559;outline-offset:3px}
+  .me-photo{width:min(270px,100%);align-self:center;margin:0 12px;perspective:1200px}
+  @media(min-width:900px){
+  .me-photo{margin-top:50px}
+  }
+  @media(max-width:760px){
+  .me-photo{margin-inline:auto}
+  }
+  .me-flip{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;position:relative;transform-style:preserve-3d;transform:rotate(5deg);transition:transform .9s cubic-bezier(.3,1.25,.4,1)}
+  .me-flip:hover{transform:rotate(2deg) translateY(-6px)}
+  .me-flip.on{transform:rotate(-3deg) rotateY(180deg)}
+  .me-face{box-sizing:border-box;background:#fff;border:1px solid #EEE4E8;border-radius:5px;box-shadow:0 12px 28px rgba(120,60,90,.15);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px 12px 0}
+  .me-face img.p{display:block;width:100%;aspect-ratio:476/595;object-fit:cover;border-radius:2px}
+  .me-cap{height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#9A7F8E}
+  .me-back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(180deg,#FDF0F4,#FFFBF6);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:30px 24px 0}
+  @keyframes abHop{40%{transform:translateY(-14px) rotate(-4deg)}}
+  .me-front{appearance:none;font:inherit;color:inherit;display:block;width:100%;text-align:center;cursor:pointer}
+  .me-front:focus-visible{outline:2px solid #733559;outline-offset:3px}
+  .me-front .me-cap{display:flex}
+  .me-back.bn{display:block;padding:0;background:linear-gradient(180deg,#FDF0F4,#FFF9F2 62%,#EAF1DF 62.2%,#F3F6E9);cursor:default}
+  .bn button{all:unset;box-sizing:border-box;cursor:pointer}
+  .bn-b{position:absolute;left:50%;bottom:27%;width:70%;margin-left:-35%;transform-origin:50% 96%;transition:transform .35s cubic-bezier(.3,1.4,.5,1);user-select:none;-webkit-user-select:none}
+  .bn-b.want{transform:rotate(-4deg) translate(-5px,3px)}
+  .bn-g{position:absolute;left:17%;bottom:25.6%;width:66%;height:5%;border-radius:50%;background:rgba(115,90,70,.13)}
+  .me-flip.on .bn-b{animation:abHop .7s cubic-bezier(.3,1.5,.5,1) .55s 1}
+  .bn .bn-c{position:absolute;bottom:5%;width:30px;height:81px;left:calc(18% + var(--i)*24%);transform:rotate(var(--r));touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 4px 5px rgba(120,70,30,.18));transition:filter .2s}
+  .bn-c img{width:100%;height:100%;display:block;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+  .bn-c[data-i="0"]{--i:0;--r:-16deg}
+  .bn-c[data-i="1"]{--i:1;--r:7deg}
+  .bn-c[data-i="2"]{--i:2;--r:20deg}
+  .bn-c:not(.go):hover img{transform:translateY(-5px)}
+  .bn-c.hold,.bn-c.go{z-index:3}
+  .bn-c.gone{visibility:hidden}
+  .bn-c:focus-visible{outline:2px solid #733559;outline-offset:2px;border-radius:8px}
+  .me-flip.on .bn:not(.fed) .bn-c img{animation:bnW 2.6s ease-in-out calc(1.6s + var(--i)*.16s) infinite}
+  @keyframes bnW{0%,30%,100%{transform:none}8%{transform:translateY(-7px) rotate(-5deg)}18%{transform:translateY(0) rotate(4deg)}}
+  .bn .bn-x{position:absolute;right:10px;top:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#A98797;transition:.2s;z-index:4}
+  .bn-x svg{width:18px}
+  .bn-x:hover{color:#733559;background:#fff}
+  .bn-x:focus-visible{outline:2px solid #733559}
+  .bn-k{position:absolute;width:var(--w);height:var(--w);border-radius:40%;background:#F4954A;z-index:5;pointer-events:none}
+  .bn-h{position:absolute;width:var(--w);height:var(--w);z-index:5;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C4 14.6 1.6 11.4 1.6 7.6 1.6 1.6 9 .8 12 6c3-5.2 10.4-4.4 10.4 1.6 0 3.8-2.4 7-10.4 13.4z' fill='%23F287AB'/%3E%3C/svg%3E") center/contain no-repeat}
+  @media(prefers-reduced-motion:reduce){
+  .bn-c img,.bn-b{animation:none!important}
+  }
+</style>

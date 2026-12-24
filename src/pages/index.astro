@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Street from '../components/Street.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../site.js';
 ---
@@ -16,6 +17,7 @@ import { projects } from '../site.js';
     <p class="hero__prev reveal" style="transition-delay: 80ms">
       Previously at <strong>JPMorganChase</strong>, <strong>Design at UCI</strong>, and <strong>Figma Campus Leader</strong>
     </p>
+    <Street />
   </section>
 
   <section class="container work" aria-label="Selected work">
@@ -27,13 +29,11 @@ import { projects } from '../site.js';
 
 <style>
   .hero {
-    padding-top: clamp(48px, 8vw, 112px);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(32px, 4vw, 48px);
+    padding-top: clamp(28px, 4vw, 52px);
   }
   /* one big left-aligned sentence: soft rose, with mulberry on what matters */
   .hero__line {
+    margin-bottom: 22px;
     font-size: clamp(30px, 3.5vw, 50px);
     line-height: 1.25;
     font-weight: 400;
@@ -57,8 +57,6 @@ import { projects } from '../site.js';
   .glyph--bow, .glyph--sm { font-size: 0.62em; }
   .glyph--bunny { font-size: 0.72em; top: -0.2em; }
   .hero__prev {
-    padding-bottom: var(--s-24);
-    border-bottom: 1px solid var(--rose-line);
     font-size: var(--type-lead);
     line-height: var(--lh-body);
     color: var(--rose-text);

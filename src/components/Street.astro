@@ -1,0 +1,47 @@
+---
+/** Home page hero picture: my little street. One painted building per project; the bus drives to the one you point at. */
+import { projects } from '../site.js';
+const label = { claris: 'CLARIS', jpmorganchase: 'Loan portal', markit: 'markit', 'orange-county-designathon': 'Design-a-thon' };
+const building = { markit: 0, jpmorganchase: 1, claris: 2, 'orange-county-designathon': 3 };
+const stops = projects.filter((p) => !p.hidden && p.slug in building).map((p) => [building[p.slug], p.slug, label[p.slug]]);
+---
+<link rel="preload" as="image" href="/images/play/street.webp" />
+<link rel="preload" as="image" href="/images/play/town.webp" />
+<div class="hs-wrap"><div class="hs" role="group" aria-label="A street with one building for each project" data-stops={JSON.stringify(stops)}><div class="hs-in"></div></div></div>
+
+<script>
+  import { street } from '../scripts/street.js';
+  const root = document.querySelector<HTMLElement>('.hs');
+  if (root) street(root, JSON.parse(root.dataset.stops!));
+</script>
+
+<style is:global>
+  /* the space is held before the picture arrives, so nothing below it jumps */
+  .hs-wrap{container-type:inline-size;width:100%}
+  .hs{position:relative;margin-top:22px;width:100%;aspect-ratio:1080/322}
+  .hs-in{position:absolute;left:0;top:0;transform-origin:0 0}
+  .hs .spr{inset:auto;pointer-events:none}
+  .hs button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute}
+  .hs-b:focus-visible{outline:2px solid #733559;outline-offset:3px;border-radius:10px}
+  .hs-road{position:absolute;left:0;right:0;border-radius:15px;background:linear-gradient(180deg,#F6E6E3,#EBD3D3);box-shadow:inset 0 2px 0 #FFF8F6}
+  .hs-cloud{opacity:.95;animation:boil .56s steps(1) infinite,hsCl 16s ease-in-out infinite alternate!important}
+  @keyframes hsCl{to{transform:translateX(46px)}}
+  .hs-b{position:absolute;display:block;text-decoration:none}
+  .hs-bd{position:absolute;inset:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 80%}
+  .hs-b.on .hs-bd{transform:scale(1.035)}
+  .hs-lit{opacity:0;transition:opacity .35s}
+  .hs-b.on .hs-lit{opacity:1}
+  .hs-b b{position:absolute;text-align:center;font-weight:500;font-size:calc(14px*var(--z,1));line-height:1.3;color:var(--text-muted);transition:color .2s;white-space:nowrap;display:flex;justify-content:center}
+  .hs-b q{quotes:none;border-bottom:1px solid transparent;transition:border-color .2s}
+  .hs-b.on b{color:var(--accent)}
+  .hs-b:hover q{border-color:#DDA9BF}
+  .hs-car{position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+  @media(prefers-reduced-motion:reduce){
+  .hs-cloud{animation:none!important}
+  }
+  @media(max-width:720px){
+  .hs-b b{font-size:calc(12px*var(--z,1))}
+  .hs{margin-top:16px}
+  }
+  @container (max-width:639.9px){.hs{aspect-ratio:560/246}}
+</style>

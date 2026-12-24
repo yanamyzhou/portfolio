@@ -1,0 +1,93 @@
+---
+/** About page, Currently: four things on a shelf. The flowers grow in, the ball bounces, it snows on TV, the record spins. */
+const spr = (sheet, n, i, cls = '', style = '') => ({ class: `spr ${cls}`, style: `--n:${n};--i:${i};background-image:url(/images/play/${sheet}.webp);${style}` });
+const stem = (i, d) => spr('anthurium', 4, i, 'g', `--d:${d}s;--ox:39%;--oy:84%`);
+const layers = {
+  ikebana: [stem(1, 0.2), stem(2, 0.7), stem(3, 1.1), spr('anthurium', 4, 0)],
+  flipbook: [spr('flipbook', 2, 0), spr('flipbook', 2, 1, 'ball g2'), spr('flipbook', 2, 1, 'ball g1'), spr('flipbook', 2, 1, 'ball')],
+};
+const snow = [...Array(16)].map((_, i) => `left:${(i * 37 + 9) % 96}%;--s:${[3, 2, 2.6][i % 3]}%;--t:${3.4 + (i % 5) * 0.7}s;--w:${-(i * 0.83) % 6}s`);
+---
+<div class="me-shelf">
+  <div class="me-item me-ike">
+    <span class="me-prop">{layers.ikebana.map((l) => <i {...l}></i>)}</span>
+    <u></u><b>Loving</b><span class="t">Ikebana (Japanese flower arranging)</span>
+  </div>
+  <div class="me-item">
+    <span class="me-prop">{layers.flipbook.map((l) => <i {...l}></i>)}</span>
+    <u></u><b>Learning</b><span class="t">2D animation</span>
+  </div>
+  <a class="me-item" href="https://www.netflix.com/title/81707950" target="_blank" rel="noopener">
+    <span class="me-prop"><i {...spr('tv', 2, 0)}></i><i {...spr('tv', 2, 1, 'cpl')}></i><span class="me-snow">{snow.map((s) => <i style={s}></i>)}</span></span>
+    <u></u><b>Watching</b><span class="t">Queen of Tears</span>
+    <span class="me-go">See it on Netflix <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10L10 2M3.6 2H10V8.4" /></svg></span>
+  </a>
+  <a class="me-item" href="https://open.spotify.com/track/6DtRTnDhhHgSqkUCvCKOJ4" target="_blank" rel="noopener">
+    <span class="me-prop"><i {...spr('record', 2, 0)}></i><span class="me-disc"><img src="/images/about/bitter-tea.jpg" alt="" /></span><i {...spr('record', 2, 1)}></i><span class="me-nt" style="--d:0;--x:26" aria-hidden="true">♪</span><span class="me-nt" style="--d:.6;--x:-18" aria-hidden="true">♫</span></span>
+    <u></u><b>Listening</b><span class="t">苦茶 - 心动版</span><span class="s">Yihuik苡慧, Aioz</span>
+    <span class="me-go">Listen on Spotify <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10L10 2M3.6 2H10V8.4" /></svg></span>
+  </a>
+</div>
+
+<script>
+  /* the arrangement grows in when you reach it, and again when you point at it */
+  const item = document.querySelector<HTMLElement>('.me-ike');
+  const vase = item?.querySelector<HTMLElement>('.me-prop');
+  if (item && vase) {
+    const grow = () => { vase.classList.remove('me-grow'); void vase.offsetWidth; vase.classList.add('me-grow'); };
+    new IntersectionObserver((e) => { if (e[0].isIntersecting) grow(); }, { threshold: 0.15 }).observe(item);
+    item.addEventListener('pointerenter', grow);
+  }
+</script>
+
+<style is:global>
+  .me-prop{position:relative;aspect-ratio:104/140;display:block}
+  .me-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;text-align:center}
+  .me-item{display:block;color:inherit;text-decoration:none;position:relative;padding:0 6px}
+  .me-item .me-prop{width:min(190px,84%);margin:0 auto -3.4%;position:relative;z-index:2;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+  .me-item:hover .me-prop{transform:translateY(-6px)}
+  .me-item u{display:block;height:15px;margin:0 -20px;background:linear-gradient(180deg,#E2B587,#C99566);box-shadow:0 10px 16px rgba(120,60,40,.13)}
+  .me-item:first-child u{border-radius:8px 0 0 8px;margin-left:0}
+  .me-item:last-child u{border-radius:0 8px 8px 0;margin-right:0}
+  .me-item b{display:block;margin:24px 0 4px;font-size:14px;font-weight:500;color:#733559}
+  .me-item span.t{font-size:18px;line-height:1.4;color:#4A4A4A;display:block;text-wrap:balance}
+  .me-item span.s{display:block;font-size:14px;color:#6B7280}
+  .me-grow .spr.g{animation:boil .56s steps(1) infinite,abGrow 1.5s cubic-bezier(.3,1.25,.4,1) var(--d) both,abSway 3.4s ease-in-out calc(var(--d) + 1.5s) infinite alternate}
+  @keyframes abGrow{from{transform:scale(.1,0)}to{transform:none}}
+  @keyframes abSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+  .spr.ball{animation:boil .56s steps(1) infinite,abBall .72s infinite}
+  .spr.g1{opacity:.28;animation-delay:0s,-.09s}
+  .spr.g2{opacity:.14;animation-delay:0s,-.18s}
+  @keyframes abBall{0%,100%{transform:translateY(19%) scale(1.12,.86);animation-timing-function:cubic-bezier(.2,.7,.4,1)}12%{transform:translateY(12%)}50%{transform:translateY(-10%);animation-timing-function:cubic-bezier(.6,0,.8,.3)}88%{transform:translateY(12%)}}
+  .spr.ball{--ox:50%;--oy:56%}
+  .me-disc{position:absolute;left:19.6%;top:35.6%;width:58.6%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#3B2A30 0 2px,#4A363C 2px 4px);animation:abSpin 3.6s linear infinite;box-shadow:0 2px 5px rgba(60,30,40,.3)}
+  .me-disc img{position:absolute;inset:27%;width:46%;height:46%;border-radius:50%;object-fit:cover}
+  .me-disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 10%,rgba(255,255,255,.16) 14%,transparent 20% 60%,rgba(255,255,255,.12) 64%,transparent 70%)}
+  @keyframes abSpin{to{transform:rotate(360deg)}}
+  @media(max-width:1000px){
+  .me-shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
+  .me-item:nth-child(2n) u{border-radius:0 8px 8px 0;margin-right:0}
+  .me-item:nth-child(2n+1) u{border-radius:8px 0 0 8px;margin-left:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+  .spr,.me-disc{animation:none!important}
+  }
+  .spr.cpl{--oy:76%;animation:boil .56s steps(1) infinite,abCpl 2.6s ease-in-out infinite alternate}
+  @keyframes abCpl{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+  .me-snow{position:absolute;left:26.4%;top:37%;width:43.2%;height:42%;overflow:hidden;border-radius:4px;pointer-events:none}
+  .me-snow i{position:absolute;top:-6%;width:calc(var(--s)*1.6);aspect-ratio:1;border-radius:50%;background:#fff;animation:abSnow var(--t) linear var(--w) infinite}
+  @keyframes abSnow{to{top:106%;transform:translateX(9px)}}
+  @media(prefers-reduced-motion:reduce){
+  .me-snow i{animation:none;top:40%}
+  .spr.cpl{animation:none}
+  }
+  .me-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:500;color:#733559;border-bottom:1.5px solid #E3BFD0;padding-bottom:1px;transition:border-color .2s}
+  .me-go svg{width:11px;height:11px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  a.me-item:hover .me-go{border-color:#733559}
+  a.me-item:hover .me-go svg svg{transform:translate(3px,-3px)}
+  a.me-item:hover .me-disc{animation-duration:1.5s}
+  a.me-item:focus-visible{outline:2px solid #733559;outline-offset:6px;border-radius:10px}
+  .me-nt{position:absolute;left:60%;top:30%;font-size:22px;color:#D96C90;opacity:0;z-index:4}
+  a.me-item:hover .me-nt{animation:abNt 1.7s ease-out calc(var(--d)*1s) infinite}
+  @keyframes abNt{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x)*1px),-64px) rotate(16deg)}}
+</style>

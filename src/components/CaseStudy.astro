@@ -113,7 +113,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         {heroReordered ? (
           <>
             <Fragment set:html={heroPre + heroOpen} />
-            <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} intro={thisProject.logoIntro || thisProject.peekabooIntro || thisProject.zeroIntro} /></div>
+            <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} intro /></div>
             <Fragment set:html={heroHead} />
             <Fragment set:html={bodyA} />
             {bodyB !== undefined && <div class="cs-hero-media cs-proto"><CardMedia project={thisProject} index={1} /></div>}
@@ -122,7 +122,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         ) : (
           <>
             <Fragment set:html={heroBefore} />
-            <div class="cs-hero-media"><CardMedia project={thisProject} index={0} intro={thisProject.logoIntro || thisProject.peekabooIntro || thisProject.zeroIntro} /></div>
+            <div class="cs-hero-media"><CardMedia project={thisProject} index={0} intro /></div>
             <Fragment set:html={bodyA} />
             {bodyB !== undefined && <div class="cs-hero-media cs-proto"><CardMedia project={thisProject} index={1} /></div>}
             {bodyB !== undefined && <Fragment set:html={bodyB} />}
@@ -792,7 +792,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
+    const OWN = '.cs-hero-media, .cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
     let mobile = false, figs = [];
 
     const toMobile = () => {
@@ -938,7 +938,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     if (fit.clientWidth >= PHONE) apply();
     window.addEventListener('resize', apply);
     // fonts and images change text heights after the first pass: measure the spacing again once they settle
-    const respace = () => { if (mobile) return; spacingPass(); apply(); alignRail(); };
+    const respace = () => { if (mobile) return; spacingPass(); apply(); };
     if (document.fonts) document.fonts.ready.then(() => { respace(); });
     window.addEventListener('load', () => setTimeout(respace, 150));
     new ResizeObserver(() => { if (!mobile) apply(); }).observe(page);

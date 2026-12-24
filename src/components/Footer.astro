@@ -1,15 +1,17 @@
 ---
+import TeaCounter from './TeaCounter.astro';
 import { site } from '../site.js';
 const year = new Date().getFullYear();
 ---
-<footer class="footer">
+<footer class="footer tea-f">
   <div class="container footer__inner">
     <div class="footer__intro">
       <h2 class="footer__title">Let's work together</h2>
-      <p class="footer__tagline">{site.tagline} <span aria-hidden="true">🧋</span></p>
+      <p class="footer__tagline">{site.tagline}</p>
       <p class="footer__copy">© Amy Zhou, {year}</p>
     </div>
     <div class="footer__cols">
+      <TeaCounter />
       <div>
         <h3 class="footer__heading">Contact</h3>
         <ul>
@@ -62,7 +64,7 @@ const year = new Date().getFullYear();
     color: var(--text-muted);
   }
   .footer__cols { display: flex; gap: var(--s-56); }
-  .footer__heading {
+  .footer :global(.footer__heading) {
     font-size: var(--fs-12);
     font-weight: 500;
     letter-spacing: 0.08em;
