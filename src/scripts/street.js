@@ -78,7 +78,11 @@ export function street(root, PJ) {
     cur = -1,
     tour = 0,
     held = false,
-    t0 = 0;
+    t0 = 0,
+    picked = -1,
+    finger = false,
+    dragging = false,
+    idle = 0;
   const stop = (i) => {
     const a = AC[i],
       m = L.x[i] + ((a[0] + a[1]) / 2 + 10) * L.k;
@@ -94,11 +98,64 @@ export function street(root, PJ) {
     }
     kick();
   };
+  /* on a touch screen the tour waits a while after your last tap, then carries on */
+  const rest = () => {
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      held = false;
+      picked = -1;
+      next();
+    }, 9000);
+  };
+  const pick = (i) => {
+    picked = i;
+    go(i, true);
+    rest();
+  };
+  /* drag the bus along the road; it parks at the closest building when you let go */
+  const grab = (h) => {
+    let id = null,
+      sx = 0,
+      moved = false;
+    const at = (e) => {
+      const r = root.getBoundingClientRect(),
+        u = (e.clientX - r.left) / (r.width / L.w);
+      return Math.max(8 * L.bus, Math.min(L.w - 112 * L.bus, u - 55 * L.bus));
+    };
+    const near = (px) => [0, 1, 2, 3].reduce((a, i) => (Math.abs(stop(i) - px) < Math.abs(stop(a) - px) ? i : a), 0);
+    h.addEventListener('pointerdown', (e) => {
+      id = e.pointerId;
+      sx = e.clientX;
+      moved = false;
+      dragging = true;
+      held = true;
+      clearTimeout(tour);
+      clearTimeout(idle);
+      h.setPointerCapture(id);
+    });
+    h.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id) return;
+      if (!moved && Math.abs(e.clientX - sx) < 6) return;
+      moved = true;
+      tx = at(e);
+      const n = near(tx);
+      box.querySelectorAll('.hs-b').forEach((b, j) => b.classList.toggle('on', n === j));
+      kick();
+    });
+    const end = (e) => {
+      if (e.pointerId !== id) return;
+      id = null;
+      dragging = false;
+      pick(near(moved ? tx : x));
+    };
+    h.addEventListener('pointerup', end);
+    h.addEventListener('pointercancel', end);
+  };
   const next = () => {
     clearTimeout(tour);
     tour = setTimeout(
       () => {
-        if (on && !held) {
+        if (on && !held && !dragging) {
           go((cur + 1) % 4);
           next();
         }
@@ -166,8 +223,9 @@ export function street(root, PJ) {
           `<a class="hs-b" href="${h}" aria-label="${t} case study" style="left:${L.x[j]}px;top:${R - 134 * k}px;width:${104 * k}px;height:${140 * k + 62}px"><span class="hs-bd"></span><b style="top:${134 * k + (L === big ? 40 : 32)}px;left:${(a[0] + 10) * k}px;width:${(a[1] - a[0]) * k}px"><q>${t}</q></b></a>`,
         ),
         d = b.firstChild;
-      const m = sprite('street', 8, i, k, 0, 134 * k),
-        n = sprite('street', 8, i + 4, k, 0, 134 * k);
+      const art = L === big ? 'street' : 'street-s';
+      const m = sprite(art, 8, i, k, 0, 134 * k),
+        n = sprite(art, 8, i + 4, k, 0, 134 * k);
       n.classList.add('hs-lit');
       d.append(m, n);
       box.append(b);
@@ -177,9 +235,19 @@ export function street(root, PJ) {
       b.addEventListener('focus', () => {
         if (b.matches(':focus-visible')) go(j, true);
       });
-      b.addEventListener('pointerleave', () => {
+      b.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch') return;
         held = false;
         next();
+      });
+      /* touch: the first tap drives the bus there, a second tap opens the case study */
+      b.addEventListener('pointerdown', (e) => {
+        finger = e.pointerType === 'touch';
+      });
+      b.addEventListener('click', (e) => {
+        if (!finger || picked === j || e.detail === 0) return;
+        e.preventDefault();
+        pick(j);
       });
     });
     const k = L.bus,
@@ -197,10 +265,23 @@ export function street(root, PJ) {
       L.turn.append(w);
       return w;
     });
+    const h = el(
+      `<span class="hs-grab" style="left:${8 * k}px;top:${G - 70 * k}px;width:${100 * k}px;height:${84 * k}px"></span>`,
+    );
+    L.car.append(h);
+    grab(h);
     box.append(L.car);
     pose();
   };
   build();
+  root.classList.add('hs-wait');
+  Promise.all(
+    ['town', L === big ? 'street' : 'street-s'].map((n) => {
+      const i = new Image();
+      i.src = `/images/play/${n}.webp`;
+      return i.decode().catch(() => {});
+    }),
+  ).then(() => root.classList.remove('hs-wait'));
   const o = new IntersectionObserver(
     (e) => {
       on = e[0].isIntersecting;

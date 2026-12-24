@@ -1,17 +1,15 @@
 ---
-import TeaCounter from './TeaCounter.astro';
 import { site } from '../site.js';
 const year = new Date().getFullYear();
 ---
-<footer class="footer tea-f">
+<footer class="footer">
   <div class="container footer__inner">
     <div class="footer__intro">
-      <h2 class="footer__title">Let's work together</h2>
-      <p class="footer__tagline">{site.tagline}</p>
-      <p class="footer__copy">© Amy Zhou, {year}</p>
+      <h2 class="footer__title">Next stop: let's work together</h2>
+      <p class="footer__tagline">{site.tagline} <span aria-hidden="true">🧋</span></p>
+      <p class="footer__copy">© {year} Amy Zhou</p>
     </div>
     <div class="footer__cols">
-      <TeaCounter />
       <div>
         <h3 class="footer__heading">Contact</h3>
         <ul>
@@ -42,9 +40,9 @@ const year = new Date().getFullYear();
   .footer__inner {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: stretch;
     gap: var(--s-40);
-    padding-block: var(--s-56);
+    padding-block: var(--s-48, 48px) var(--s-56);
   }
   .footer__title {
     font-size: var(--fs-24);
@@ -58,13 +56,11 @@ const year = new Date().getFullYear();
     font-size: var(--fs-16);
     color: var(--text-muted);
   }
-  .footer__copy {
-    margin-top: var(--s-24);
-    font-size: var(--fs-12);
-    color: var(--text-muted);
-  }
+  /* the last line of the block, level with the last link */
+  .footer__intro { display: flex; flex-direction: column; }
+  .footer__copy { margin-top: auto; padding-top: var(--s-24); font-size: 14px; line-height: 21px; color: var(--text-muted); }
   .footer__cols { display: flex; gap: var(--s-56); }
-  .footer :global(.footer__heading) {
+  .footer__heading {
     font-size: var(--fs-12);
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -80,3 +76,48 @@ const year = new Date().getFullYear();
     .footer__inner { flex-direction: column; gap: var(--s-32); padding-block: var(--s-40); }
   }
 </style>
+
+<style is:global>
+  .footer.has-fb{border-top-color:transparent}.has-fb .footer__inner{position:relative;z-index:1}
+  .fb{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,transparent 0,transparent 12%,var(--sky) 72%)}
+  /* the pavement carries on under the road, and the copyright line sits on it */
+  .fb:after{content:"";position:absolute;inset:auto 0 0;height:41px;background:var(--band)}
+  .fb-in{position:absolute;left:0;bottom:40px;width:760px;transform-origin:0 100%}
+  .fb-l{position:absolute;display:block;max-width:none}.spr.fb-s{inset:auto}
+  .fb:not(.go) *{animation-play-state:paused!important}
+  .fb-cl{animation:boil .56s steps(1) infinite,fbCl 19s ease-in-out var(--d) infinite alternate!important}@keyframes fbCl{to{transform:translateX(34px)}}.mid .fb-cl{display:none}
+  .fb-bus{position:absolute;left:0;top:0;animation:fbBus var(--T) linear infinite}.fb-bus>.spr{animation:boil .56s steps(1) infinite,fbJ .5s ease-in-out infinite alternate}@keyframes fbBus{from{transform:translateX(-80px)}to{transform:translateX(840px)}}@keyframes fbJ{to{transform:translateY(-.5px)}}@keyframes fbSp{to{transform:rotate(360deg)}}
+  .fb-w{position:absolute;background-size:500% 200%;background-position:75% 0;animation:fbSp 1.1s linear infinite}
+  .has-fb .footer__inner{padding-bottom:0;box-sizing:border-box}
+  /* the next stop: golden hour. The words sit on ivory, the street sits under them */
+  .has-fb.has-ns .footer__inner{padding-bottom:0}
+  .fb.ns:after{height:1px}.fb.ns .fb-in{bottom:0}
+  .fb.ns{background:linear-gradient(180deg,rgba(251,249,248,0) 0,rgba(248,236,238,.9) 34%,#F6E3E8 62%,#F3DAE2 86%)}
+  .ns-halo{position:absolute;left:380px;top:-86px;width:520px;height:300px;background:radial-gradient(closest-side,rgba(252,214,222,.85),rgba(246,208,220,.45) 42%,rgba(245,212,224,.16) 72%,rgba(245,200,216,0))}
+  .ns-sun{opacity:.55;filter:brightness(1.05) saturate(.8);position:absolute;left:552px;top:-27px;width:176px;height:176px;max-width:none}
+  /* low warm light over the whole street, strongest near the sun, and its reflection on the road */
+  .ns-warm{position:absolute;left:0;top:0;width:1280px;height:134px;background:radial-gradient(520px 150px at 50% 46%,rgba(236,130,165,.28),rgba(238,148,180,.18) 55%,rgba(240,170,196,.12));mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(transparent 6%,#000 30%);mask-image:linear-gradient(transparent 6%,#000 30%)}
+  .ns-road{position:absolute;left:490px;top:108px;width:300px;height:40px;background:radial-gradient(closest-side,rgba(246,178,192,.5),rgba(246,188,204,0));mix-blend-mode:multiply}
+  .ns .fb-cl{animation:fbCl 19s ease-in-out var(--d) infinite alternate!important}
+  .ns-lit{opacity:0;transition:opacity 1.6s calc(.8s + var(--d))}.go .ns-lit{opacity:.9}
+  .ns-gl{position:absolute;width:60px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,104,.85),rgba(255,214,130,.3) 55%,rgba(255,226,150,0));opacity:0;transition:opacity 2s 1s}.go .ns-gl{opacity:.9}
+  /* one little story, every 24 seconds: they wait, the bus pulls in, they hop on, it drives off, they come back */
+  .ns{--T:24s;--s:-1.4s}
+  .fb-bus.ns{transform:translateX(645px);animation:nsBus var(--T) var(--s) infinite}
+  @keyframes nsBus{0%,13%{transform:translateX(calc(640px + var(--from)));animation-timing-function:cubic-bezier(.16,.62,.3,1)}32%,45%{transform:translateX(645px);animation-timing-function:cubic-bezier(.62,0,.86,.62)}62%,100%{transform:translateX(calc(640px + var(--to)))}}
+  .fb-bus.ns>.spr{animation:boil .56s steps(1) infinite}
+  .fb-bus.ns .fb-w{animation:nsW var(--T) var(--s) infinite}@keyframes nsW{0%,13%{transform:none;animation-timing-function:cubic-bezier(.16,.62,.3,1)}32%,45%{transform:rotate(1980deg);animation-timing-function:cubic-bezier(.62,0,.86,.62)}62%,100%{transform:rotate(3960deg)}}
+  .ns-glass{position:absolute;left:615.5px;top:41px;width:49px;height:43px;background:linear-gradient(200deg,rgba(250,188,196,.75),rgba(238,160,180,.55));mix-blend-mode:multiply;border-radius:2px}
+  .ns-w{position:absolute;filter:drop-shadow(0 0 .7px rgba(120,62,48,.75));animation:nsHop var(--T) calc(var(--s) + var(--dl)) infinite}.ns-w img{display:block;width:100%;height:100%;max-width:none;transform-origin:50% 100%;animation:nsSit 1.5s ease-in-out var(--dl) infinite alternate}@keyframes nsSit{from{transform:rotate(-2deg)}to{transform:rotate(2.4deg) translateY(-.5px)}}
+  @keyframes nsHop{0%,30%{transform:none;opacity:1}31.2%{transform:scale(1.08,.9)}33.4%{transform:translateY(-15px) rotate(5deg);opacity:1}36%{transform:translateY(17px);opacity:1}36.1%,76%{transform:translateY(17px);opacity:0}76.1%{transform:translate(64px,18px);opacity:0}77.5%{transform:translate(54px,8px);opacity:1}79.5%{transform:translate(42px,18px) scale(1.07,.92)}81.5%{transform:translate(30px,6px)}83.5%{transform:translate(18px,18px) scale(1.07,.92)}86.5%{transform:translate(6px,-9px) rotate(-6deg)}88.5%{transform:scale(1.09,.9)}90%,100%{transform:none;opacity:1}}
+  .ns-r{position:absolute;overflow:hidden;border-radius:1.5px;opacity:0;animation:nsRide var(--T) calc(var(--s) + var(--dl)) infinite}.ns-r img{position:absolute;left:-18%;top:12%;width:136%;max-width:none}@keyframes nsRide{0%,36.5%{opacity:0}37.6%,64%{opacity:1}64.5%,100%{opacity:0}}
+  .small .ns-b{position:absolute;left:0;top:0;transform-origin:var(--ox) 97px;transform:translateX(var(--mv)) scale(.88)}.small .ns-in,.tight .ns-cl{display:none}
+  @media(prefers-reduced-motion:reduce){.fb *{animation:none!important}.fb-bus{transform:translateX(420px)}.fb-bus.ns{transform:translateX(545px)}.ns-lit,.ns-gl{opacity:.8}}
+</style>
+
+<script>
+  import { nextStop } from '../scripts/footer.js';
+  const f = document.querySelector<HTMLElement>('.footer');
+  /* the drawings load only when you get close to the bottom of the page */
+  if (f) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); nextStop(f); } }, { rootMargin: '800px 0px' }).observe(f);
+</script>

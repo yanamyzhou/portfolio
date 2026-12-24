@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PhotoFlip from '../components/PhotoFlip.astro';
+import MilkTea from '../components/MilkTea.astro';
 import Shelf from '../components/Shelf.astro';
 
 // Resting tilt (--r) for each polaroid
@@ -52,6 +53,7 @@ const experience = [
     </ul>
   </section>
 
+
   <section class="container details" aria-label="Currently and experience">
     <div class="block reveal">
       <h2 class="section-title">Currently</h2>
@@ -69,6 +71,7 @@ const experience = [
         ))}
       </div>
     </div>
+    <MilkTea />
   </section>
 </Base>
 
@@ -151,7 +154,7 @@ const experience = [
   .polaroid p { text-align: center; font-size: var(--type-body); line-height: 1.3; color: var(--text-body); }
 
   /* ---------- Currently + Experience ---------- */
-  .details { padding-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(96px, 10vw, 144px); display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); }
+  .details { padding-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(72px, 7.5vw, 108px); display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); }
   .block { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; display: flex; flex-direction: column; gap: var(--s-40); }
   /* Experience */
   .block--exp { display: grid; grid-template-columns: 320px 1fr; gap: var(--s-40) 48px; align-items: start; }

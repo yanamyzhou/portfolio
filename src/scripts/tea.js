@@ -1,5 +1,5 @@
 /**
- * Make your own tea: tap or drag pearls, tea, milk and foam into the cup, in any order (foam goes on last).
+ * About page, make your own tea: tap or drag pearls, tea, milk and foam into the cup, in any order (foam goes on last).
  * The drink is drawn on a canvas from hand painted layers.
  */
 const el = (h) => {
@@ -9,6 +9,8 @@ const el = (h) => {
   },
   $ = (s, r = document) => r.querySelector(s),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* how quickly everything pours: 1 is the original speed */
+const PACE = 0.6;
 const AT = new Image(),
   PE = new Image();
 const COL = {
@@ -95,7 +97,7 @@ class Tea {
   }
   fit() {
     this.home = this.busy ? this.home : this.o.home?.() || {};
-    const u = (this.u = parseFloat(getComputedStyle(this.host).getPropertyValue('--u')) || 1.2),
+    const u = (this.u = this.host.offsetWidth / 88 || 1.2),
       d = Math.min(2.5, (devicePixelRatio || 1) * 1.2),
       W = (this.x1 - this.x0) * u,
       H = (this.y1 - this.y0) * u;
@@ -112,7 +114,7 @@ class Tea {
   }
   run(ms, f) {
     return new Promise((r) => {
-      const j = { s: null, ms: still ? 1 : ms, f, r };
+      const j = { s: null, ms: still ? 1 : ms * PACE, f, r };
       this.jobs.add(j);
       if (!this.on) ((this.on = true), requestAnimationFrame((t) => this.tick(t)));
     });
@@ -130,7 +132,7 @@ class Tea {
         j.r();
       }
     }
-    this.L += (this.tL - this.L) * Math.min(1, 0.07 * dt);
+    this.L += (this.tL - this.L) * Math.min(1, 0.12 * dt);
     this.wp += 0.17 * dt;
     this.w *= 0.975 ** dt;
     this.sv += (-this.sq * 0.13 - this.sv * 0.17) * dt;
@@ -140,7 +142,7 @@ class Tea {
         continue;
       }
       if (!p.in) {
-        p.v += 0.52 * dt;
+        p.v += 0.8 * dt;
         p.y += p.v * dt;
         p.x += (p.tx - p.x) * 0.07 * dt;
         const wt = this.sy() < p.y;
@@ -445,7 +447,7 @@ class Tea {
             this.p.push({ x: 31 + Math.random() * 10, y: 19, v: 0.6, tx: q[0], ty: q[1], a: Math.random() * 6 });
             this.sv += 0.006;
           },
-          still ? 0 : i * 62,
+          still ? 0 : i * 36,
         ),
       );
       await this.run(760, () => {});
@@ -481,7 +483,7 @@ class Tea {
                   r: 6 + Math.random() * 5,
                   l: 0,
                 }),
-              still ? 0 : i * 85,
+              still ? 0 : i * 50,
             );
           this.run(1900, (k) => {
             this.mix = io(k);
@@ -566,31 +568,6 @@ class Tea {
       this.sp = null;
     });
   }
-  async drink() {
-    this.has = {};
-    this.sv += 0.02;
-    await this.look(1);
-    this.tL = 0;
-    this.p.forEach((p, i) => {
-      setTimeout(
-        () =>
-          this.run(420, (k) => {
-            p.go = Math.max(0.001, k);
-          }),
-        still ? 0 : 200 + i * 85,
-      );
-    });
-    await this.run(1450, () => {
-      this.w = Math.max(this.w, 0.4);
-    });
-    this.L = 0;
-    await this.run(260, (k) => {
-      this.straw = 1 - k;
-      this.foam = 1 - k;
-    });
-    this.p = [];
-    this.mix = this.tea = this.mlk = 0;
-  }
   async nope() {
     await this.run(380, (k) => {
       this.rock = Math.sin(k * Math.PI * 4) * 0.05 * (1 - k);
@@ -606,7 +583,6 @@ class Tea {
     this.cv.remove();
   }
 }
-const NARROW = matchMedia('(max-width:720px)');
 export function tea(n) {
   const IT = [
       ['bowl', 'pearls', 'Pearls'],
@@ -614,8 +590,7 @@ export function tea(n) {
       ['carton', 'pourMilk', 'Milk'],
       ['pitch', 'pourFoam', 'Foam'],
     ],
-    touch = matchMedia('(hover:none)').matches,
-    ASK = touch ? 'Tap to add' : 'Tap or drag to the cup',
+    ASK = 'Tap or drag the ingredients into the cup.',
     sr = $('.sr-only', n);
   $('.tea-ask', n).textContent = ASK;
   AT.src = '/images/play/tea.webp';
@@ -623,19 +598,16 @@ export function tea(n) {
   const h = $('.tea-h', n),
     ask = $('.tea-ask', n),
     go = $('.tea-go', n),
-    nm = $('.tea-name', n),
+    H0 = h.textContent,
     B = [...n.querySelectorAll('.tea-it')],
     cup = $('.tea-cup', n);
-  const WD = { bowl: [122, 0, 0.52], pot: [156, 0, 0.46], carton: [188.5, 0, 0.43], pitch: [219.5, 0, 0.43] },
-    MB = { bowl: [-18, 0, 0.5, 186], pot: [22, 0, 0.44, 186], carton: [59, 0, 0.42, 186], pitch: [97, 0, 0.42, 186] },
-    HM = () => (NARROW.matches ? MB : WD);
-  const T = new Tea(cup, {
-    x0: -90,
-    x1: 266,
-    y1: 200,
-    shelf: () => (NARROW.matches ? [-35, 114, 188] : [12, 236, 124]),
-    home: HM,
-  });
+  /* where each ingredient stands on the counter: [x, tilt, scale], in cup units */
+  const HM = () => {
+    /* "x" or "x:ground" for each one, from the markup */
+    const at = (n.dataset.at || '132,181,228,272').split(',').map((v) => v.split(':').map(Number));
+    return Object.fromEntries(['bowl', 'pot', 'carton', 'pitch'].map((k, i) => [k, [at[i][0], 0, [0.52, 0.46, 0.43, 0.43][i], at[i][1] || 122]]));
+  };
+  const T = new Tea(cup, { x0: -90, x1: 322, y1: 160, shelf: () => null, home: HM });
   AT.onload = () => T.draw(performance.now());
   const spot = () => {
     const u = T.u,
@@ -646,24 +618,24 @@ export function tea(n) {
         w = [31, 39, 27, 31][i] * u;
       Object.assign(B[i].style, {
         left: o + p[0] * u - w / 2 + 'px',
-        top: t + ((p[3] || 122) - 46) * u + 'px',
+        top: t + (p[3] - 46) * u + 'px',
         width: w + 'px',
         height: 46 * u + 'px',
       });
     });
-    Object.assign(nm.style, {
-      left: o + (NARROW.matches ? -30 : 12) * u + 'px',
-      width: (NARROW.matches ? 150 : 224) * u + 'px',
-      top: t + ((NARROW.matches ? 186 : 122) + 7) * u + 'px',
-    });
   };
-  const ro = new ResizeObserver(() => {
+  const refit = () => {
+    const xs = Object.values(HM()).map((h) => h[0]);
+    T.x0 = Math.min(-90, Math.min(...xs) - 60);
+    T.x1 = Math.max(150, Math.max(...xs) + 50);
     T.fit();
     spot();
-  });
+  };
+  const ro = new ResizeObserver(refit);
+  n.addEventListener('refit', refit);
   ro.observe(n);
   ro.observe(cup);
-  spot();
+  refit();
   let used = [],
     q = [],
     busy = false,
@@ -696,6 +668,7 @@ export function tea(n) {
   const work = async () => {
     if (busy) return;
     busy = T.busy = true;
+    n.classList.add('busy');
     while (q.length) {
       if (T.dead) return;
       const i = q.shift();
@@ -705,19 +678,19 @@ export function tea(n) {
       sr.textContent = IT[i][2] + ' added';
     }
     busy = T.busy = false;
+    n.classList.remove('busy');
   };
   const finish = () => {
     full = true;
     h.textContent = 'Cheers!';
-    nm.textContent = NAME();
-    sr.textContent = 'You made: ' + NAME();
+    sr.textContent = 'You made: ' + NAME() + '. Made with love, Amy.';
     n.classList.add('done');
-    say('', 'Make another');
+    say(NAME(), 'Make another');
   };
   const add = (i) => {
     if (full || closing) return;
     if (used.includes(i) || (i === 3 && !used.length)) {
-      if (i === 3) say('Fill the cup first');
+      if (i === 3) say('Fill the cup first.');
       if (!busy) T.nope();
       return;
     }
@@ -728,8 +701,9 @@ export function tea(n) {
       ask.classList.add('dim');
     } else {
       used.push(i);
-      say(used.length === 3 ? 'Now top it with foam' : 'Foam goes on last');
+      say(used.length === 3 ? 'Now top it with foam.' : 'Foam goes on last.');
       n.classList.toggle('ready', true);
+      n.dataset.step = used.length;
     }
     q.push(i);
     work().then(() => {
@@ -749,20 +723,26 @@ export function tea(n) {
     });
   };
   let closing = false;
-  go.onclick = async () => {
+  /* start again: the finished cup fades out and a fresh one fades in */
+  go.onclick = () => {
     if (closing || !full) return;
     closing = true;
-    n.classList.remove('done');
-    say(ASK);
-    h.textContent = 'Make your own tea';
-    used = [];
-    await T.drink();
-    if (T.dead) return;
-    await T.look(0, 300);
-    B.forEach((b) => b.classList.remove('in'));
-    full = false;
-    fresh = true;
-    closing = false;
+    n.classList.add('swap');
+    setTimeout(() => {
+      T.jobs.clear();
+      T.clear();
+      T.sp = null;
+      T.rock = 0;
+      T.draw(performance.now());
+      used = [];
+      n.dataset.step = 0;
+      B.forEach((b) => b.classList.remove('in'));
+      h.textContent = H0;
+      say(ASK);
+      n.classList.remove('done', 'swap');
+      full = closing = false;
+      fresh = true;
+    }, 150);
   };
   /* Dragging: the thing you pick up is lifted out of the drawing, so it can go anywhere on the page. It pours as soon as it reaches the top of the cup */
   let drop = null;
@@ -829,7 +809,7 @@ export function tea(n) {
             if (i === 3 && !used.length) {
               if (!told) {
                 told = true;
-                say('Fill the cup first');
+                say('Fill the cup first.');
               }
             } else {
               pour();
