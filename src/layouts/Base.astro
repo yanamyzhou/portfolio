@@ -52,13 +52,32 @@ const {
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
 
-      // Fade-and-rise as things scroll into view
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      // A short fade-and-rise for things further down the page. Whatever is on screen at the start is never hidden,
+      // and the rest starts appearing a quarter of a screen before you reach it.
+      const reveals = [...document.querySelectorAll('.reveal')];
+      const show = (el) => { el.classList.remove('is-waiting'); el.classList.add('is-visible'); };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) reveals.forEach(show);
+      else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            // already on screen means you jumped here: show it straight away, no fade
+            if (e.boundingClientRect.top < innerHeight) {
+              e.target.style.transition = 'none';
+              setTimeout(() => { e.target.style.transition = ''; }, 60);
+            }
+            show(e.target);
+            io.unobserve(e.target);
+          });
+        // everything above you counts as reached, so nothing you skipped past stays blank
+        }, { rootMargin: '100000px 0px 25% 0px' });
+        const tops = reveals.map((el) => el.getBoundingClientRect().top);
+        reveals.forEach((el, i) => {
+          if (tops[i] < innerHeight * 1.25) return show(el);
+          el.classList.add('is-waiting');
+          io.observe(el);
         });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      }
 
       // Custom cursor: mulberry dot, becomes "view project" pill over project cards
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;

@@ -30,7 +30,7 @@ const experience = [
   <section class="container intro">
     <div class="intro__text">
       <h1 class="intro__title reveal">Hi, I’m Amy <span class="glyph" aria-hidden="true">໒꒰՞ ܸ. .ܸ՞꒱ა</span></h1>
-      <div class="intro__body reveal" style="transition-delay: 80ms">
+      <div class="intro__body reveal">
         <p>I’ve always loved making things with my hands, and that led me to start selling my own press-on nail designs online. Running that business pulled me into branding, marketing, and website building, and I realized I cared as much about the customer experience as I did about the product itself.</p>
         <p>That curiosity led me to study Business Administration and Informatics at UC Irvine and discover product design. Outside of design, you’ll find me sipping jasmine milk tea, planning my next trip, or going down a Xiaohongshu (Rednote) rabbit hole for inspiration.</p>
       </div>
@@ -44,7 +44,7 @@ const experience = [
     </div>
     <ul class="polaroids">
       {polaroids.map((p, i) => (
-        <li class="polaroid reveal" tabindex="0" style={`--r: ${p.tilt}; transition-delay: ${i * 70}ms;`}>
+        <li class="polaroid reveal" tabindex="0" style={`--r: ${p.tilt}; transition-delay: ${i * 25}ms;`}>
           <img src={p.src} alt={p.alt} loading="lazy" decoding="async" style={`object-position: ${p.pos};`} />
           <p>{p.label}</p>
         </li>
@@ -136,9 +136,9 @@ const experience = [
     box-shadow: 0 10px 26px rgba(120, 60, 90, 0.09);
     transform: rotate(var(--r));
     outline: none;
-    transition: opacity 0.8s var(--ease-out), transform 0.45s var(--ease-out), box-shadow 0.35s ease;
+    transition: opacity 0.32s var(--ease-out), transform 0.4s var(--ease-out), box-shadow 0.35s ease;
   }
-  .polaroid.reveal:not(.is-visible) { transform: translateY(16px) rotate(var(--r)); }
+  .polaroid.reveal.is-waiting { transform: translateY(12px) rotate(var(--r)); }
   .polaroid.reveal.is-visible { transform: rotate(var(--r)); }
   .polaroid.is-visible:hover,
   .polaroid.is-visible:focus-visible {

@@ -149,6 +149,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 <style is:global>
   /* Pure white behind the whole page, including the nav and the area outside the 1440px layout */
   html, body { background: #fff !important; }
+  /* these pages are long: section links jump straight there instead of scrolling past everything in between */
+  html { scroll-behavior: auto; }
   .bg-clouds { display: none !important; }
   .nav { background: rgba(255, 255, 255, 0) !important; }
   .nav.is-scrolled { background: rgba(255, 255, 255, 0.62) !important; }
@@ -639,6 +641,31 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 </style>
 
 <script>
+  // Section links: pictures normally wait until you are near them. Fetch the ones for a section as soon as you
+  // point at its link, and fetch the rest quietly once the page has loaded, so a jump never lands on empty boxes.
+  const pics = [...document.querySelectorAll<HTMLImageElement>('.cs-page img[loading="lazy"]')];
+  const fetchPics = (list: HTMLImageElement[]) => list.forEach((i) => { i.loading = 'eager'; });
+  const near = (id: string) => {
+    const at = document.getElementById(id);
+    if (!at) return;
+    const top = at.getBoundingClientRect().top;
+    fetchPics(pics.filter((i) => { const y = i.getBoundingClientRect().top - top; return y > -400 && y < innerHeight * 2; }));
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[data-toc]').forEach((a) => ['pointerenter', 'focus', 'touchstart'].forEach((ev) => a.addEventListener(ev, () => near(a.dataset.toc!), { passive: true })));
+  // Arriving on a link to a section: the layout settles for a moment after loading, so hold that section in place until you scroll
+  const target = location.hash.startsWith('#sec-') ? location.hash.slice(1) : '';
+  if (target) {
+    near(target);
+    let held = true;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, () => { held = false; }, { once: true, passive: true }));
+    const hold = () => { if (held) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }); };
+    const page = document.querySelector('.cs-page');
+    if (page) new ResizeObserver(hold).observe(page);
+    [0, 200, 450, 900, 1600, 3000].forEach((t) => setTimeout(hold, t));
+    setTimeout(() => { held = false; }, 8000);
+  }
+  addEventListener('load', () => setTimeout(() => fetchPics(pics), 600));
+
   // highlight the current section tab
   const links = [...document.querySelectorAll('a[data-toc]')];
   if (links.length) {

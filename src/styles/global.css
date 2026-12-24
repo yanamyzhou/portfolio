@@ -110,12 +110,10 @@ h1, h2, h3, p { margin: 0; }
 @keyframes drift3 { from { transform: translate3d(0,0,0) scale(1.05); } to { transform: translate3d(-12vw, 4vw, 0) scale(0.95); } }
 
 /* ---------- Scroll reveal ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-}
-.reveal.is-visible { opacity: 1; transform: none; }
+/* Everything is visible by default. The script in Base.astro only hides what is still well below the screen,
+   and brings it back just before it scrolls into view. */
+.reveal { transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out); }
+.reveal.is-waiting { opacity: 0; transform: translateY(12px); }
 
 /* ---------- Custom cursor (mouse/trackpad only) ---------- */
 .cursor { display: none; }
@@ -175,7 +173,7 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .bg-clouds span { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .reveal.is-waiting { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
