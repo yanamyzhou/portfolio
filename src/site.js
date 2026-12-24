@@ -1,8 +1,8 @@
 // Site-wide settings. Fill in your real links here.
 export const site = {
   name: 'Amy Zhou',
-  email: 'mailto:hello@example.com',                 // TODO: your email
-  linkedin: 'https://www.linkedin.com/in/your-handle', // TODO: your LinkedIn URL
+  email: 'mailto:yanamyzhou@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/yanamyzhou',
   resume: '/resume.pdf',                              // TODO: drop resume.pdf into /public
   tagline: 'From sketch to mobile to desktop, powered by jasmine milk tea',
 };
