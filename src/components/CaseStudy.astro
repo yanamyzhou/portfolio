@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { projects } from '../site.js';
+import PhoneTrio from './PhoneTrio.astro';
 import CardMedia from './CardMedia.astro';
 import ProjectCard from './ProjectCard.astro';
 const { slug, toc = [] } = Astro.props;
@@ -116,7 +117,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
             <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} intro /></div>
             <Fragment set:html={heroHead} />
             <Fragment set:html={bodyA} />
-            {bodyB !== undefined && <div class="cs-hero-media cs-proto"><CardMedia project={thisProject} index={1} /></div>}
+            {bodyB !== undefined && <div class:list={['cs-hero-media', 'cs-proto', thisProject.phoneCaptions && 'cs-proto--open']}>{thisProject.phoneCaptions ? <PhoneTrio project={thisProject} /> : <CardMedia project={thisProject} index={1} />}</div>}
             {bodyB !== undefined && <Fragment set:html={bodyB} />}
           </>
         ) : (
@@ -124,7 +125,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
             <Fragment set:html={heroBefore} />
             <div class="cs-hero-media"><CardMedia project={thisProject} index={0} intro /></div>
             <Fragment set:html={bodyA} />
-            {bodyB !== undefined && <div class="cs-hero-media cs-proto"><CardMedia project={thisProject} index={1} /></div>}
+            {bodyB !== undefined && <div class:list={['cs-hero-media', 'cs-proto', thisProject.phoneCaptions && 'cs-proto--open']}>{thisProject.phoneCaptions ? <PhoneTrio project={thisProject} /> : <CardMedia project={thisProject} index={1} />}</div>}
             {bodyB !== undefined && <Fragment set:html={bodyB} />}
           </>
         )}
