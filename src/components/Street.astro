@@ -5,9 +5,10 @@ const label = { claris: 'CLARIS', jpmorganchase: 'Loan portal', markit: 'markit'
 const building = { markit: 0, jpmorganchase: 1, claris: 2, 'orange-county-designathon': 3 };
 const stops = projects.filter((p) => !p.hidden && p.slug in building).map((p) => [building[p.slug], p.slug, label[p.slug]]);
 ---
-<link rel="preload" as="image" href="/images/play/street.webp" />
-<link rel="preload" as="image" href="/images/play/town.webp" />
-<div class="hs-wrap"><div class="hs" role="group" aria-label="A street with one building for each project" data-stops={JSON.stringify(stops)}><div class="hs-in"></div></div></div>
+<link rel="preload" as="image" href="/images/play/street.webp" media="(min-width: 681px)" fetchpriority="high" />
+<link rel="preload" as="image" href="/images/play/street-s.webp" media="(max-width: 680px)" fetchpriority="high" />
+<link rel="preload" as="image" href="/images/play/town.webp" fetchpriority="high" />
+<div class="hs-wrap"><div class="hs" role="group" aria-label="A street with one building for each project" data-stops={JSON.stringify(stops)}><div class="hs-in"></div></div><p class="hs-hint">Tap a house or drag the bus. Tap the house again to step inside.</p></div>
 
 <script>
   import { street } from '../scripts/street.js';
@@ -36,6 +37,14 @@ const stops = projects.filter((p) => !p.hidden && p.slug in building).map((p) =>
   .hs-b.on b{color:var(--accent)}
   .hs-b:hover q{border-color:#DDA9BF}
   .hs-car{position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+  .hs-grab{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+  .hs-grab:active{cursor:grabbing}
+  .hs-b{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+  .hs-car,.hs-b{-webkit-user-select:none;user-select:none}
+  .hs-in{transition:opacity .4s}
+  .hs-wait .hs-in{opacity:0}
+  .hs-hint{display:none;margin:12px 0 0;text-align:center;font-size:13px;line-height:1.4;color:var(--text-muted)}
+  @media(hover:none){.hs-hint{display:block}}
   @media(prefers-reduced-motion:reduce){
   .hs-cloud{animation:none!important}
   }
