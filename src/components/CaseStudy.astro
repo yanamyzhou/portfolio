@@ -578,21 +578,23 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
   .jp-demo { width: 100%; }
-  .al-stack { display: flex; flex-direction: column; gap: var(--card-gap); width: 100%; padding-top: 12px; }
-  .al-card { position: relative; box-sizing: border-box; width: 100%; padding: 28px 32px 24px; border: 1px solid #e5e7eb; border-radius: 16px; background: #FDFDFD; }
+  .al-stack { display: flex; flex-direction: column; gap: 24px; width: 100%; padding-top: 64px; }
+  .al-card { position: relative; box-sizing: border-box; width: 100%; padding: 32px 32px 28px; border: 1px solid #e5e7eb; border-radius: 16px; background: #FDFDFD; }
   .al-card p, .al-card ul { margin: 0; padding: 0; }
   .al-kicker { font-size: 12px; line-height: 1.5; color: #8c98aa; }
-  .al-title { font-size: 16px; line-height: 1.5; font-weight: 500; color: #171f2d; }
-  .al-shot { margin: 18px 0; }
+  .al-title { margin-top: 4px !important; font-size: 16px; line-height: 1.5; font-weight: 500; color: #171f2d; }
+  .al-shot { margin: 24px 0; }
   .al-shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
-  .al-shot.al-pad { padding: 24px; background: #fff; border: 1px solid #c9cccf; border-radius: 8px; }
+  .al-shot.al-pad { padding: 24px 17px; background: #fff; border: 1px solid #c9cccf; border-radius: 8px; }
   .al-shot.al-pad img { border-radius: 0; }
-  .al-list { display: flex; flex-wrap: wrap; gap: 10px 32px; list-style: none; border-top: 1px solid #e1e3e6; padding-top: 16px !important; font-size: 13px; line-height: 1.5; color: #4a4a4a; }
+  .al-list { display: flex; flex-wrap: wrap; gap: 10px 32px; list-style: none; border-top: 1px solid #e1e3e6; padding-top: 20px !important; font-size: 13px; line-height: 1.5; color: #4a4a4a; }
   .al-list li { display: flex; align-items: center; gap: 8px; }
   .al-list span { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; }
   .al-list span img { width: 9px; height: 9px; }
   .cs-m .al-card { padding: 20px 16px; }
-  .cs-m .al-shot.al-pad { padding: 12px; }
+  .cs-m .al-stack { padding-top: 24px; gap: 16px; }
+  .cs-m .al-shot { margin: 16px 0; }
+  .cs-m .al-shot.al-pad { padding: 12px 8px; }
   .al-shot.al-pad img { border-radius: 0; }
   /* rebuilt outcome / learnings / photos */
   .cs-outcome { width: 100%; box-sizing: border-box; padding: 32px 40px 34px; border-radius: 18px; background: linear-gradient(135deg, #FFFBF2 0%, #FDEFF4 50%, #E9F0FF 100%); font: 500 1.75rem/1.75 var(--font-sans); color: #2A2A33; margin: 0; }
