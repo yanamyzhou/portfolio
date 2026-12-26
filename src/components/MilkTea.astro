@@ -60,13 +60,16 @@ const items = [
     .milk__stage { margin-left: calc(var(--u) * 15); }
   }
 
-  /* beside: the same two columns as Experience */
+  /* beside: 35 / 65, so the tea gets the bigger share. The tray fills its column edge to edge. */
   @media (min-width: 1001px) {
-    .milk--beside { display: grid; grid-template-columns: 320px 1fr; column-gap: 48px; align-items: start; }
-    .milk--beside .milk__box { display: contents; }
+    .milk--beside { display: grid; grid-template-columns: 35fr 65fr; column-gap: 24px; align-items: start; }
+    .milk--beside .milk__box { display: contents; --u: min(2.25px, calc((100vw - 104px) * .65 / 304)); --lift: 24px; }
     .milk--beside .milk__sec { grid-area: 1 / 1; }
-    .milk--beside .milk__copy { grid-area: 1 / 1; margin-top: 76px; text-align: left; }
-    .milk--beside .milk__stage { grid-area: 1 / 2; justify-self: center; margin-top: 40px; }
+    .milk--beside .milk__stage { grid-area: 1 / 2; justify-self: center; margin: var(--lift) 0 88px; }
+    /* the drawing runs from the cup's rim to the labels, and its middle is 90 units down: the text centers on that */
+    .milk--beside .milk__copy { grid-area: 1 / 1; margin-top: calc(var(--lift) + var(--u) * 90); translate: 0 -50%; text-align: left; }
+    .milk--beside .milk__copy p { text-wrap: pretty; }
+    .milk--beside .tea-note { display: flex; align-items: center; gap: 12px; }
   }
 
   .tea-cv { position: absolute; pointer-events: none; max-width: none; }
