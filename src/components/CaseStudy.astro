@@ -189,7 +189,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   }
   @media (min-width: 760px) and (max-width: 900px) {
     .cs-back-top { left: 24px; }
-    .cs-back-top a { display: inline-block; padding: 4px 0; color: #767680; text-decoration: none; }
+    .cs-back-top a { display: inline-block; padding: 4px 0; color: #6b6b76; text-decoration: none; }
     .cs-back-top a:hover { color: var(--accent); }
   }
   .cs-page, .cs-page *, .cs-toc, .cs-toc * { font-family: var(--font-sans) !important; }
@@ -260,13 +260,13 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-toc-inner { position: absolute; inset: 0; padding-left: calc(34px * var(--k)); font-family: var(--font-sans); }
   .cs-back { position: absolute; left: calc(34px * var(--k)); top: 112px; margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: calc(14px * var(--k)); line-height: 1.3; white-space: nowrap; pointer-events: auto; max-width: calc(100% - 34px * var(--k) - 8px); }
   .cs-back-link, .cs-back-sep { flex: none; }
-  .cs-back-link { color: #767680; text-decoration: none; transition: color .2s; }
+  .cs-back-link { color: #6b6b76; text-decoration: none; transition: color .2s; }
   .cs-back-link:hover { color: var(--accent); }
   .cs-back-sep { color: #cfcfd6; }
   .cs-back-name { color: #2f2529; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .cs-toc ol { position: absolute; left: calc(34px * var(--k)); right: 8px; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; pointer-events: auto; }
   .cs-toc li { margin: 0; }
-  .cs-toc a[data-toc] { position: relative; display: block; font-size: calc(14px * var(--k)); line-height: 1.75; color: #767680; text-decoration: none; transition: color .2s; }
+  .cs-toc a[data-toc] { position: relative; display: block; font-size: calc(14px * var(--k)); line-height: 1.75; color: #6b6b76; text-decoration: none; transition: color .2s; }
   .cs-toc a[data-toc]:hover { color: #6b5560; }
   .cs-toc a[data-toc].is-active { color: var(--accent); }
   .cs-toc a[data-toc].is-active::before { content: ''; position: absolute; left: -22px; top: .85em; width: 6px; height: 6px; margin-top: -3px; background: var(--accent); border-radius: 50%; }
@@ -479,6 +479,16 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .mk-final { height: auto; }
   .mk-ft { width: 100%; max-width: 440px; }
   .cs-m .cs-main .mk-final .cs-phone { --pw: min(270px, 74vw) !important; }
+  /* nothing written on the page goes below 11px (labels inside product mockups keep their own size) */
+  .cs-page [class*="text-[9px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 11px !important; }
+  .cs-page [class*="text-[9.5px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 11px !important; }
+  .cs-page [class*="text-[10.5px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 12px !important; }
+  /* on phones the workflow diagram shrinks to fit, so its words start bigger */
+  .cs-m.cs-m.cs-m.cs-m.cs-m .jp-flow-d p:not([class*="translate-x"]) { font-size: 14.5px !important; }
+  .cs-m .cl-legend span { font-size: 13px !important; }
+  .cs-page.cs-page [class*="text-[10px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 11px !important; }
+  .cs-page [class*="text-[#9ca3af]"]:is(p, span):not(.cs-mock *):not(.cs-phone *):not(.bm *) { color: #5f6877 !important; }
+  .cs-page :is(.cl-scroll, .cl-scroll2, [role="region"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* before and after: the same card and switch as CLARIS */
   .tt-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .cl-tg { display: flex; gap: 2px; width: fit-content; flex: none; border: 1px solid #e5e7eb; border-radius: 10px; padding: 3px; }
@@ -582,7 +592,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .ty-aa { display: flex; align-items: flex-end; gap: 60px; margin-top: 12px; }
   .ty-aa div { display: flex; flex-direction: column; gap: 6px; }
   .ty-aa b { color: #141420; line-height: 1; }
-  .ty-aa small { font-size: 10px; color: #6e737d; }
+  .ty-aa small { font-size: 11px; color: #6e737d; }
   .ty-check { position: absolute; top: 0; right: 0; line-height: 0; }
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
@@ -590,7 +600,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .al-stack { display: flex; flex-direction: column; gap: 24px; width: 100%; }
   .al-card { position: relative; box-sizing: border-box; width: 100%; padding: 32px 32px 28px; border: 1px solid #e5e7eb; border-radius: 16px; background: #FDFDFD; }
   .al-card p, .al-card ul { margin: 0; padding: 0; }
-  .al-kicker { font-size: 12px; line-height: 1.5; color: #8c98aa; }
+  .al-kicker { font-size: 12px; line-height: 1.5; color: #667085; }
   .al-title { margin-top: 4px !important; font-size: 16px; line-height: 1.5; font-weight: 500; color: #171f2d; }
   .al-shot { margin: 24px 0; }
   .al-shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
@@ -665,7 +675,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   /* phones: final palette stays one line like the other options */
   .cs-m .cs-main .pal-row.pal-row { --chip: 36px; flex-wrap: nowrap !important; gap: 8px !important; }
   .cs-m .cs-main .pal-row.pal-row > * { flex: 1 1 0 !important; min-width: 0 !important; padding: 0 !important; }
-  .cs-m .pal-row span { font-size: 9px !important; line-height: 13px !important; overflow-wrap: anywhere; }
+  .cs-m .pal-row span { font-size: 11px !important; line-height: 14px !important; overflow-wrap: anywhere; }
   /* phones: channel title and its pill share one line */
   .cs-m .cs-main .title-pill.title-pill { flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; }
   .cs-m .cs-main .title-pill.title-pill > * { flex: 0 1 auto !important; }

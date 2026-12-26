@@ -188,3 +188,18 @@ h1, h2, h3, p { margin: 0; }
 @keyframes boil{50%{background-position-y:100%}}
 @media(prefers-reduced-motion:reduce){.spr{animation:none!important}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- Touch screens: every link and button is easy to hit. Mouse and trackpad layouts are unchanged. ---------- */
+@media (pointer: coarse) {
+  .nav__link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; margin-inline: -8px; }
+  .nav__logo { min-height: 44px; }
+  .footer ul a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer ul { gap: 0 !important; }
+  .pw-back { min-height: 44px; display: inline-flex; align-items: center; }
+  .pw-in a[href^="mailto"] { display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .cs-main a[href^="http"] { display: inline-flex; align-items: center; min-height: 40px; }
+  .cs-back-top a { display: inline-flex !important; align-items: center; min-height: 44px; margin-top: -12px; }
+  .cl-tgb.cl-tgb { min-height: 40px; }
+  .clv button { position: relative; }
+  .clv button::before { content: ""; position: absolute; inset: -9px; }
+}
