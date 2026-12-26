@@ -27,7 +27,7 @@ export const projects = [
     slug: 'jpmorganchase',
     company: 'JPMorganChase',
     title: 'Commercial Loan Portal',
-    blurb: 'A unified loan repricing workflow for commercial banking',
+    blurb: 'Simplifying commercial loan repricing from 60 minutes to 10 minutes',
     image: '/images/card-jpmc.webp',
     alt: 'JPMorganChase Commercial Loan Portal repricing screen in a browser window',
     animAlt: 'JPMorganChase logo',
@@ -41,7 +41,7 @@ export const projects = [
   {
     slug: 'markit',
     title: 'markit',
-    blurb: 'One app to compare grocery prices across stores (2nd of 9 teams)',
+    blurb: 'Helping shoppers compare grocery prices and plan purchases together (2nd of 9 teams)',
     image: '/images/card-markit.webp',
     alt: 'Three iPhone screens from the markit grocery app',
     animAlt: 'Animation: Amy and her mom share one grocery list, buy it all at the cheapest store, and eat hot pot together',
@@ -60,7 +60,7 @@ export const projects = [
   {
     slug: 'orange-county-designathon',
     title: 'UCI Orange County Designathon',
-    blurb: 'The official website for a collegiate design hackathon',
+    blurb: 'An immersive designathon website for 300+ designers',
     image: '/images/card-designathon.webp',
     alt: 'Designathon 2025 website hero with a pastel roller coaster and clouds',
     animAlt: 'Animation: animals play hide and peek in the clouds, then the Designathon 2025 website appears',

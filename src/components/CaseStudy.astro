@@ -15,6 +15,7 @@ import { projects } from '../site.js';
 import PhoneTrio from './PhoneTrio.astro';
 import CardMedia from './CardMedia.astro';
 import ProjectCard from './ProjectCard.astro';
+import { addHeadings } from '../lib/headings.js';
 const { slug, toc = [] } = Astro.props;
 const background = '#fff'; // case studies are always pure white, edge to edge
 
@@ -66,6 +67,9 @@ html = html.replace(/<p class="([^"]*)"([^>]*)>\s*(0[1-9])\s*<\/p>/g, '<p class=
 // Title block (role • year + project name): tag it so it can sit flush left with the content
 html = html.replace('<!--/cs-hero-->\n<div class="', '<!--/cs-hero-->\n<div data-cs-meta class="');
 html = html.replace('<div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.1] not-italic relative shrink-0">', '<div data-cs-head class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.1] not-italic relative shrink-0">');
+
+// Real h1, h2 and h3 tags for the title, sections and sub-sections
+html = addHeadings(html, slug);
 
 // "Next up": the two other case studies
 const thisProject = projects.find((p) => p.slug === slug);
@@ -137,10 +141,10 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     </div>
     {next.length > 0 && (
       <section class="cs-next" aria-label="Next up">
-        <p class="cs-next-eyebrow">NEXT UP&hellip;</p>
+        <h2 class="cs-next-eyebrow">NEXT UP&hellip;</h2>
         <div class="cs-next-grid">
           {next.map((p, i) => (
-            <div class="cs-next-card"><ProjectCard project={p} index={i} /></div>
+            <div class="cs-next-card"><ProjectCard project={p} index={i} level={3} /></div>
           ))}
         </div>
       </section>
@@ -156,6 +160,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .bg-clouds { display: none !important; }
   .nav { background: rgba(255, 255, 255, 0) !important; }
   .nav.is-scrolled { background: rgba(255, 255, 255, 0.62) !important; }
+  /* headings are for structure only: they take their looks from the design, not from the browser */
+  :where(.cs-main) :where(h1, h2, h3) { font-size: inherit; font-weight: inherit; margin: 0; }
   .slotimg {
     position: absolute;
     inset: 0;
@@ -198,11 +204,11 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-page .text-\[48px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-stat) !important; line-height: 1.1 !important; }
   .cs-page .text-\[40px\][style*="font-weight:500"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-h1) !important; line-height: 1.15 !important; }
   /* Section eyebrows (THE CHALLENGE, RESEARCH...) keep their project color */
-  .cs-page p[id^="sec-"] { font-size: var(--type-small) !important; font-weight: 500 !important; letter-spacing: var(--tracking-label) !important; }
+  .cs-page h2[id^="sec-"] { font-size: var(--type-small) !important; font-weight: 500 !important; letter-spacing: var(--tracking-label) !important; }
   /* ---------- Spacing system (see src/styles/TYPOGRAPHY.md) ---------- */
-  .cs-page p[id^="sec-"] { text-transform: uppercase; }
+  .cs-page h2[id^="sec-"] { text-transform: uppercase; }
   [data-cs-head] { width: 100%; align-self: flex-start; }
-  [data-cs-head] p { max-width: none !important; text-align: left; }
+  [data-cs-head] :is(p, h1) { max-width: none !important; text-align: left; }
   /* Role / timeline / team / skills: no rules, four even columns, small muted label over a darker value */
   [data-cs-meta] { margin-top: 16px; min-height: 0 !important; height: auto !important; }
   [data-cs-meta] *:not(.h-px) { min-height: 0 !important; }
@@ -407,7 +413,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cl-page { width: 100%; display: flex; justify-content: center; background: #fff; font-family: var(--font-sans); }
   .cl-col { width: 912px; max-width: 100%; padding: 40px 0 150px; box-sizing: border-box; }
   .cl-root p { margin-block: 0; }
-  .cl-root p[id^="sec-"] { letter-spacing: .1em !important; font-size: 14px !important; line-height: normal !important; }
+  .cl-root h2[id^="sec-"] { letter-spacing: .1em !important; font-size: 14px !important; line-height: normal !important; }
   .cl-root img { max-width: 100%; }
   .cs-m .cl-root .cl-title { font-size: 30px !important; line-height: 1.2 !important; }
   .cs-m .cl-root .cl-grid { grid-template-columns: 1fr !important; }
@@ -580,7 +586,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: none; color: #1a1a1a; font-weight: 500; font-size: .92em; }
   .cs-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; padding-bottom: 26px; box-sizing: border-box; font-family: var(--font-sans); }
   .cs-learn .n { color: #c2406b; font-weight: 300; font-size: 16px; margin: 0 0 16px; }
-  .cs-learn h4 { font-weight: 500; font-size: 17px; line-height: 1.35; color: #1a1a1a; margin: 0 0 12px; }
+  .cs-learn h3 { font-weight: 500; font-size: 17px; line-height: 1.35; color: #1a1a1a; margin: 0 0 12px; }
   .cs-learn p { font-weight: 300; font-size: 16px; line-height: 1.6; color: #6b6b73; margin: 0; }
   .cs-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--card-gap); width: 100%; }
   .cs-photos span { display: block; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #f3f3f3; }
@@ -599,7 +605,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .cs-tiles { --pp: 72px; }
   .cs-m .ty-big { width: 100% !important; height: auto !important; }
   .cs-m .cs-main .cs-anchor { position: absolute !important; }
-  .cs-m .cs-main p, .cs-m .cs-main span { overflow-wrap: break-word; }
+  .cs-m .cs-main :is(p, h1, h2, h3), .cs-m .cs-main span { overflow-wrap: break-word; }
   .cs-m .cs-stack { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
   .cs-m .cs-main [class*="grid-cols-[max-content]"]:not(.cs-fig *) { grid-template-columns: minmax(0, 1fr) !important; display: grid; }
   .cs-m .cs-main [class*="ml-["]:not(.cs-fig *) { margin-left: 0 !important; }
@@ -708,7 +714,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   const alignRail = () => {
     const hf = document.querySelector('.cs-hero-first');
     const mover = hf ? document.querySelector<HTMLElement>('.cs-hero-media--first') : (document.querySelector<HTMLElement>('[data-cs-head]') || document.querySelector<HTMLElement>('.cl-root > div'));
-    const eb = hf ? mover : mover && (mover.querySelector('p') || mover);
+    const eb = hf ? mover : mover && (mover.querySelector('p, h1') || mover);
     const back = document.querySelector<HTMLElement>('.cs-back');
     const ol = document.querySelector<HTMLElement>('.cs-toc ol');
     const first = ol && ol.querySelector('a[data-toc]');
@@ -771,7 +777,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       else normed.push(...saved.filter(([el]) => !normed.some(([n]) => n === el)));
     };
     const branchOf = (from, to) => { let b = to; while (b.parentElement && !b.parentElement.contains(from)) b = b.parentElement; return b; };
-    for (const eb of page.querySelectorAll('p[id^="sec-"]')) {
+    for (const eb of page.querySelectorAll('h2[id^="sec-"]')) {
       const all = [...page.querySelectorAll('.cs-main *')];
       const h = all.find((el) => el.hasAttribute('data-cs-h') && (eb.compareDocumentPosition(el) & 4));
       if (!h) continue;
@@ -785,7 +791,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         const vb = visBottom(el);
         if (vb > pb) { pb = vb; prev = el; }
       }
-      const metaEl = (prev && prev.closest('[data-cs-meta]')) || (eb === page.querySelector('p[id^="sec-"]') ? page.querySelector('[data-cs-meta]') : null);
+      const metaEl = (prev && prev.closest('[data-cs-meta]')) || (eb === page.querySelector('h2[id^="sec-"]') ? page.querySelector('[data-cs-meta]') : null);
       if (metaEl) shift(branchOf(metaEl, eb), (prev && prev.closest('[data-cs-meta]')) ? prev : metaEl, eb, 80);
       else if (prev && prev.closest('.cs-main')) shift(branchOf(prev, eb), prev, eb, SECTION);
       // eyebrow > heading
@@ -818,7 +824,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       }
       if (prev) {
         // the first title in a section sits 32px under the intro text; later ones 56px under the visual above
-        const ebs = [...page.querySelectorAll('p[id^="sec-"]')].filter((e) => e.compareDocumentPosition(sub) & 4);
+        const ebs = [...page.querySelectorAll('h2[id^="sec-"]')].filter((e) => e.compareDocumentPosition(sub) & 4);
         const secStart = ebs[ebs.length - 1];
         const earlier = [...page.querySelectorAll('.cs-main .cs-sub')].some((o) => o !== sub && (o.compareDocumentPosition(sub) & 4) && (!secStart || (secStart.compareDocumentPosition(o) & 4)));
         shift(branchOf(prev, sub), prev, sub, earlier ? SUB_NEXT : SUB_FIRST);
@@ -835,7 +841,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   }
   };
   spacingPass();
-  { const eb = document.querySelector('.cs-main p[id^="sec-"]'); const tone = { jpmorganchase: ['#865F42', '#F6F0EA'], markit: ['#0F3832', '#EAF3EE'], 'orange-county-designathon': ['#C23A73', '#FCEFF4'] }[location.pathname.split('/').filter(Boolean).pop()]; if (eb) document.querySelectorAll('.cs-stats').forEach((el) => { el.style.setProperty('--stat-color', tone ? tone[0] : getComputedStyle(eb).color); if (tone) el.style.setProperty('--stat-fill', tone[1]); }); }
+  { const eb = document.querySelector('.cs-main h2[id^="sec-"]'); const tone = { jpmorganchase: ['#865F42', '#F6F0EA'], markit: ['#0F3832', '#EAF3EE'], 'orange-county-designathon': ['#C23A73', '#FCEFF4'] }[location.pathname.split('/').filter(Boolean).pop()]; if (eb) document.querySelectorAll('.cs-stats').forEach((el) => { el.style.setProperty('--stat-color', tone ? tone[0] : getComputedStyle(eb).color); if (tone) el.style.setProperty('--stat-fill', tone[1]); }); }
 
   if (fit && page) {
     const W = 1440, PHONE = 760;

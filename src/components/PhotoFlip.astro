@@ -31,7 +31,9 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
       <button class="pt-x pt-flip" type="button" aria-label="Flip back to the photo">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" /></svg>
       </button>
-      <img data-src={D + 'sheet.webp'} alt="" style={px(6, 31, 256, 204)} />
+      <p class="pt-title">Paint with me!</p>
+      <p class="pt-how">Pick a color and tap to paint.</p>
+      <img data-src={D + 'sheet.webp'} alt="" style={px(20, 49, 228, 182)} />
       <div class="pt-art">
         {parts.map(([k, , d]) => <div class="pt-p" data-r={k}><svg viewBox="0 0 176 132" aria-hidden="true"><path d={d} /></svg></div>)}
         <img class="pt-lines" data-src={D + 'lines.webp'} alt="" />
@@ -99,7 +101,10 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
   .pt-undo span{text-decoration:underline;text-decoration-color:#C9A9B8;text-underline-offset:3px}
   .pt-undo:hover span{text-decoration-color:#733559}
   .pt-undo svg{width:15px;height:15px;flex:none}
-  .pt-art{position:absolute;left:19.5px;top:50px;width:229px;height:171.8px}
+  .pt-title,.pt-how{position:absolute;left:0;right:0;text-align:center;letter-spacing:.01em}
+  .pt-title{top:10px;font-size:16px;line-height:20px;font-weight:600;color:#733559}
+  .pt-how{top:31px;font-size:13px;line-height:18px;color:#6E5563}
+  .pt-art{position:absolute;left:32px;top:66px;width:204px;height:153px}
   .pt-p,.pt-p i,.pt-art svg{position:absolute;inset:0;width:100%;height:100%}
   .pt-p i{background-size:800% 100%;background-repeat:no-repeat}
   .pt .pt-lines{inset:0;width:100%;height:100%}
