@@ -732,6 +732,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     mover.style.marginTop = Math.max(0, Math.round((delta / sc) * 10) / 10) + 'px';
   };
   alignRail();
+  // the layout script below resets positions whenever it re-measures the page, so line the title up again right after it
+  window.addEventListener('cs:laidout', alignRail);
   window.addEventListener('load', alignRail);
   window.addEventListener('resize', () => requestAnimationFrame(alignRail));
   setTimeout(alignRail, 400);
@@ -986,12 +988,13 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       page.style.setProperty('--rail-x', `${(W - vw / s) / 2 + 8}px`);
       document.documentElement.style.setProperty('--cs-w', `${912 * s}px`);
     };
-    const start = () => apply();
+    const laidOut = () => window.dispatchEvent(new Event('cs:laidout'));
+    const start = () => { apply(); laidOut(); };
     if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
-    if (fit.clientWidth >= PHONE) apply();
+    if (fit.clientWidth >= PHONE) start();
     window.addEventListener('resize', apply);
     // fonts and images change text heights after the first pass: measure the spacing again once they settle
-    const respace = () => { if (mobile) return; spacingPass(); apply(); };
+    const respace = () => { if (mobile) return; spacingPass(); apply(); laidOut(); };
     if (document.fonts) document.fonts.ready.then(() => { respace(); });
     window.addEventListener('load', () => setTimeout(respace, 150));
     new ResizeObserver(() => { if (!mobile) apply(); }).observe(page);

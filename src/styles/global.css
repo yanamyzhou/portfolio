@@ -174,7 +174,8 @@ h1, h2, h3, p { margin: 0; }
   html { scroll-behavior: auto; }
   .bg-clouds span { animation: none; }
   .reveal, .reveal.is-waiting { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  /* exactly 0: even a tiny value starts a transition, and scripts that move something and then measure it read the old position */
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 
 /* Outfit is markit's own typeface, used only inside its card animation */

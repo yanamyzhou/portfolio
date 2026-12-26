@@ -1,7 +1,7 @@
 ---
 /** Home page hero picture: my little street. One painted building per project; the bus drives to the one you point at. */
 import { projects } from '../site.js';
-const label = { claris: 'CLARIS', jpmorganchase: 'Loan portal', markit: 'markit', 'orange-county-designathon': 'Design-a-thon' };
+const label = { claris: 'CLARIS', jpmorganchase: 'Loan portal', markit: 'markit', 'orange-county-designathon': 'Designathon' };
 const building = { markit: 0, jpmorganchase: 1, claris: 2, 'orange-county-designathon': 3 };
 const stops = projects.filter((p) => !p.hidden && p.slug in building).map((p) => [building[p.slug], p.slug, label[p.slug]]);
 ---
