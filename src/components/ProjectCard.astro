@@ -1,6 +1,7 @@
 ---
 import CardMedia from './CardMedia.astro';
-const { project, index = 0 } = Astro.props;
+const { project, index = 0, level = 2 } = Astro.props;
+const Title = `h${level}`;
 const { slug, title, blurb, color } = project;
 ---
 <a
@@ -10,7 +11,7 @@ const { slug, title, blurb, color } = project;
   style={`--card-color: ${color}; transition-delay: ${(index % 2) * 40}ms;`}
 >
   <CardMedia project={project} index={index} intro />
-  <h2 class="card__title">{title}</h2>
+  <Title class="card__title">{title}</Title>
   <p class="card__blurb">{blurb}</p>
 </a>
 
