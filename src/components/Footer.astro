@@ -8,7 +8,6 @@ const year = Math.max(2027, new Date().getFullYear());
     <div class="footer__intro">
       <h2 class="footer__title">Next stop: let's work together</h2>
       <p class="footer__tagline">{site.tagline} <span aria-hidden="true">🧋</span></p>
-      <a class="footer__cta" href={site.email}>Email me</a>
       <p class="footer__copy">© <span data-year>{year}</span> Amy Zhou</p>
     </div>
     <div class="footer__cols">
@@ -58,21 +57,7 @@ const year = Math.max(2027, new Date().getFullYear());
     font-size: var(--fs-16);
     color: var(--text-muted);
   }
-  .footer__cta {
-    align-self: flex-start;
-    margin-top: 20px;
-    padding: 12px 24px;
-    font-size: var(--fs-16);
-    font-weight: 500;
-    line-height: 24px;
-    color: #fff;
-    background: var(--accent);
-    border-radius: 14px;
-    transition: background 0.2s ease;
-  }
-  .footer__cta:hover { background: #5F2A49; }
-  .footer__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  /* sits just under the button, clear of the painted sky and its clouds */
+  /* sits just under the tagline, clear of the painted sky and its clouds */
   .footer__intro { display: flex; flex-direction: column; }
   .footer__copy { padding-top: var(--s-16, 16px); font-size: 14px; line-height: 21px; color: var(--text-muted); }
   .footer__cols { display: flex; gap: var(--s-56); }
