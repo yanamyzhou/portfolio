@@ -58,7 +58,8 @@
   --space-heading-body: 16px;    /* heading > first paragraph */
   --space-paragraph: 16px;       /* paragraph > paragraph */
   --space-label-text: 8px;       /* small label > its text, inside cards */
-  --space-text-visual: 32px;     /* text block > image, cards or mockup */
+  --space-text-visual: 32px;     /* heading > image or cards, when there is no body text */
+  --space-body-content: 48px;    /* body text > image, cards or mockup */
   --space-card-gap: 16px;        /* between cards in a row or grid */
   --space-card-padding: 24px;    /* inside a card */
   --space-section: 120px;        /* between sections */
