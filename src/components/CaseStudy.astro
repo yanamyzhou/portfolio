@@ -107,6 +107,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         </div>
       </aside>
     )}
+  <p class="cs-back-top"><a href="/">&larr; Work</a></p>
   <div class="jp cs-page" data-cs-page style={`background:${background}`}>
     <div class:list={['cs-main', { 'cs-hero-first': heroReordered }]}>
     {hasHero ? (
@@ -173,6 +174,18 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-fit { width: 100%; overflow: clip; }
   /* One typeface for the whole portfolio: Figtree with Michelle-style open spacing.
      Overrides the Inter that came from Figma, and lifts the Figma negative tracking. */
+  /* narrower windows have no side column, so the way back sits at the top of the page */
+  .cs-back-top { display: none; }
+  @media (max-width: 900px) {
+    .cs-back-top { display: block; position: absolute; z-index: 3; top: 8px; left: 20px; margin: 0; font-size: 14px; line-height: 20px; }
+    .cs-fit { position: relative; }
+    .cs-m .cs-main { padding-top: 20px; }
+  }
+  @media (min-width: 760px) and (max-width: 900px) {
+    .cs-back-top { left: 24px; }
+    .cs-back-top a { display: inline-block; padding: 4px 0; color: #767680; text-decoration: none; }
+    .cs-back-top a:hover { color: var(--accent); }
+  }
   .cs-page, .cs-page *, .cs-toc, .cs-toc * { font-family: var(--font-sans) !important; }
   .cs-page { letter-spacing: var(--tracking-body); --salt-text-action-letterSpacing: var(--tracking-body); }
   .cs-page [class*="tracking-[-"] { letter-spacing: 0 !important; }

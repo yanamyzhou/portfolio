@@ -54,6 +54,12 @@ const items = [
   .milk__art i, .milk__art img { position: absolute; display: block; max-width: none; background-size: 100% 100%; background-repeat: no-repeat; }
   .ta-tray { left: calc(var(--u) * -108); top: calc(var(--u) * 103); width: calc(var(--u) * 304); height: calc(var(--u) * 42); background-image: url(/images/play/tray.webp); }
 
+  /* narrower windows: everything lines up on the left with the heading */
+  @media (max-width: 1000px) {
+    .milk__box { align-items: flex-start; text-align: left; }
+    .milk__stage { margin-left: calc(var(--u) * 15); }
+  }
+
   /* beside: the same two columns as Experience */
   @media (min-width: 1001px) {
     .milk--beside { display: grid; grid-template-columns: 320px 1fr; column-gap: 48px; align-items: start; }
