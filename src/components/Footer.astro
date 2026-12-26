@@ -117,7 +117,7 @@ const year = new Date().getFullYear();
   @keyframes nsHop{0%,30%{transform:none;opacity:1}31.2%{transform:scale(1.08,.9)}33.4%{transform:translateY(-15px) rotate(5deg);opacity:1}36%{transform:translateY(17px);opacity:1}36.1%,76%{transform:translateY(17px);opacity:0}76.1%{transform:translate(64px,18px);opacity:0}77.5%{transform:translate(54px,8px);opacity:1}79.5%{transform:translate(42px,18px) scale(1.07,.92)}81.5%{transform:translate(30px,6px)}83.5%{transform:translate(18px,18px) scale(1.07,.92)}86.5%{transform:translate(6px,-9px) rotate(-6deg)}88.5%{transform:scale(1.09,.9)}90%,100%{transform:none;opacity:1}}
   .ns-r{position:absolute;overflow:hidden;border-radius:1.5px;opacity:0;animation:nsRide var(--T) calc(var(--s) + var(--dl)) infinite}.ns-r img{position:absolute;left:-18%;top:12%;width:136%;max-width:none}@keyframes nsRide{0%,36.5%{opacity:0}37.6%,64%{opacity:1}64.5%,100%{opacity:0}}
   .small .ns-b{position:absolute;left:0;top:0;transform-origin:var(--ox) 97px;transform:translateX(var(--mv)) scale(.88)}.small .ns-in,.tight .ns-cl{display:none}
-  @media(prefers-reduced-motion:reduce){.fb *{animation:none!important}.fb-bus{transform:translateX(420px)}.fb-bus.ns{transform:translateX(545px)}.ns-lit,.ns-gl{opacity:.8}}
+  @media(prefers-reduced-motion:reduce){.fb *,.fb .fb-cl,.ns .fb-cl{animation:none!important}.fb-bus{transform:translateX(420px)}.fb-bus.ns{transform:translateX(545px)}.ns-lit,.ns-gl{opacity:.8}}
 </style>
 
 <script>
