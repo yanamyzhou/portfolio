@@ -36,6 +36,8 @@ export function pottery(root: HTMLElement) {
   let stage: Stage;
   let dpr = Math.min(devicePixelRatio || 1, 2);
   try { stage = new Stage(cv, clay, coat, dpr); } catch { root.classList.add('is-off'); $('.pot__none').hidden = false; return; }
+  stage.night(document.documentElement.dataset.theme === 'dark');
+  addEventListener('themechange', (e) => { stage.night((e as CustomEvent).detail === 'dark'); stage.render(); });
 
   let step: Step = 'idle', mode: Mode = 'dip', glaze: Glaze | null = null, finish = 0.5;
   let speed = calm ? 0.15 : 0.4, vel = calm ? 0 : 0.5, turn = 0, brush = 0.1, touched = false, busy = false;

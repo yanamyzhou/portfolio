@@ -96,3 +96,32 @@
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* ============================================================
+   Night. The same town after dark: only the values change, never the layout.
+   Colors written directly in the case studies are turned at build time (src/theme).
+   ============================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #211D29;
+  --surface: #302936;
+  --raised: #3A3242;
+  --footer-bg: #2B2433;
+  --text-strong: #F5EDE7;      /* warm ivory */
+  --text-body: #DCD1D6;
+  --text-muted: #B9AEC4;       /* lavender gray */
+  --text-soft: #C4B9CC;
+  --text-index: #A297AE;
+  --accent: #D5A0B7;           /* dusty rose */
+  --rose-ink: #C9AFC4;
+  --rose-text: #BDA9BA;
+  --rose-glyph: #A98BA3;
+  --rose-line: #41374A;
+  --rose-gradient: linear-gradient(100deg, #E3B4C8 0%, #CDA9C6 45%, #B8AAD9 100%);
+  --line: #4A4154;
+  --pearl: rgba(58, 50, 66, 0.86);
+  --lavender: #B8AAD9;
+  --sage: #A6BDA7;
+  --moon: #F3E6C8;
+
+}

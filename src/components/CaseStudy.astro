@@ -898,7 +898,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       shift(branchOf(h, next), h, next, para ? H_BODY : H_VIS);
       if (!para) continue;
       // end of the body text > the picture, cards or list after it: the same gap in every section
-      const isBody = (el) => { const o = getComputedStyle(el); return !isBox(el) && o.display !== 'inline' && Math.abs(parseFloat(o.fontSize) - 16) < 0.6 && parseInt(o.fontWeight) < 500 && o.color === 'rgb(74, 74, 74)' && !el.matches('.cs-num') && Math.abs(R(el).left - R(h).left) < 4 && R(el).width > R(h.parentElement).width * 0.6; };
+      const isBody = (el) => { const o = getComputedStyle(el); return !isBox(el) && o.display !== 'inline' && Math.abs(parseFloat(o.fontSize) - 16) < 0.6 && parseInt(o.fontWeight) < 500 && (o.color === 'rgb(74, 74, 74)' || o.color === 'rgb(220, 209, 214)') && !el.matches('.cs-num') && Math.abs(R(el).left - R(h).left) < 4 && R(el).width > R(h.parentElement).width * 0.6; };
       let last = next;
       for (const el of all) {
         if (last.contains(el) || !(last.compareDocumentPosition(el) & 4)) continue;
@@ -947,7 +947,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   }
   };
   spacingPass();
-  { const eb = document.querySelector('.cs-main h2[id^="sec-"]'); const tone = { jpmorganchase: ['#865F42', '#F6F0EA'], markit: ['#0F3832', '#EAF3EE'], 'orange-county-designathon': ['#C23A73', '#FCEFF4'] }[location.pathname.split('/').filter(Boolean).pop()]; if (eb) document.querySelectorAll('.cs-stats').forEach((el) => { el.style.setProperty('--stat-color', tone ? tone[0] : getComputedStyle(eb).color); if (tone) el.style.setProperty('--stat-fill', tone[1]); }); }
+  { const eb = document.querySelector('.cs-main h2[id^="sec-"]'); const tone = { jpmorganchase: ['#865F42', '#F6F0EA'], markit: ['#0F3832', '#EAF3EE'], 'orange-county-designathon': ['#C23A73', '#FCEFF4'] }[location.pathname.split('/').filter(Boolean).pop()]; const slugNow = location.pathname.split('/').filter(Boolean).pop(); const dayInk = 'rgb(0, 71, 123)'; if (eb) document.querySelectorAll('.cs-stats').forEach((el) => { if (tone) { el.style.setProperty('--stat-color', `var(--stat-ink-${slugNow}, ${tone[0]})`); el.style.setProperty('--stat-fill', `var(--stat-bg-${slugNow}, ${tone[1]})`); } else el.style.setProperty('--stat-color', 'var(--stat-ink-claris, ' + dayInk + ')'); }); }
 
   if (fit && page) {
     const W = 1440, PHONE = 760;

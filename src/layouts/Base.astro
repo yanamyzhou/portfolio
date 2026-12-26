@@ -2,6 +2,7 @@
 import '@fontsource-variable/figtree/wght.css';
 import '@fontsource-variable/figtree/wght-italic.css';
 import '../styles/global.css';
+import '../styles/night.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
@@ -17,6 +18,43 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Day or night, decided before anything is drawn so the wrong theme never flashes.
+      // First visit follows the device. After that, whatever the visitor picked.
+      (function (d) {
+        var r = d.documentElement, q = matchMedia('(prefers-color-scheme: dark)'), art = /*night-art*/"", has = {}, eye = null, saved = null;
+        art.split(' ').forEach(function (f) { has['/images/' + f] = 1; });
+        var N = '/images/night/', DAY = /\/images\/(?!night\/)[\w\/-]+\.(?:webp|svg|png)/, DARK = /\/images\/night\/[\w\/-]+\.(?:webp|svg|png)/;
+        // the same picture, painted for the current theme
+        var pic = function (u, dark) {
+          return dark ? u.replace(DAY, function (m) { return has[m] ? m.replace('/images/', N) : m; }) : u.replace(DARK, function (m) { return m.replace(N, '/images/'); });
+        };
+        window.nightArt = function (u) { return pic(u, r.dataset.theme === 'dark'); };
+        var one = function (e, dark) {
+          if (dark && e.closest && e.closest('.card__media')) return; // project covers keep their own colors
+          ['src', 'data-src'].forEach(function (a) { var v = e.getAttribute(a); if (v && v.indexOf('/images/') > -1) { var n = pic(v, dark); if (n !== v) e.setAttribute(a, n); } });
+          var b = e.style && e.style.backgroundImage;
+          if (b && b.indexOf('/images/') > -1) { var m = pic(b, dark); if (m !== b) e.style.backgroundImage = m; }
+        };
+        var all = function (root, dark) { if (root.nodeType !== 1) return; one(root, dark); root.querySelectorAll('img, [data-src], [style*="/images/"]').forEach(function (e) { one(e, dark); }); };
+        var set = function (t) {
+          r.dataset.theme = t; r.style.colorScheme = t;
+          var c = d.querySelector('meta[name="theme-color"]'); if (c) c.content = t === 'dark' ? '#211D29' : '#FAF9F8';
+          if (t === 'dark' && !eye) { eye = new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { all(n, true); }); if (m.type === 'attributes') one(m.target, true); }); }); eye.observe(r, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); }
+          if (t !== 'dark' && eye) { eye.disconnect(); eye = null; }
+        };
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        set(saved === 'dark' || saved === 'light' ? saved : q.matches ? 'dark' : 'light');
+        var turn = function (t) { set(t); all(r, t === 'dark'); dispatchEvent(new CustomEvent('themechange', { detail: t })); };
+        window.setTheme = function (t) {
+          try { localStorage.setItem('theme', t); } catch (e) {}
+          if (d.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.startViewTransition(function () { turn(t); }); else turn(t);
+        };
+        q.addEventListener('change', function (e) { var s = null; try { s = localStorage.getItem('theme'); } catch (x) {} if (!s) turn(e.matches ? 'dark' : 'light'); });
+        addEventListener('storage', function (e) { if (e.key === 'theme' && e.newValue) turn(e.newValue); });
+        addEventListener('pageshow', function (e) { if (!e.persisted) return; var s = null; try { s = localStorage.getItem('theme'); } catch (x) {} if (s && s !== r.dataset.theme) turn(s); });
+      })(document);
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
