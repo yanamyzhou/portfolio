@@ -50,10 +50,10 @@ export const projects = [
     phones: { left: '/images/work/markit/card-login.webp', right: '/images/work/markit/card-list.webp' },
     video: '/videos/card-markit-phone.mp4',
     // under Impact on the case study: three phones, left to right
-    phoneCaptions: [
-      { text: 'Get started', alt: 'markit welcome screen' },
-      { text: 'Compare prices by store', alt: 'Comparing bok choy prices by store and adding one to a list' },
-      { text: 'Keep one shared list', alt: "Jane's shared grocery list" },
+    phoneScreens: [
+      { alt: 'markit welcome screen' },
+      { alt: 'Comparing bok choy prices by store and adding one to a list' },
+      { alt: "Jane's shared grocery list" },
     ],
     scene: { name: 'markit', loop: 23.8, rate: 0.92 }, // one list, one stop: hot pot with Mom
   },

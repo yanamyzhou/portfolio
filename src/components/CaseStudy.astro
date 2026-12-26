@@ -122,7 +122,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
             <div class="cs-hero-media cs-hero-media--first"><CardMedia project={thisProject} index={0} intro /></div>
             <Fragment set:html={heroHead} />
             <Fragment set:html={bodyA} />
-            {bodyB !== undefined && <div class:list={['cs-hero-media', 'cs-proto', thisProject.phoneCaptions && 'cs-proto--open']}>{thisProject.phoneCaptions ? <PhoneTrio project={thisProject} /> : <CardMedia project={thisProject} index={1} />}</div>}
+            {bodyB !== undefined && <div class:list={['cs-hero-media', 'cs-proto', thisProject.phoneScreens && 'cs-proto--open']}>{thisProject.phoneScreens ? <PhoneTrio project={thisProject} /> : <CardMedia project={thisProject} index={1} />}</div>}
             {bodyB !== undefined && <Fragment set:html={bodyB} />}
           </>
         ) : (
@@ -130,7 +130,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
             <Fragment set:html={heroBefore} />
             <div class="cs-hero-media"><CardMedia project={thisProject} index={0} intro /></div>
             <Fragment set:html={bodyA} />
-            {bodyB !== undefined && <div class:list={['cs-hero-media', 'cs-proto', thisProject.phoneCaptions && 'cs-proto--open']}>{thisProject.phoneCaptions ? <PhoneTrio project={thisProject} /> : <CardMedia project={thisProject} index={1} />}</div>}
+            {bodyB !== undefined && <div class:list={['cs-hero-media', 'cs-proto', thisProject.phoneScreens && 'cs-proto--open']}>{thisProject.phoneScreens ? <PhoneTrio project={thisProject} /> : <CardMedia project={thisProject} index={1} />}</div>}
             {bodyB !== undefined && <Fragment set:html={bodyB} />}
           </>
         )}

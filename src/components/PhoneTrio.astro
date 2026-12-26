@@ -1,13 +1,13 @@
 ---
-/** Three iPhones with a caption under each, no background. Uses the project's own phone screens from site.js. */
+/** Three iPhones in a row, no background. Uses the project's own phone screens from site.js. */
 const { project } = Astro.props;
-const { phones, video, phoneCaptions } = project;
+const { phones, video, phoneScreens } = project;
 const poster = video.replace('.mp4', '.webp');
-const items = ['left', 'center', 'right'].map((k, i) => ({ k, ...phoneCaptions[i] }));
+const items = ['left', 'center', 'right'].map((k, i) => ({ k, ...phoneScreens[i] }));
 ---
 <div class="pt3">
   {items.map((p) => (
-    <figure class="pt3__p">
+    <div class="pt3__p">
       <div class="pt3__ph">
         <div class="pt3__s">
           {p.k === 'center'
@@ -16,8 +16,7 @@ const items = ['left', 'center', 'right'].map((k, i) => ({ k, ...phoneCaptions[i
         </div>
         <img class="pt3__f" src="/images/work/markit/iphone-15-pro-frame.webp" alt="" decoding="async" />
       </div>
-      <figcaption>{p.text}</figcaption>
-    </figure>
+    </div>
   ))}
 </div>
 
@@ -30,8 +29,6 @@ const items = ['left', 'center', 'right'].map((k, i) => ({ k, ...phoneCaptions[i
   .pt3__f { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
   .pt3__s { position: absolute; left: 4.5%; top: 1.8%; width: 91%; height: 96.4%; border-radius: calc(var(--w) * .125); overflow: hidden; background: #050506; }
   .pt3__s > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; max-width: none; }
-  .pt3 figcaption { margin: 24px -2cqw 0; text-align: center; font-size: 16px !important; line-height: 1.4; color: #4a4a4a; white-space: nowrap; }
   .cs-m .cs-main .cs-proto--open { margin-top: -28px; }
   .cs-m .pt3 { --w: 29cqw; padding: 0; }
-  .cs-m .pt3 figcaption { margin: 12px 0 0; font-size: 12.5px !important; white-space: normal; text-wrap: balance; }
 </style>
