@@ -17,8 +17,8 @@ const parts = [
   ["fruit", "the fruit", "M46.4 100A4.6 4.6 0 1 0 55.6 100A4.6 4.6 0 1 0 46.4 100ZM53.4 98.5A4.6 4.6 0 1 0 62.6 98.5A4.6 4.6 0 1 0 53.4 98.5ZM60.4 100A4.6 4.6 0 1 0 69.6 100A4.6 4.6 0 1 0 60.4 100ZM72.4 100A4.6 4.6 0 1 0 81.6 100A4.6 4.6 0 1 0 72.4 100ZM79.4 98.5A4.6 4.6 0 1 0 88.6 98.5A4.6 4.6 0 1 0 79.4 98.5ZM86.4 100A4.6 4.6 0 1 0 95.6 100A4.6 4.6 0 1 0 86.4 100ZM51.1 90.5A3.9 3.9 0 1 0 58.9 90.5A3.9 3.9 0 1 0 51.1 90.5ZM59.6 91A3.9 3.9 0 1 0 67.4 91A3.9 3.9 0 1 0 59.6 91ZM68.1 90.5A3.9 3.9 0 1 0 75.9 90.5A3.9 3.9 0 1 0 68.1 90.5ZM77.1 90.5A3.9 3.9 0 1 0 84.9 90.5A3.9 3.9 0 1 0 77.1 90.5ZM75.2 27.5A4.8 4.8 0 1 0 84.8 27.5A4.8 4.8 0 1 0 75.2 27.5ZM91.6 26A5.4 5.4 0 1 0 102.4 26A5.4 5.4 0 1 0 91.6 26Z"],
   ["crates", "the crates", "M46 101H70L68 115H48ZM72 101H96L94 115H74Z"]
 ];
-const paints = ['pink', 'butter', 'sky', 'sage', 'lilac', 'coral'];
-const at = [[70, 290], [90, 266], [118, 262], [146, 265], [171, 280], [94, 304]];
+// eight colors taken from the painted street on the home page
+const paints = ['pink', 'red', 'butter', 'mint', 'green', 'sky', 'brown', 'plum'];
 const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
 ---
 <div class="me-photo reveal">
@@ -28,26 +28,27 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
       <span class="me-cap">Flip me</span>
     </button>
     <div class="me-face me-back pt" inert>
-      <button class="pt-x pt-new" type="button">New canvas</button>
       <button class="pt-x pt-flip" type="button" aria-label="Flip back to the photo">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.4A6.4 6.4 0 1 1 3.8 12M4 4.4V8.6H8.2" /></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" /></svg>
       </button>
-      <img data-src={D + 'easel.webp'} alt="" style={px(15, 30, 238, 251)} />
+      <img data-src={D + 'sheet.webp'} alt="" style={px(6, 31, 256, 204)} />
       <div class="pt-art">
-        {parts.map(([k]) => <div class="pt-p" data-r={k}></div>)}
+        {parts.map(([k, , d]) => <div class="pt-p" data-r={k}><svg viewBox="0 0 176 132" aria-hidden="true"><path d={d} /></svg></div>)}
         <img class="pt-lines" data-src={D + 'lines.webp'} alt="" />
-        <svg viewBox="0 0 176 132">
+        <svg class="pt-hit" viewBox="0 0 176 132">
           {parts.map(([k, n, d]) => <path d={d} data-k={k} tabindex="0" role="button" aria-label={`Paint ${n}`} />)}
         </svg>
       </div>
-      <img data-src={D + 'palet.webp'} alt="" style={px(62, 254, 152, 80)} />
+      <img data-src={D + 'tin.webp'} alt="" style={px(14, 238, 240, 88)} />
       {paints.map((c, i) => (
-        <button type="button" class="pt-d" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${c[0].toUpperCase()}${c.slice(1)} paint`} data-x={at[i][0]} data-y={at[i][1]} style={`left:${at[i][0] - 1}px;top:${at[i][1] - 4}px`}>
+        <button type="button" class="pt-d" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${c[0].toUpperCase()}${c.slice(1)} paint`} style={px(39 + (i % 4) * 54, 251 + Math.floor(i / 4) * 31, 28, 28)}>
           <img data-src={`${D}d-${c}.webp`} alt="" />
         </button>
       ))}
       <img class="pt-b" data-src={D + 'brush.webp'} alt="" />
-      <div class="pt-sign" aria-hidden="true">by you and Amy</div>
+      <div class="pt-foot">
+        <button class="pt-new" type="button">Start over</button>
+      </div>
       <span class="sr-only" aria-live="polite"></span>
     </div>
   </div>
@@ -60,7 +61,6 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
 </script>
 
 <style is:global>
-  @font-face{font-family:'Cedarville Cursive';src:url(/images/paint/cedarville.woff2) format('woff2');font-display:swap}
   .me-flip:focus-visible{outline:2px solid #733559;outline-offset:3px}
   .me-photo{width:min(270px,100%);align-self:center;margin:0 12px;perspective:1200px}
   @media(min-width:900px){
@@ -80,33 +80,35 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
   .me-front:focus-visible{outline:2px solid #733559;outline-offset:3px}
   .me-front .me-cap{display:flex}
   /* the painting, laid out in px on the 270 wide card */
-  .me-back.pt{display:block;padding:0;cursor:default;overflow:hidden;text-align:left;background:linear-gradient(180deg,#FDF0F4,#FFF9F2 74%,#EAF1DF 74.2%,#F3F6E9)}
+  .me-back.pt{display:block;padding:0;cursor:default;overflow:hidden;text-align:left;background:linear-gradient(180deg,#FDF0F4,#FFF9F2)}
   .pt button{all:unset;box-sizing:border-box;cursor:pointer}
   .pt button:focus-visible{outline:2px solid #733559;outline-offset:2px;border-radius:10px}
   .pt img{position:absolute;max-width:none;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
   .pt img:not([src]){visibility:hidden}
-  .pt .pt-x{position:absolute;right:8px;top:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#8F6679;transition:.2s;z-index:4}
+  .pt .pt-x{position:absolute;right:6px;top:2px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#8F6679;transition:.2s;z-index:4}
   .pt-x svg{width:18px}
   .pt .pt-x:hover{color:#733559;background:#fff}
-  .pt .pt-new{right:auto;left:8px;width:auto;padding:0 12px;border-radius:99px;font-size:13px;font-weight:500;visibility:hidden;opacity:0}
+  .pt-foot{position:absolute;left:22px;right:22px;top:327px;height:30px;display:flex;align-items:center;justify-content:center}
+  .pt .pt-new{padding:5px 8px;font-size:13px;line-height:18px;color:#735C68;text-decoration:underline;text-decoration-color:#C9A9B8;text-underline-offset:3px;visibility:hidden;opacity:0;transition:opacity .2s}
   .pt.any .pt-new{visibility:visible;opacity:1}
-  .pt-art{position:absolute;left:37px;top:47.6px;width:193.6px;height:145.2px}
+  .pt .pt-new:hover{color:#733559;text-decoration-color:#733559}
+  .pt-art{position:absolute;left:19.5px;top:50px;width:229px;height:171.8px}
   .pt-p,.pt-p i,.pt-art svg{position:absolute;inset:0;width:100%;height:100%}
-  .pt-p i{background-size:700% 100%;background-repeat:no-repeat}
+  .pt-p i{background-size:800% 100%;background-repeat:no-repeat}
   .pt .pt-lines{inset:0;width:100%;height:100%}
   .pt-art svg{overflow:hidden}
-  .pt-art path{fill:transparent;cursor:pointer;outline:none}
-  .pt-art [data-k=fruit]{stroke:transparent;stroke-width:4;pointer-events:all}
-  .pt-art path:focus-visible{stroke:#733559;stroke-width:2}
-  .pt .pt-d{position:absolute;width:34px;height:34px;display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
-  .pt-d img{position:static;width:27px;height:26px}
+  /* bare paper: a part left blank stays cream, whatever is painted behind it */
+  .pt-p path{fill:#FFFDF7}
+  .pt-p.dry svg{display:none}
+  .pt-hit path{fill:transparent;cursor:pointer;outline:none}
+  .pt-hit [data-k=fruit]{stroke:transparent;stroke-width:4;pointer-events:all}
+  .pt-hit path:focus-visible{stroke:#733559;stroke-width:2}
+  .pt .pt-d{position:absolute;display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+  .pt-d img{position:static;width:25px;height:24px}
   .pt .pt-d:hover{transform:scale(1.12)}
   .pt .pt-d[aria-pressed=true]{transform:scale(1.22)}
-  .pt-b{left:0;top:0;width:42px;height:57px;z-index:3;transform:translate(82px,248px);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-  .pt-sign{position:absolute;left:0;right:0;top:333px;text-align:center;font-size:16px;line-height:1.5;letter-spacing:0;color:#733559;clip-path:inset(-20% 100% -20% 0)}
-  .me-flip.on .pt-sign{font-family:'Cedarville Cursive',cursive}
-  .pt-sign.on{clip-path:inset(-20% 0 -20% 0);transition:clip-path .9s linear}
+  .pt-b{left:0;top:0;width:42px;height:57px;z-index:3;transform:translate(49px,210px);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
   @media(prefers-reduced-motion:reduce){
-  .pt *{transition-duration:.01s!important}
+  .pt *{transition-duration:.01s!important;animation-duration:.01s!important}
   }
 </style>

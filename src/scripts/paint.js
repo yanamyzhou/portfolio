@@ -1,12 +1,12 @@
 /** The portrait flips over. On the back: a blank canvas. Pick a paint, then tap any part of the picture. */
-const S = 1.1; // canvas units to px
 const D = '/images/paint/';
 export function paint(root) {
   const $ = (s) => root.querySelector(s),
     $$ = (s) => [...root.querySelectorAll(s)],
     still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const card = $('.me-flip'), front = $('.me-front'), back = $('.pt'), art = $('.pt-art'), brush = $('.pt-b'), sign = $('.pt-sign'), live = $('.sr-only');
-  const paths = $$('.pt-art path'), dabs = $$('.pt-d'), done = new Set(), files = {};
+  const card = $('.me-flip'), front = $('.me-front'), back = $('.pt'), art = $('.pt-art'), brush = $('.pt-b'), live = $('.sr-only');
+  const paths = $$('.pt-hit path'), dabs = $$('.pt-d'), files = {};
+  const S = art.offsetWidth / 176; // canvas units to px
   let cur = 0, timer, round = 0;
 
   // nothing on the back is downloaded until someone reaches for the card
@@ -37,7 +37,8 @@ export function paint(root) {
   front.onclick = () => flip(true);
   $('.pt-flip').onclick = () => flip(false);
 
-  const rest = () => { brush.style.transform = `translate(${+dabs[cur].dataset.x + 12}px,${+dabs[cur].dataset.y - 42}px)`; };
+  const rest = () => { brush.style.transform = `translate(${dabs[cur].offsetLeft + dabs[cur].offsetWidth / 2 - 4}px,${dabs[cur].offsetTop + dabs[cur].offsetHeight / 2 - 55}px)`; };
+  rest();
   dabs.forEach((b, i) => {
     b.onclick = () => {
       cur = i;
@@ -52,24 +53,17 @@ export function paint(root) {
     clearTimeout(timer);
     timer = setTimeout(rest, 620);
     const img = await strip(k);
-    if (mine !== round) return; // a new canvas was started meanwhile
+    if (mine !== round) return; // it was started over meanwhile
     const n = document.createElement('i');
     n.style.backgroundImage = `url(${img.src})`;
-    n.style.backgroundPosition = `${((color + 1) / 6) * 100}% 0`;
+    n.style.backgroundPosition = `${(color / 7) * 100}% 0`;
     box.append(n);
     back.classList.add('any');
     n.animate(
-      [{ clipPath: `circle(0 at ${x * S}px ${y * S}px)` }, { clipPath: `circle(245px at ${x * S}px ${y * S}px)` }],
+      [{ clipPath: `circle(0 at ${x * S}px ${y * S}px)` }, { clipPath: `circle(${art.offsetWidth * 1.27}px at ${x * S}px ${y * S}px)` }],
       { duration: still ? 1 : k === 'sky' ? 760 : 560, easing: 'cubic-bezier(.3,.5,.5,1)' },
-    ).onfinish = () => { while (n.isConnected && box.firstElementChild !== n) box.firstElementChild.remove(); };
-    done.add(k);
-    if (done.size === paths.length && !sign.classList.contains('on')) {
-      setTimeout(() => {
-        if (mine !== round) return;
-        sign.classList.add('on');
-        live.textContent = 'Finished, by you and Amy';
-      }, still ? 0 : 700);
-    }
+    ).onfinish = () => { if (!n.isConnected) return; box.classList.add('dry'); for (const o of [...box.querySelectorAll('i')]) { if (o === n) break; o.remove(); } };
+    live.textContent = `${path.getAttribute('aria-label').replace('Paint', 'Painted')}`;
   };
   paths.forEach((p) => {
     const mid = () => {
@@ -92,11 +86,9 @@ export function paint(root) {
 
   $('.pt-new').onclick = () => {
     round++;
-    done.clear();
     back.classList.remove('any');
-    sign.classList.remove('on');
-    live.textContent = 'New canvas';
-    $$('.pt-p').forEach((b) => b.replaceChildren());
+    live.textContent = 'Blank canvas';
+    $$('.pt-p').forEach((b) => { b.classList.remove('dry'); b.querySelectorAll('i').forEach((i) => i.remove()); });
     $('.pt-flip').focus({ preventScroll: true });
   };
 }
