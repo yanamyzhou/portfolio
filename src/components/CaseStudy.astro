@@ -577,6 +577,22 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .ty-check { position: absolute; top: 0; right: 0; line-height: 0; }
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
+  .al-stack { display: flex; flex-direction: column; gap: var(--card-gap); width: 100%; padding-top: 12px; }
+  .al-card { position: relative; box-sizing: border-box; width: 100%; padding: 28px 32px 24px; border: 1px solid #e5e7eb; border-radius: 16px; background: #FDFDFD; }
+  .al-card p, .al-card ul { margin: 0; padding: 0; }
+  .al-kicker { font-size: 12px; line-height: 1.5; color: #8c98aa; }
+  .al-title { font-size: 16px; line-height: 1.5; font-weight: 500; color: #171f2d; }
+  .al-shot { margin: 18px 0; }
+  .al-shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .al-shot.al-pad { padding: 24px; background: #fff; border: 1px solid #c9cccf; border-radius: 8px; }
+  .al-shot.al-pad img { border-radius: 0; }
+  .al-list { display: flex; flex-wrap: wrap; gap: 10px 32px; list-style: none; border-top: 1px solid #e1e3e6; padding-top: 16px !important; font-size: 13px; line-height: 1.5; color: #4a4a4a; }
+  .al-list li { display: flex; align-items: center; gap: 8px; }
+  .al-list span { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; }
+  .al-list span img { width: 9px; height: 9px; }
+  .cs-m .al-card { padding: 20px 16px; }
+  .cs-m .al-shot.al-pad { padding: 12px; }
+  .al-shot.al-pad img { border-radius: 0; }
   /* rebuilt outcome / learnings / photos */
   .cs-outcome { width: 100%; box-sizing: border-box; padding: 32px 40px 34px; border-radius: 18px; background: linear-gradient(135deg, #FFFBF2 0%, #FDEFF4 50%, #E9F0FF 100%); font: 500 1.75rem/1.75 var(--font-sans); color: #2A2A33; margin: 0; }
   .cs-outcome.jp { background: linear-gradient(135deg, #FBF8F4 0%, #F4EBE1 50%, #EBDCCB 100%); }
@@ -591,7 +607,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-proto *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.ko-card):not(.ko-card *):not(.ia6):not(.ia6 *):not(.cl):not(.cl *):not(.cl-head):not(.cl-head *):not(.cl-sec):not(.cl-sec > *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-proto *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.al-stack):not(.al-stack *):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.ko-card):not(.ko-card *):not(.ia6):not(.ia6 *):not(.cl):not(.cl *):not(.cl-head):not(.cl-head *):not(.cl-sec):not(.cl-sec > *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -844,7 +860,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-hero-media, .cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
+    const OWN = '.cs-hero-media, .cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .al-stack, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
     let mobile = false, figs = [];
 
     const toMobile = () => {
