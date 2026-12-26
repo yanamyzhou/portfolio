@@ -341,9 +341,6 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .dz-trio { grid-template-columns: 1fr; }
   .cs-m .dz-a, .cs-m .dz-b, .cs-m .dz-c { grid-column: 1; grid-row: auto; }
   .cs-m .dz-c { aspect-ratio: 4 / 3; }
-  .jp-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--card-gap); width: 100%; align-items: start; }
-  .jp-mock { border-radius: 12px; overflow: hidden; line-height: 0; border: 1px solid #e5e7eb; box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
-  .cs-m .jp-trio { grid-template-columns: 1fr; }
   .an-vid { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; border: 1px solid #e5e7eb; box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
   .mo-vid { aspect-ratio: 16 / 9; width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 40px rgba(53, 79, 153, .14); }
   .dz-walk { width: 100%; border-radius: 12px; overflow: hidden; line-height: 0; box-shadow: 0 14px 44px rgba(15, 23, 42, .12); }
@@ -582,7 +579,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 
   /* rebuilt outcome / learnings / photos */
   .cs-outcome { width: 100%; box-sizing: border-box; padding: 32px 40px 34px; border-radius: 18px; background: linear-gradient(135deg, #FFFBF2 0%, #FDEFF4 50%, #E9F0FF 100%); font: 500 1.75rem/1.75 var(--font-sans); color: #2A2A33; margin: 0; }
-  .cs-outcome.jp { background: linear-gradient(120deg, #eef7fd 0%, #e6effc 50%, #f1eefb 100%); }
+  .cs-outcome.jp { background: linear-gradient(135deg, #FBF8F4 0%, #F4EBE1 50%, #EBDCCB 100%); }
   .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: none; color: #1a1a1a; font-weight: 500; font-size: .92em; }
   .cs-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; padding-bottom: 26px; box-sizing: border-box; font-family: var(--font-sans); }
   .cs-learn .n { color: #c2406b; font-weight: 300; font-size: 16px; margin: 0 0 16px; }
@@ -847,7 +844,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-hero-media, .cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .jp-trio, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
+    const OWN = '.cs-hero-media, .cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
     let mobile = false, figs = [];
 
     const toMobile = () => {
