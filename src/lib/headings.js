@@ -18,7 +18,7 @@ const parts = {
     'Scheduling workflow', 'Summary', 'Business validation', 'Design handoff',
     'Understand the system before designing', 'Design around how users actually work', 'AI accelerates execution, not design judgment',
   ],
-  jpmorganchase: ['Verbose Text Display', 'KPI Split Display', 'Final Solution'],
+  jpmorganchase: ['Verbose text display', 'KPI split display', 'Final solution'],
   'anteater-awards': ['CampusGroups', 'Google Form', 'Instagram', 'Email Newsletters', 'Official Launch', 'One Destination', 'Reusable Foundation'],
 };
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&/g, '&(?:amp;)?').replace(/ /g, '\\s+');
