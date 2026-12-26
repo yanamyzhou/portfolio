@@ -10,7 +10,7 @@ const RIM = 6, INNER = 26;
 const WALL = 0.085;
 const R_MIN = 0.2, R_MAX = 1.3;
 export const H_MIN = 0.55, H_MAX = 2.25;
-const MAX_SLOPE = 1.7; // how far a wall may lean before it would fold over
+const MAX_SLOPE = 2.7; // how far a wall may lean before it would fold over
 const TAU = Math.PI * 2;
 
 export type Shape = { r: Float32Array; h: number };
@@ -96,11 +96,12 @@ export class Clay {
     const give = 0.25 + 0.75 * clamp(room, 0, 1);
     const top = 0.95 * dt;
     const move = clamp((goal - cur) * (1 - Math.exp(-dt * 7.5)) * give, -top, top);
-    // a bigger push moves more of the wall with it, so it swells in a curve instead of a point
-    const s = Math.min(0.42, Math.max(t.rim ? 0.14 : 0.15, (0.52 * Math.abs(goal - t.from)) / this.h));
+    // a bigger push moves more of the wall with it. Pushing out from inside swells a round belly; squeezing in makes a soft waist.
+    const size = Math.abs(goal - t.from) / this.h, out = !t.rim && goal > t.from;
+    const s = Math.min(0.42, Math.max(t.rim ? 0.15 : 0.17, size * (out ? 1.2 : 0.62))), dome = out ? clamp((s - 0.18) / 0.14, 0, 1) : 0;
     for (let j = 0; j < NV; j++) {
       const v = j / (NV - 1), d = (v - t.t) / s;
-      let w = Math.exp(-d * d);
+      let w = Math.exp(-d * d) * (1 - dome) + Math.pow(Math.max(0, 1 - (d * d) / 1.6), 0.72) * dome;
       if (w < 0.002) continue;
       w *= 0.35 + 0.65 * clamp(v / 0.12, 0, 1); // the foot is stuck to the wheel
       for (let i = 0; i < NU; i++) {
@@ -110,7 +111,8 @@ export class Clay {
       }
     }
     if (t.height !== null) this.lift(this.h + (clamp(t.height, H_MIN, H_MAX) - this.h) * (1 - Math.exp(-dt * 6)));
-    this.relax(t.t, s * 1.7, t.still ? 0.12 : 0.3, 4);
+    // clay only smooths out while it is moving
+    this.relax(t.t, s * 1.9, (t.still ? 0.1 : 0.2) * clamp(Math.abs(move) / 0.006, t.height !== null ? 0.1 : 0, 1), 2);
     this.build();
   }
   /** Taller walls get a little thinner, because the amount of clay stays the same */
@@ -159,7 +161,7 @@ export class Clay {
       tmp.set(r);
       for (let j = 1; j < NV - 1; j++) {
         const d = (j / (NV - 1) - t) / reach; if (d * d > 2.2) continue;
-        for (let i = 0; i < NU; i++) { const k = j * NU + i; r[k] = tmp[k] + 0.45 * ((tmp[k + NU] + tmp[k - NU]) / 2 - tmp[k]); }
+        for (let i = 0; i < NU; i++) { const k = j * NU + i; r[k] = tmp[k] + 0.45 * Math.min(1, amount * 6) * ((tmp[k + NU] + tmp[k - NU]) / 2 - tmp[k]); }
       }
     }
     for (let i = 0; i < r.length; i++) r[i] = clamp(r[i], R_MIN, R_MAX);

@@ -46,11 +46,11 @@ export function pottery(root: HTMLElement) {
 
   /* ---------- camera ---------- */
   const framing = (): View => {
-    const H = clay.h, W = clay.widest() * 2;
+    const H = clay.h, W = clay.widest() * 2, low = ease((1.35 - H) / 0.6); // look down a little into bowls
     if (step === 'idle') return { span: narrow.matches ? 2.45 : 2.6, wide: 2.85, look: 0.3, tilt: 0.24 };
     if (step === 'sculpt') return { span: 3.5, wide: 2.9, look: narrow.matches ? 0.86 : 0.68, tilt: 0.22 };
     if (step === 'glaze') return { span: Math.max(2.5, H + 1.45), wide: Math.max(2.8, W + 0.5), look: H / 2 - (narrow.matches ? 0.08 : 0.2), tilt: 0.2 };
-    return { span: H + 2, wide: Math.max(2.3, W + 0.6), look: H / 2 - 0.42, tilt: 0.13 };
+    return { span: H + 2, wide: Math.max(2.3, W + 0.6), look: H / 2 - 0.42, tilt: 0.13 + 0.19 * low };
   };
   const goShift = () => { want.shift = narrow.matches || (step !== 'idle' && step !== 'reveal') ? 0 : 0.175; };
   goShift(); stage.view = framing(); stage.shift = want.shift;
@@ -135,7 +135,8 @@ export function pottery(root: HTMLElement) {
     again: () => { busy = true; swap(() => { clay.reset(); coat.clear(); shapes.clear(); coats.clear(); glaze = null; touched = false; press('[data-glaze]', () => false); $('.pot__name').textContent = 'Pick a glaze'; $<HTMLInputElement>('[data-in="name"]').value = ''; setFinish(0.5); setMode('dip'); stage.gallery(false); want.fired = stage.u.uFired.value = 0; go('sculpt'); busy = false; }); inView(); },
     save: () => {
       const name = $<HTMLInputElement>('[data-in="name"]').value.trim(), H = clay.h, W = clay.widest() * 2;
-      const shot = stage.photo(name, { span: Math.max(3.4, H + 2.1), wide: Math.max(2.6, W + 0.9), look: H / 2 - 0.62, tilt: 0.12 });
+      const wide = Math.max(2.6, W + 0.9), span = Math.max(3.3, (H + 1.5) / 0.79, wide * 1.25); // the pedestal always stands on the same line
+      const shot = stage.photo(name, { span, wide, look: span * 0.29 - 1.1, tilt: 0.12 + 0.19 * ease((1.35 - H) / 0.6) });
       shot.toBlob((b) => {
         if (!b) return;
         const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${name.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'My vase'}.png`;

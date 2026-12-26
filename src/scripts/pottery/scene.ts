@@ -1,6 +1,6 @@
 /** Everything you see: the wheel, the clay and glaze surface, studio light, kiln glow and the gallery pedestal. */
 import {
-  AmbientLight, BackSide, BoxGeometry, CanvasTexture, Color, DirectionalLight, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial,
+  HemisphereLight, BackSide, BoxGeometry, CanvasTexture, Color, DirectionalLight, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial,
   NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, RepeatWrapping, Scene, ShadowMaterial, SRGBColorSpace, Vector2, WebGLRenderer,
 } from 'three';
 import type { Clay } from './clay';
@@ -75,7 +75,7 @@ export class Stage {
   pedestal = new Group();
   key: DirectionalLight;
   kiln = new PointLight('#FF8A3D', 0, 6, 1.6);
-  fill = new AmbientLight('#FFF4EE', 0.12);
+  fill = new HemisphereLight('#FFF6F0', '#EBCFC4', 0.75);
   shift = 0; // where the piece sits: 0 middle, positive moves it right (share of the width)
   view: View = { span: 2.7, wide: 3, look: 0.5, tilt: 0.24 };
   u = {
@@ -100,10 +100,10 @@ export class Stage {
     };
     room.add(new Mesh(new BoxGeometry(14, 10, 14), new MeshBasicMaterial({ color: new Color('#EFE6E2').multiplyScalar(0.42), side: BackSide })));
     pane('#FFFFFF', 26, 1, 4.4, -4.5, 2.7, 2.7); pane('#FFFFFF', 26, 1, 4.4, -3.3, 2.7, 4);
-    pane('#FFE9E4', 2.2, 3, 4, 5.4, 1.8, 1.5); pane('#FFFFFF', 3, 5, 5, 0, 4.9, 0); pane('#D8C6BC', 0.8, 14, 14, 0, -4.8, 0);
+    pane('#FFE9E4', 2.2, 3, 4, 5.4, 1.8, 1.5); pane('#FFFFFF', 3, 5, 5, 0, 4.9, 0); pane('#E9D6CC', 1.5, 14, 14, 0, -4.8, 0);
     const pm = new PMREMGenerator(r); this.scene.environment = pm.fromScene(room, 0.025).texture; this.scene.environmentIntensity = 0.46; pm.dispose();
 
-    this.key = new DirectionalLight('#FFF4EA', 1.95);
+    this.key = new DirectionalLight('#FFF4EA', 1.75);
     this.key.position.set(-3.9, 5.1, 2.9); this.key.target.position.set(0, 0.5, 0);
     this.key.castShadow = true; this.key.shadow.mapSize.set(1024, 1024); this.key.shadow.radius = 5; this.key.shadow.bias = -0.0006; this.key.shadow.normalBias = 0.03;
     const c = this.key.shadow.camera; c.left = -2.8; c.right = 2.8; c.top = 3.4; c.bottom = -2.6; c.near = 1; c.far = 14;
@@ -175,7 +175,7 @@ export class Stage {
   }
   /** 0 is daylight, 1 is a dark room with the kiln going */
   mood(dim: number, heat: number) {
-    this.key.intensity = 1.95 * (1 - dim * 0.93); this.fill.intensity = 0.12 * (1 - dim * 0.8); this.scene.environmentIntensity = 0.46 * (1 - dim * 0.86);
+    this.key.intensity = 1.75 * (1 - dim * 0.93); this.fill.intensity = 0.75 * (1 - dim * 0.88); this.scene.environmentIntensity = 0.46 * (1 - dim * 0.86);
     this.kiln.intensity = heat * 11; this.u.uHeat.value = heat;
     (this.floor.material as ShadowMaterial).opacity = 0.13 * (1 - dim); (this.contact.material as MeshBasicMaterial).opacity = 1 - dim * 0.5;
   }
