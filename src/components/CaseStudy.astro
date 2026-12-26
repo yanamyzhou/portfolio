@@ -227,6 +227,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   [data-cs-meta] .grid p { white-space: normal !important; text-align: left; margin: 0; }
   [data-cs-meta] .grid > div > div > div:first-child p { font-size: 12px !important; line-height: 16px !important; font-weight: 500 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #6B7280 !important; }
   [data-cs-meta] .grid > div > div > div:not(:first-child) p { font-size: 16px !important; line-height: 24px !important; font-weight: 400 !important; color: #2f2529 !important; }
+  .cs-page [data-cs-meta][data-cs-meta] .grid > div > div > div:not(:first-child) :is(p, div) { line-height: 1.6 !important; }
   .cs-m [data-cs-meta] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 24px !important; }
   .cs-gap { display: block; height: var(--space-paragraph); }
   .cs-paras { white-space: normal; line-height: 1.6; }
