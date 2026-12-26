@@ -1,0 +1,246 @@
+---
+/** About page, last thing: a small pottery studio. Shape a vase on the wheel, glaze it, fire it and keep a picture. */
+import { GLAZES } from '../scripts/pottery/glazes-list';
+const steps = ['Sculpt', 'Glaze', 'Fire', 'Reveal'];
+const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
+---
+<section class="pot" aria-labelledby="pot-sec" data-stage="idle">
+  <div class="pot__top">
+    <h2 class="pot__sec" id="pot-sec">Before you go...</h2>
+    <ol class="pot__steps" aria-label="Steps">
+      {steps.map((s) => <li data-step={s.toLowerCase()}>{s}</li>)}
+    </ol>
+  </div>
+
+  <div class="pot__room">
+    <div class="pot__dark" aria-hidden="true"></div>
+    <div class="pot__view">
+      <img class="pot__still" src="/images/play/pottery.webp" alt="" width="1404" height="860" loading="lazy" decoding="async" />
+      <canvas class="pot__cv" role="img" aria-label="Clay on a pottery wheel"></canvas>
+    </div>
+    <div class="pot__cur" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="x"><path d="M13 22L7 28L13 34M43 22L49 28L43 34" /></g><g class="y"><path d="M22 13L28 7L34 13M22 43L28 49L34 43" /></g></svg><i></i></div>
+
+    <div class="pot__copy pot__intro">
+      <h3 class="pot__title">Let’s make something together.</h3>
+      <p>Take a little break and create your own ceramic piece.</p>
+      <button class="pot__btn" type="button" data-do="start">Start sculpting</button>
+      <p class="pot__none" hidden>The studio needs 3D graphics, which this browser has turned off.</p>
+    </div>
+
+    <p class="pot__hint" aria-live="polite"></p>
+
+    <fieldset class="pot__panel" data-for="glaze">
+      <legend class="sr-only">Glaze options</legend>
+      <button class="pot__fold" type="button" aria-expanded="true" aria-controls="pot-opts"><span>Glaze</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8L10 13L15 8" /></svg></button>
+      <div class="pot__opts" id="pot-opts">
+        <div class="pot__sw" role="group" aria-label="Glaze color">
+          {GLAZES.map((g) => <button type="button" data-glaze={g.id} aria-pressed="false" aria-label={g.name} style={`--c:${g.hex}`}></button>)}
+        </div>
+        <p class="pot__name" aria-hidden="true">Pick a glaze</p>
+        <p class="pot__lab" id="pot-fin">Finish</p>
+        <div class="pot__seg" role="group" aria-labelledby="pot-fin">
+          <button type="button" data-finish="0" aria-pressed="false">Matte</button><button type="button" data-finish="0.5" aria-pressed="true">Satin</button><button type="button" data-finish="1" aria-pressed="false">Glossy</button>
+        </div>
+        <p class="pot__lab" id="pot-how">How</p>
+        <div class="pot__seg" role="group" aria-labelledby="pot-how">
+          <button type="button" data-mode="dip" aria-pressed="true">Dip</button><button type="button" data-mode="paint" aria-pressed="false">Paint</button><button type="button" data-mode="band" aria-pressed="false">Bands</button>
+        </div>
+        <label class="pot__rng" data-brush hidden><span>Width</span><input type="range" min="0.04" max="0.22" step="0.01" value="0.1" data-in="brush" /></label>
+        <div class="pot__add" data-band hidden>
+          <label class="pot__rng"><span>Height</span><input type="range" min="0.06" max="0.98" step="0.01" value="0.6" data-in="bandAt" /></label>
+          <button class="pot__quiet" type="button" data-do="band">Add a band here</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="pot__sliders" id="pot-sliders" hidden>
+      {parts.map(([n, t]) => <label class="pot__rng"><span>{n}</span><input type="range" min="0.2" max="1.3" step="0.01" data-part={t} aria-label={`${n} width`} /></label>)}
+      <label class="pot__rng"><span>Height</span><input type="range" min="0.55" max="2.25" step="0.01" data-in="tall" /></label>
+    </div>
+
+    <div class="pot__bar" data-for="sculpt">
+      <div class="pot__set">
+        <button class="pot__ic" type="button" data-do="undo" aria-label="Undo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4L3.5 8L7.5 12M4 8H11.5A4.5 4.5 0 0 1 11.5 17H8" /></svg></button>
+        <button class="pot__ic" type="button" data-do="redo" aria-label="Redo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4L16.5 8L12.5 12M16 8H8.5A4.5 4.5 0 0 0 8.5 17H12" /></svg></button>
+        <button class="pot__quiet" type="button" data-do="reset">Reset</button>
+        <button class="pot__quiet" type="button" data-do="sliders" aria-expanded="false" aria-controls="pot-sliders">Use sliders</button>
+      </div>
+      <label class="pot__rng pot__speed"><span>Wheel speed</span><input type="range" min="0" max="1" step="0.05" value="0.4" data-in="speed" /></label>
+      <button class="pot__btn" type="button" data-do="glaze">Continue to glazing</button>
+    </div>
+
+    <div class="pot__bar" data-for="glaze">
+      <div class="pot__set">
+        <button class="pot__ic" type="button" data-do="undo" aria-label="Undo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4L3.5 8L7.5 12M4 8H11.5A4.5 4.5 0 0 1 11.5 17H8" /></svg></button>
+        <button class="pot__ic" type="button" data-do="redo" aria-label="Redo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4L16.5 8L12.5 12M16 8H8.5A4.5 4.5 0 0 0 8.5 17H12" /></svg></button>
+        <button class="pot__quiet" type="button" data-do="wash">Reset glaze</button>
+        <button class="pot__quiet" type="button" data-do="sculpt">Back to sculpting</button>
+      </div>
+      <button class="pot__btn" type="button" data-do="fire">Finish creation</button>
+    </div>
+
+    <div class="pot__copy pot__done" data-for="reveal">
+      <h3 class="pot__title">One of a kind.</h3>
+      <p>Made by you.</p>
+      <label class="pot__field"><span>Name your creation</span><input type="text" maxlength="40" placeholder="Untitled vase" autocomplete="off" data-in="name" /></label>
+      <button class="pot__btn" type="button" data-do="save">Download image</button>
+      <div class="pot__set"><button class="pot__quiet" type="button" data-do="glaze">Keep editing</button><button class="pot__quiet" type="button" data-do="again">Make another</button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.pot');
+  /* the 3D studio is only downloaded when someone gets close to this section */
+  if (root) new IntersectionObserver((e, o) => {
+    if (!e[0].isIntersecting) return;
+    o.disconnect();
+    import('../scripts/pottery/studio').then((m) => m.pottery(root)).catch(() => { root.classList.add('is-off'); root.querySelector<HTMLElement>('.pot__none')!.hidden = false; });
+  }, { rootMargin: '600px 0px' }).observe(root);
+</script>
+
+<style is:global>
+  .pot { --ease: cubic-bezier(.3,.7,.2,1); position: relative; padding-top: var(--s-24); border-top: 1px solid #E8E3E3; }
+  main:has(.pot) { overflow-x: clip; } /* the kiln's dark room runs the full width of the window */
+  .pot [hidden] { display: none !important; }
+  .pot__top { position: relative; z-index: 3; display: flex; align-items: center; min-height: 32px; }
+  .pot__sec { font-size: var(--type-h2); line-height: var(--lh-heading); font-weight: 500; letter-spacing: var(--tracking-display); color: var(--accent); }
+  .pot__steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; position: absolute; left: 50%; translate: -50% 0; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+  .pot:not([data-stage="idle"]) .pot__steps { opacity: 1; visibility: visible; }
+  .pot__steps li { position: relative; font-size: 15px; line-height: 24px; color: #836A79; transition: color .3s; }
+  .pot__steps li + li::before { content: ""; position: absolute; left: -18px; top: 12px; width: 10px; height: 1px; background: #D9BFCB; }
+  .pot__steps li[aria-current] { color: var(--accent); font-weight: 500; }
+
+  /* the room: short while it is an invitation, taller once you sit down at the wheel */
+  .pot__room { position: relative; height: 430px; transition: height .8s var(--ease); }
+  .pot:not([data-stage="idle"]) .pot__room { height: clamp(500px, calc(100svh - 190px), 680px); }
+  .pot__view { position: absolute; inset: 0; }
+  .pot__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s; outline: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-mask-image: linear-gradient(to top, transparent, #000 70px); mask-image: linear-gradient(to top, transparent, #000 70px); }
+  .pot__still { position: absolute; right: 0; top: 0; height: 100%; width: 65%; object-fit: contain; transition: opacity .7s; }
+  .pot.is-on .pot__cv { opacity: 1; }
+  .pot.is-on .pot__still { opacity: 0; }
+  .pot__dark { position: absolute; inset: -150px calc(50% - 50vw) -60px; overflow: hidden; opacity: 0; pointer-events: none; background: #24141B; -webkit-mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); }
+  .pot__dark::before { content: ""; position: absolute; left: 50%; top: 56%; width: 1000px; height: 820px; translate: -50% -50%; opacity: var(--heat, 0); background: radial-gradient(closest-side, rgba(255,132,52,.5), rgba(224,84,34,.2) 48%, rgba(200,60,30,0)); }
+  .pot__sec, .pot__steps li { transition: color .5s; }
+  .pot[data-stage="fire"] :is(.pot__sec, .pot__steps li) { color: #EBD3DD; }
+
+  .pot__copy { position: absolute; z-index: 2; left: 0; top: 50%; translate: 0 -50%; width: 35%; transition: opacity .45s, visibility .45s; }
+  .pot__title { font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: var(--tracking-display); color: var(--accent); }
+  .pot__copy p { margin: 12px 0 0; font-size: var(--type-lead); line-height: var(--lh-body); color: #836A79; text-wrap: pretty; }
+  .pot__btn { flex: none; height: 48px; padding: 0 24px; font: inherit; font-size: 16px; font-weight: 500; letter-spacing: inherit; color: #fff; background: var(--accent); border: 0; border-radius: 14px; cursor: pointer; transition: background .2s, transform .2s var(--ease); }
+  .pot__btn:hover { background: #5F2A49; }
+  .pot__btn:active { transform: scale(.975); }
+  .pot__btn[aria-disabled="true"] { opacity: .6; }
+  .pot__intro .pot__btn { margin-top: 24px; }
+  .pot__quiet { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 10px; font-size: 15px; font-weight: 500; line-height: 24px; color: #7A6070; white-space: nowrap; text-decoration: underline; text-decoration-color: #E3BFD0; text-decoration-thickness: 1.5px; text-underline-offset: 5px; border-radius: 8px; transition: color .2s, text-decoration-color .2s, opacity .2s; }
+  .pot__quiet:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .pot__ic { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; color: var(--accent); border-radius: 12px; transition: background .2s, opacity .2s, transform .2s var(--ease); }
+  .pot__ic svg { width: 20px; height: 20px; }
+  .pot__ic:hover { background: rgba(115,53,89,.07); }
+  .pot__ic:active { transform: scale(.92); }
+  .pot button:disabled { opacity: .35; pointer-events: none; }
+  .pot :is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pot__set { display: flex; align-items: center; }
+
+  /* only the current step's controls are there */
+  .pot [data-for] { opacity: 0; visibility: hidden; }
+  .pot[data-stage="sculpt"] [data-for="sculpt"], .pot[data-stage="glaze"] [data-for="glaze"], .pot[data-stage="reveal"] [data-for="reveal"] { opacity: 1; visibility: visible; transition-delay: .3s; }
+  .pot:not([data-stage="idle"]) .pot__intro { opacity: 0; visibility: hidden; }
+  .pot__bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; transition: opacity .45s, visibility .45s; }
+  .pot__bar .pot__set { margin-left: -12px; }
+  .pot__hint { position: absolute; z-index: 2; left: 50%; top: 14px; translate: -50% 0; margin: 0; width: max-content; max-width: 90%; text-align: center; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--accent); opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .pot__hint.on { opacity: 1; }
+
+  .pot__rng { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 24px; color: #7A6070; }
+  .pot__rng input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; cursor: pointer; border-radius: 10px; touch-action: pan-y; }
+  .pot__rng input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: #E3CBD6; }
+  .pot__rng input::-moz-range-track { height: 3px; border-radius: 3px; background: #E3CBD6; }
+  .pot__rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8.5px; border-radius: 50%; background: #fff; border: 5px solid var(--accent); box-shadow: 0 2px 6px rgba(115,53,89,.18); }
+  .pot__rng input::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 5px solid var(--accent); }
+  .pot__speed { width: 250px; }
+  .pot__speed span { white-space: nowrap; }
+  .pot__sliders { position: absolute; z-index: 3; left: 0; top: 50%; translate: 0 -56%; width: 230px; }
+  .pot__sliders .pot__rng span { width: 52px; }
+
+  .pot__panel { position: absolute; z-index: 3; right: 0; top: 84px; width: 232px; margin: 0; padding: 0; border: 0; min-width: 0; transition: opacity .45s, visibility .45s; }
+  .pot__fold { display: none; }
+  .pot__sw { display: grid; grid-template-columns: repeat(4, 44px); gap: 8px 14px; margin-left: -2px; }
+  .pot__sw button { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; border: 4px solid transparent; background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.65), rgba(255,255,255,0) 42%), radial-gradient(circle at 62% 70%, rgba(60,25,40,0) 40%, rgba(60,25,40,.16) 78%), var(--c); background-clip: padding-box; box-shadow: inset 0 0 0 0 #0000; transition: transform .25s var(--ease), box-shadow .2s; }
+  .pot__sw button { box-shadow: 0 0 0 1px transparent; filter: drop-shadow(0 2px 3px rgba(90,47,69,.2)); }
+  .pot__sw button:hover { transform: scale(1.08); }
+  .pot__sw button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+  .pot__name { margin: 10px 0 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--accent); }
+  .pot__lab { margin: 18px 0 6px; font-size: 14px; line-height: 20px; color: #7A6070; }
+  .pot__seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; background: rgba(115,53,89,.07); border-radius: 13px; }
+  .pot__seg button { all: unset; box-sizing: border-box; cursor: pointer; height: 38px; text-align: center; font-size: 15px; color: #6E5364; border-radius: 10px; transition: background .2s, color .2s, box-shadow .2s; }
+  .pot__seg button:hover { color: var(--accent); }
+  .pot__seg button[aria-pressed="true"] { background: #fff; color: var(--accent); font-weight: 500; box-shadow: 0 1px 4px rgba(115,53,89,.14); }
+  .pot__panel .pot__rng { margin-top: 10px; }
+  .pot__add { margin-top: -6px; }
+  .pot__add .pot__quiet { margin-left: -10px; }
+
+  .pot__field { display: block; margin-top: 22px; }
+  .pot__field span { display: block; font-size: 14px; line-height: 20px; color: #7A6070; }
+  .pot__field input { box-sizing: border-box; width: 100%; max-width: 300px; height: 48px; margin-top: 6px; padding: 0 16px; font: inherit; font-size: 16px; letter-spacing: inherit; color: var(--text-strong); background: #fff; border: 1px solid #A47B90; border-radius: 14px; }
+  .pot__field input::placeholder { color: #876F7C; opacity: 1; }
+  .pot__done .pot__btn { margin-top: 16px; }
+  .pot__done .pot__set { margin: 10px 0 0 -10px; }
+  .pot__done p { margin-top: 4px; }
+
+  /* what the hand can do here: arrows around the dot while shaping, a ring the size of the brush while painting */
+  .pot__cur { position: absolute; z-index: 4; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--accent); pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .pot__cur svg { width: 100%; height: 100%; transition: transform .25s var(--ease); }
+  .pot__cur i { position: absolute; left: 50%; top: 50%; width: var(--d, 40px); height: var(--d, 40px); translate: -50% -50%; border: 1.5px solid var(--accent); border-radius: 50%; opacity: 0; }
+  .pot__cur.on { opacity: 1; }
+  .pot__cur.on.down svg { transform: scale(.82); }
+  .pot__cur .y { display: none; } .pot__cur.rim .y { display: block; }
+  .pot__cur.brush svg { display: none; } .pot__cur.brush i { opacity: .8; }
+  @media (hover: none) { .pot__cur { display: none; } }
+
+  .pot.is-off .pot__intro .pot__btn { display: none; }
+
+  @media (max-width: 1000px) {
+    .pot__speed { width: 200px; }
+    .pot__bar { gap: 12px; }
+  }
+  @media (max-width: 860px) {
+    .pot__top { flex-wrap: wrap; }
+    .pot__steps { position: static; translate: none; width: 100%; max-height: 0; overflow: hidden; gap: 26px; transition: opacity .5s, visibility .5s, max-height .5s, margin .5s; }
+    .pot:not([data-stage="idle"]) .pot__steps { max-height: 24px; margin-top: 10px; }
+    .pot .pot__room, .pot:not([data-stage="idle"]) .pot__room { height: auto; display: flex; flex-direction: column; }
+    .pot__view { position: relative; inset: auto; order: 2; height: 330px; margin-inline: calc(var(--gutter) * -1); transition: height .7s var(--ease); }
+    .pot:not([data-stage="idle"]) .pot__view { height: clamp(320px, 50svh, 460px); }
+    .pot__still { width: 100%; }
+    .pot__copy { position: static; translate: none; width: auto; }
+    .pot__intro { order: 1; margin-top: 20px; }
+    .pot__done { order: 4; }
+    .pot:not([data-stage="idle"]) .pot__intro, .pot:not([data-stage="reveal"]) .pot__done { display: none; }
+    .pot__bar, .pot__panel, .pot__sliders { position: static; translate: none; width: auto; }
+    .pot:not([data-stage="sculpt"]) .pot__bar[data-for="sculpt"], .pot:not([data-stage="glaze"]) .pot__bar[data-for="glaze"], .pot:not([data-stage="glaze"]) .pot__panel { display: none; }
+    .pot__hint { position: static; translate: none; order: 3; align-self: center; margin: 4px 0 8px; min-height: 22px; }
+    .pot__panel { order: 4; }
+    .pot__sliders { order: 4; }
+    .pot__bar { order: 5; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+    .pot__bar .pot__btn { width: 100%; order: 3; }
+    .pot__speed { width: 100%; }
+    .pot__dark { inset: -150px calc(var(--gutter) * -1) -60px; }
+    .pot__dark::before { width: 620px; height: 620px; top: 50%; }
+    /* the options fold away so the vase keeps the screen */
+    .pot__fold { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; width: 100%; height: 48px; font-size: 16px; font-weight: 500; color: var(--accent); border-top: 1px solid var(--rose-line); }
+    .pot__fold svg { width: 20px; height: 20px; transition: transform .3s; }
+    .pot__fold[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .pot__fold[aria-expanded="false"] + .pot__opts { display: none; }
+    .pot__sw { grid-template-columns: repeat(7, 1fr); gap: 0; justify-items: center; margin: 0 -4px; }
+    .pot__name { display: none; }
+    .pot__opts { display: grid; grid-template-columns: 60px 1fr; align-items: center; row-gap: 10px; padding-bottom: 8px; }
+    .pot__sw, .pot__rng, .pot__add { grid-column: 1 / -1; }
+    .pot__lab { margin: 0; font-size: 15px; }
+    .pot__panel .pot__rng, .pot__add { margin-top: 0; }
+    .pot__panel .pot__rng span { width: 46px; }
+    .pot[data-stage="glaze"] .pot__view { height: clamp(280px, 39svh, 400px); }
+    .pot__seg button { height: 42px; }
+    .pot__field input { max-width: none; }
+    .pot__done .pot__btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pot *, .pot { transition-duration: .01s !important; transition-delay: 0s !important; } }
+</style>
