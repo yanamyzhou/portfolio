@@ -1,6 +1,6 @@
 ---
 import { site } from '../site.js';
-const year = new Date().getFullYear();
+const year = Math.max(2027, new Date().getFullYear());
 ---
 <footer class="footer">
   <div class="container footer__inner">
@@ -76,7 +76,7 @@ const year = new Date().getFullYear();
 </style>
 
 <style is:global>
-  .footer.has-fb{border-top-color:transparent}.has-fb .footer__inner{position:relative;z-index:1}
+  .has-fb .footer__inner{position:relative;z-index:1}
   .fb{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,transparent 0,transparent 12%,var(--sky) 72%)}
   /* the pavement carries on under the road, and the copyright line sits on it */
   .fb:after{content:"";position:absolute;inset:auto 0 0;height:41px;background:var(--band)}
