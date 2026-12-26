@@ -47,6 +47,9 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
       ))}
       <img class="pt-b" data-src={D + 'brush.webp'} alt="" />
       <div class="pt-foot">
+        <button class="pt-undo" type="button" aria-label="Undo the last color">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4L3.5 8L7.5 12M4 8H11.5A4.5 4.5 0 0 1 11.5 17H8" /></svg><span>Undo</span>
+        </button>
         <button class="pt-new" type="button">Start over</button>
       </div>
       <span class="sr-only" aria-live="polite"></span>
@@ -88,10 +91,14 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
   .pt .pt-x{position:absolute;right:6px;top:2px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#8F6679;transition:.2s;z-index:4}
   .pt-x svg{width:18px}
   .pt .pt-x:hover{color:#733559;background:#fff}
-  .pt-foot{position:absolute;left:22px;right:22px;top:327px;height:30px;display:flex;align-items:center;justify-content:center}
-  .pt .pt-new{padding:5px 8px;font-size:13px;line-height:18px;color:#735C68;text-decoration:underline;text-decoration-color:#C9A9B8;text-underline-offset:3px;visibility:hidden;opacity:0;transition:opacity .2s}
-  .pt.any .pt-new{visibility:visible;opacity:1}
-  .pt .pt-new:hover{color:#733559;text-decoration-color:#733559}
+  .pt-foot{position:absolute;left:22px;right:22px;top:327px;height:30px;display:flex;align-items:center;justify-content:center;gap:14px}
+  .pt .pt-new,.pt .pt-undo{padding:5px 8px;font-size:13px;line-height:18px;color:#735C68;text-decoration:underline;text-decoration-color:#C9A9B8;text-underline-offset:3px;visibility:hidden;opacity:0;transition:opacity .2s}
+  .pt.any .pt-new,.pt.any .pt-undo{visibility:visible;opacity:1}
+  .pt .pt-new:hover,.pt .pt-undo:hover{color:#733559;text-decoration-color:#733559}
+  .pt .pt-undo{display:flex;align-items:center;gap:5px;text-decoration:none}
+  .pt-undo span{text-decoration:underline;text-decoration-color:#C9A9B8;text-underline-offset:3px}
+  .pt-undo:hover span{text-decoration-color:#733559}
+  .pt-undo svg{width:15px;height:15px;flex:none}
   .pt-art{position:absolute;left:19.5px;top:50px;width:229px;height:171.8px}
   .pt-p,.pt-p i,.pt-art svg{position:absolute;inset:0;width:100%;height:100%}
   .pt-p i{background-size:800% 100%;background-repeat:no-repeat}
