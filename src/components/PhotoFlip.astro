@@ -1,5 +1,25 @@
 ---
-/** About page portrait. Flip it over to find a bunny, then feed it a carrot (tap or drag). */
+/** About page portrait. Flip it over to paint the market from the home page street. */
+const D = '/images/paint/';
+// parts of the picture, back to front: file name, spoken name, outline on a 176 x 132 canvas
+const parts = [
+  ["sky", "the sky", "M0 0H176V132H0Z"],
+  ["cloud", "the cloud", "M10 34C3.3999999999999995 34 2.299999999999999 25.2 10 25.2C11.1 17.5 23.200000000000003 16.4 25.400000000000002 24.1C34.2 21.9 37.5 34 28.700000000000003 34Z"],
+  ["ground", "the street", "M-6 112C50 110 120 111 182 112V140H-6Z"],
+  ["tree", "the tree", "M157 96C147.55 98.1 141.25 91.8 144.4 83.4C140.2 75.0 147.55 67.65 152.8 68.7C157 60.3 167.5 63.449999999999996 166.45 70.8C174.85 75.0 172.75 85.5 168.55 87.6C170.65 94.95 163.3 98.1 157 96Z"],
+  ["wall", "the wall", "M42 44H134V115H42Z"],
+  ["sign", "the sign", "M62 13H114V36H62Z"],
+  ["ledge", "the ledge", "M38 35H138V46H38Z"],
+  ["door", "the door", "M104 70H129V115H104Z"],
+  ["window", "the windows", "M48 70H96V95H48ZM109 75H124V92H109Z"],
+  ["awning", "the awning", "M49 49H62V63Q62 68 55.5 68Q49 68 49 63ZM75 49H88V63Q88 68 81.5 68Q75 68 75 63ZM101 49H114V63Q114 68 107.5 68Q101 68 101 63ZM127 49H140V63Q140 68 133.5 68Q127 68 127 63Z"],
+  ["stripes", "the awning stripes", "M36 49H49V63Q49 68 42.5 68Q36 68 36 63ZM62 49H75V63Q75 68 68.5 68Q62 68 62 63ZM88 49H101V63Q101 68 94.5 68Q88 68 88 63ZM114 49H127V63Q127 68 120.5 68Q114 68 114 63Z"],
+  ["fruit", "the fruit", "M46.4 100A4.6 4.6 0 1 0 55.6 100A4.6 4.6 0 1 0 46.4 100ZM53.4 98.5A4.6 4.6 0 1 0 62.6 98.5A4.6 4.6 0 1 0 53.4 98.5ZM60.4 100A4.6 4.6 0 1 0 69.6 100A4.6 4.6 0 1 0 60.4 100ZM72.4 100A4.6 4.6 0 1 0 81.6 100A4.6 4.6 0 1 0 72.4 100ZM79.4 98.5A4.6 4.6 0 1 0 88.6 98.5A4.6 4.6 0 1 0 79.4 98.5ZM86.4 100A4.6 4.6 0 1 0 95.6 100A4.6 4.6 0 1 0 86.4 100ZM51.1 90.5A3.9 3.9 0 1 0 58.9 90.5A3.9 3.9 0 1 0 51.1 90.5ZM59.6 91A3.9 3.9 0 1 0 67.4 91A3.9 3.9 0 1 0 59.6 91ZM68.1 90.5A3.9 3.9 0 1 0 75.9 90.5A3.9 3.9 0 1 0 68.1 90.5ZM77.1 90.5A3.9 3.9 0 1 0 84.9 90.5A3.9 3.9 0 1 0 77.1 90.5ZM75.2 27.5A4.8 4.8 0 1 0 84.8 27.5A4.8 4.8 0 1 0 75.2 27.5ZM91.6 26A5.4 5.4 0 1 0 102.4 26A5.4 5.4 0 1 0 91.6 26Z"],
+  ["crates", "the crates", "M46 101H70L68 115H48ZM72 101H96L94 115H74Z"]
+];
+const paints = ['pink', 'butter', 'sky', 'sage', 'lilac', 'coral'];
+const at = [[70, 290], [90, 266], [118, 262], [146, 265], [171, 280], [94, 304]];
+const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
 ---
 <div class="me-photo reveal">
   <div class="me-flip">
@@ -7,25 +27,40 @@
       <img class="p" src="/images/about/portrait.jpg" alt="Portrait of Amy" width="952" height="1190" draggable="false" />
       <span class="me-cap">Flip me</span>
     </button>
-    <div class="me-face me-back bn" inert>
-      <button class="bn-x" type="button" aria-label="Flip back to the photo">
+    <div class="me-face me-back pt" inert>
+      <button class="pt-x pt-new" type="button">New canvas</button>
+      <button class="pt-x pt-flip" type="button" aria-label="Flip back to the photo">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.4A6.4 6.4 0 1 1 3.8 12M4 4.4V8.6H8.2" /></svg>
       </button>
-      <div class="bn-g"></div>
-      <img class="bn-b" src="/images/play/bunny.webp" alt="Bunny painted by Amy" draggable="false" />
-      {[0, 1, 2].map((i) => <button class="bn-c" type="button" data-i={i} aria-label="Feed the bunny a carrot"><img src="/images/play/carrot.webp" alt="" draggable="false" /></button>)}
+      <img data-src={D + 'easel.webp'} alt="" style={px(15, 30, 238, 251)} />
+      <div class="pt-art">
+        {parts.map(([k]) => <div class="pt-p" data-r={k}></div>)}
+        <img class="pt-lines" data-src={D + 'lines.webp'} alt="" />
+        <svg viewBox="0 0 176 132">
+          {parts.map(([k, n, d]) => <path d={d} data-k={k} tabindex="0" role="button" aria-label={`Paint ${n}`} />)}
+        </svg>
+      </div>
+      <img data-src={D + 'palet.webp'} alt="" style={px(62, 254, 152, 80)} />
+      {paints.map((c, i) => (
+        <button type="button" class="pt-d" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${c[0].toUpperCase()}${c.slice(1)} paint`} data-x={at[i][0]} data-y={at[i][1]} style={`left:${at[i][0] - 1}px;top:${at[i][1] - 4}px`}>
+          <img data-src={`${D}d-${c}.webp`} alt="" />
+        </button>
+      ))}
+      <img class="pt-b" data-src={D + 'brush.webp'} alt="" />
+      <div class="pt-sign" aria-hidden="true">by you and Amy</div>
       <span class="sr-only" aria-live="polite"></span>
     </div>
   </div>
 </div>
 
 <script>
-  import { bunny } from '../scripts/bunny.js';
+  import { paint } from '../scripts/paint.js';
   const root = document.querySelector('.me-photo');
-  if (root) bunny(root);
+  if (root) paint(root);
 </script>
 
 <style is:global>
+  @font-face{font-family:'Cedarville Cursive';src:url(/images/paint/cedarville.woff2) format('woff2');font-display:swap}
   .me-flip:focus-visible{outline:2px solid #733559;outline-offset:3px}
   .me-photo{width:min(270px,100%);align-self:center;margin:0 12px;perspective:1200px}
   @media(min-width:900px){
@@ -36,39 +71,42 @@
   }
   .me-flip{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;position:relative;transform-style:preserve-3d;transform:rotate(5deg);transition:transform .9s cubic-bezier(.3,1.25,.4,1)}
   .me-flip:hover{transform:rotate(2deg) translateY(-6px)}
-  .me-flip.on{transform:rotate(-3deg) rotateY(180deg)}
+  .me-flip.on,.me-flip.on:hover{transform:rotateY(180deg) scale(1.16)}
   .me-face{box-sizing:border-box;background:#fff;border:1px solid #EEE4E8;border-radius:5px;box-shadow:0 12px 28px rgba(120,60,90,.15);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px 12px 0}
   .me-face img.p{display:block;width:100%;aspect-ratio:476/595;object-fit:cover;border-radius:2px}
   .me-cap{height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8A6D7D}
   .me-back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(180deg,#FDF0F4,#FFFBF6);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:30px 24px 0}
-  @keyframes abHop{40%{transform:translateY(-14px) rotate(-4deg)}}
   .me-front{appearance:none;font:inherit;color:inherit;display:block;width:100%;text-align:center;cursor:pointer}
   .me-front:focus-visible{outline:2px solid #733559;outline-offset:3px}
   .me-front .me-cap{display:flex}
-  .me-back.bn{display:block;padding:0;background:linear-gradient(180deg,#FDF0F4,#FFF9F2 62%,#EAF1DF 62.2%,#F3F6E9);cursor:default}
-  .bn button{all:unset;box-sizing:border-box;cursor:pointer}
-  .bn-b{position:absolute;left:50%;bottom:27%;width:70%;margin-left:-35%;transform-origin:50% 96%;transition:transform .35s cubic-bezier(.3,1.4,.5,1);user-select:none;-webkit-user-select:none}
-  .bn-b.want{transform:rotate(-4deg) translate(-5px,3px)}
-  .bn-g{position:absolute;left:17%;bottom:25.6%;width:66%;height:5%;border-radius:50%;background:rgba(115,90,70,.13)}
-  .me-flip.on .bn-b{animation:abHop .7s cubic-bezier(.3,1.5,.5,1) .55s 1}
-  .bn .bn-c{position:absolute;bottom:5%;width:30px;height:81px;left:calc(18% + var(--i)*24%);transform:rotate(var(--r));touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 4px 5px rgba(120,70,30,.18));transition:filter .2s}
-  .bn-c img{width:100%;height:100%;display:block;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-  .bn-c[data-i="0"]{--i:0;--r:-16deg}
-  .bn-c[data-i="1"]{--i:1;--r:7deg}
-  .bn-c[data-i="2"]{--i:2;--r:20deg}
-  .bn-c:not(.go):hover img{transform:translateY(-5px)}
-  .bn-c.hold,.bn-c.go{z-index:3}
-  .bn-c.gone{visibility:hidden}
-  .bn-c:focus-visible{outline:2px solid #733559;outline-offset:2px;border-radius:8px}
-  .me-flip.on .bn:not(.fed) .bn-c img{animation:bnW 2.6s ease-in-out calc(1.6s + var(--i)*.16s) infinite}
-  @keyframes bnW{0%,30%,100%{transform:none}8%{transform:translateY(-7px) rotate(-5deg)}18%{transform:translateY(0) rotate(4deg)}}
-  .bn .bn-x{position:absolute;right:10px;top:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#A98797;transition:.2s;z-index:4}
-  .bn-x svg{width:18px}
-  .bn-x:hover{color:#733559;background:#fff}
-  .bn-x:focus-visible{outline:2px solid #733559}
-  .bn-k{position:absolute;width:var(--w);height:var(--w);border-radius:40%;background:#F4954A;z-index:5;pointer-events:none}
-  .bn-h{position:absolute;width:var(--w);height:var(--w);z-index:5;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C4 14.6 1.6 11.4 1.6 7.6 1.6 1.6 9 .8 12 6c3-5.2 10.4-4.4 10.4 1.6 0 3.8-2.4 7-10.4 13.4z' fill='%23F287AB'/%3E%3C/svg%3E") center/contain no-repeat}
+  /* the painting, laid out in px on the 270 wide card */
+  .me-back.pt{display:block;padding:0;cursor:default;overflow:hidden;text-align:left;background:linear-gradient(180deg,#FDF0F4,#FFF9F2 74%,#EAF1DF 74.2%,#F3F6E9)}
+  .pt button{all:unset;box-sizing:border-box;cursor:pointer}
+  .pt button:focus-visible{outline:2px solid #733559;outline-offset:2px;border-radius:10px}
+  .pt img{position:absolute;max-width:none;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
+  .pt img:not([src]){visibility:hidden}
+  .pt .pt-x{position:absolute;right:8px;top:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#8F6679;transition:.2s;z-index:4}
+  .pt-x svg{width:18px}
+  .pt .pt-x:hover{color:#733559;background:#fff}
+  .pt .pt-new{right:auto;left:8px;width:auto;padding:0 12px;border-radius:99px;font-size:13px;font-weight:500;visibility:hidden;opacity:0}
+  .pt.any .pt-new{visibility:visible;opacity:1}
+  .pt-art{position:absolute;left:37px;top:47.6px;width:193.6px;height:145.2px}
+  .pt-p,.pt-p i,.pt-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .pt-p i{background-size:700% 100%;background-repeat:no-repeat}
+  .pt .pt-lines{inset:0;width:100%;height:100%}
+  .pt-art svg{overflow:hidden}
+  .pt-art path{fill:transparent;cursor:pointer;outline:none}
+  .pt-art [data-k=fruit]{stroke:transparent;stroke-width:4;pointer-events:all}
+  .pt-art path:focus-visible{stroke:#733559;stroke-width:2}
+  .pt .pt-d{position:absolute;width:34px;height:34px;display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+  .pt-d img{position:static;width:27px;height:26px}
+  .pt .pt-d:hover{transform:scale(1.12)}
+  .pt .pt-d[aria-pressed=true]{transform:scale(1.22)}
+  .pt-b{left:0;top:0;width:42px;height:57px;z-index:3;transform:translate(82px,248px);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+  .pt-sign{position:absolute;left:0;right:0;top:333px;text-align:center;font-size:16px;line-height:1.5;letter-spacing:0;color:#733559;clip-path:inset(-20% 100% -20% 0)}
+  .me-flip.on .pt-sign{font-family:'Cedarville Cursive',cursive}
+  .pt-sign.on{clip-path:inset(-20% 0 -20% 0);transition:clip-path .9s linear}
   @media(prefers-reduced-motion:reduce){
-  .bn-c img,.bn-b{animation:none!important}
+  .pt *{transition-duration:.01s!important}
   }
 </style>
