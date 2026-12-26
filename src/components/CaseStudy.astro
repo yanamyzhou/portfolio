@@ -274,14 +274,14 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .hmw .hmw-t span { color: #733559; }
   .hmw > img.hmw-star { position: absolute; height: auto; filter: drop-shadow(0 6px 14px rgba(238,125,155,.35)); pointer-events: none; }
   .crit { line-height: 1.4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 4px; font-family: var(--font-sans); }
-  .crit span { display: block; font-size: 13px; color: #8a8f98; }
+  .crit span { display: block; font-size: 13px; color: #6e737d; }
   .crit b { display: block; margin: 4px 0 6px; font-size: 17px; font-weight: 500; color: #1a1a1a; }
-  .crit p { margin: 0; font-size: 15px; line-height: 1.5; color: #7a7f88; font-weight: 400; }
+  .crit p { margin: 0; font-size: 15px; line-height: 1.5; color: #6e737d; font-weight: 400; }
   /* Designathon motion rows: browser mockups animated from the Figma site screens */
   .mo-rows { display: flex; flex-direction: column; gap: 56px; width: 100%; padding-top: 40px; font-family: var(--font-sans); }
   .mo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   .mo-row.flip .mo-text { order: 2; }
-  .mo-text span { display: block; font-size: 12px; color: #f984a9; }
+  .mo-text span { display: block; font-size: 12px; color: #c2406b; }
   .mo-text b { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; color: #1a1a1a; }
   .mo-text p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #4a4a4a; max-width: 380px; }
   .bm { width: 100%; }
@@ -378,7 +378,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .ia6-setup { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .ia6-pill { background: #eef6f1; border: 1px solid #cfe2d6; border-radius: 999px; padding: 11px 30px; font-size: 15px; line-height: 22px; font-weight: 600; color: #141412; }
   .ia6-sub { font-size: 12px; line-height: 16px; color: #767670; }
-  .ia6-sub2 { font-size: 11px; line-height: 14px; color: #a0a09a; }
+  .ia6-sub2 { font-size: 11px; line-height: 14px; color: #75756e; }
   .ia6-lines { display: block; width: 100%; height: 44px; margin-top: 14px; }
   .ia6-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .ia6-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; box-shadow: 0 1px 2px #0000000a; padding: 22px 22px 24px; min-width: 0; }
@@ -544,10 +544,10 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   /* Designathon typography options (font samples exported from Figma as vectors) */
   .ty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--card-gap); width: 100%; }
   .ty-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px 18px 18px; background: #fff; font-family: var(--font-sans); box-sizing: border-box; }
-  .ty-opt { font-size: 11px; line-height: 16px; color: #8a8f98; }
+  .ty-opt { font-size: 11px; line-height: 16px; color: #6e737d; }
   .ty-name { margin-top: 10px; font-size: 13px; line-height: 20px; font-weight: 600; color: #1a1a1a; }
   .ty-sample { display: block; height: auto; max-width: 100%; margin: 16px 0 18px; }
-  .ty-cap { align-self: stretch; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 11px; line-height: 16px; color: #8a8f98; }
+  .ty-cap { align-self: stretch; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 11px; line-height: 16px; color: #6e737d; }
   .ty-win { width: 100%; margin-top: -4px; padding: 22px 24px 20px; }
   .opt-win { margin-top: -4px; }
   .opt-win .pal-row > div > span { text-align: center; }
@@ -557,7 +557,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .ty-aa { display: flex; align-items: flex-end; gap: 60px; margin-top: 12px; }
   .ty-aa div { display: flex; flex-direction: column; gap: 6px; }
   .ty-aa b { color: #141420; line-height: 1; }
-  .ty-aa small { font-size: 10px; color: #8a8f98; }
+  .ty-aa small { font-size: 10px; color: #6e737d; }
   .ty-check { position: absolute; top: 0; right: 0; line-height: 0; }
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
@@ -566,7 +566,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-outcome.jp { background: linear-gradient(120deg, #eef7fd 0%, #e6effc 50%, #f1eefb 100%); }
   .cs-outcome b { display: inline-block; padding: 0 14px; line-height: 1.4; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: none; color: #1a1a1a; font-weight: 500; font-size: .92em; }
   .cs-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; padding-bottom: 26px; box-sizing: border-box; font-family: var(--font-sans); }
-  .cs-learn .n { color: #f984a9; font-weight: 300; font-size: 16px; margin: 0 0 16px; }
+  .cs-learn .n { color: #c2406b; font-weight: 300; font-size: 16px; margin: 0 0 16px; }
   .cs-learn h4 { font-weight: 500; font-size: 17px; line-height: 1.35; color: #1a1a1a; margin: 0 0 12px; }
   .cs-learn p { font-weight: 300; font-size: 16px; line-height: 1.6; color: #6b6b73; margin: 0; }
   .cs-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--card-gap); width: 100%; }
@@ -626,7 +626,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .ca-card > .ca-sec:last-child { padding-bottom: 20px; }
   .cs-m .ca-sec .ca-lab { display: block; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #4b5563; }
   .cs-m .ca-sec p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
-  .cs-m .ca-tag { display: inline-block; padding: 2px 10px; border-radius: 99px; border: 1px solid #e5e7eb; background: #f3f4f6; font-size: 12px; line-height: 18px; color: #6b7280; }
+  .cs-m .ca-tag { display: inline-block; padding: 2px 10px; border-radius: 99px; border: 1px solid #e5e7eb; background: #f3f4f6; font-size: 12px; line-height: 18px; color: #606673; }
   .cs-m .cs-learn { gap: 28px; padding-bottom: 0; }
   .cs-m .cs-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cs-m .cs-outcome { font-size: 20px; padding: 22px 20px; border-radius: 14px; }

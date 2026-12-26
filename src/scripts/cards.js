@@ -37,6 +37,7 @@ function loop(watch, card, { seconds, rate = 1, fade, video }) {
     ([e]) => {
       if (e.isIntersecting && !on) {
         on = true;
+        if (video) video.preload = 'auto';
         ready().then(() => on && play());
       } else if (!e.isIntersecting && on) {
         on = false;
