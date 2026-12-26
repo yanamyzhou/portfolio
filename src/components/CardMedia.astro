@@ -22,11 +22,11 @@ const zero = intro && project.zeroIntro;
   ) : layout === 'phones' && phones ? (
     <div class="phones" role="img" aria-label={alt}>
       <div class="ph ph--l"><div class="ph__scr"><img src={phones.left} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /></div><img class="ph__frame" src="/images/work/markit/iphone-15-pro-frame.webp" alt="" decoding="async" /></div>
-      <div class="ph ph--c"><div class="ph__scr"><video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster}><source src={video} type="video/mp4" /></video></div><img class="ph__frame" src="/images/work/markit/iphone-15-pro-frame.webp" alt="" decoding="async" /></div>
+      <div class="ph ph--c"><div class="ph__scr"><video preload="none" class="card__video" data-lazy muted loop playsinline poster={poster}><source src={video} type="video/mp4" /></video></div><img class="ph__frame" src="/images/work/markit/iphone-15-pro-frame.webp" alt="" decoding="async" /></div>
       <div class="ph ph--r"><div class="ph__scr"><img src={phones.right} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /></div><img class="ph__frame" src="/images/work/markit/iphone-15-pro-frame.webp" alt="" decoding="async" /></div>
     </div>
   ) : video ? (
-    <video class="card__video" autoplay muted loop playsinline preload={index < 2 ? 'auto' : 'metadata'} poster={poster} aria-label={alt}>
+    <video preload="none" class="card__video" data-lazy muted loop playsinline poster={poster} aria-label={alt}>
       <source src={video} type="video/mp4" />
     </video>
   ) : layout === 'browser' ? (
@@ -233,7 +233,7 @@ const zero = intro && project.zeroIntro;
   // Keep the card videos looping no matter what: restart if the browser pauses or stalls them,
   // and nudge them again when the tab returns or on the first touch (iOS Low Power Mode).
   const vids = Array.from(document.querySelectorAll<HTMLVideoElement>('video.card__video'));
-  const kick = (v: HTMLVideoElement) => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const kick = (v: HTMLVideoElement) => { if (!v.dataset.near) return; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   vids.forEach((v) => {
     v.addEventListener('pause', () => { if (!document.hidden && !v.ended) kick(v); });
     v.addEventListener('ended', () => { v.currentTime = 0; kick(v); });

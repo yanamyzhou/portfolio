@@ -11,7 +11,7 @@ const items = ['left', 'center', 'right'].map((k, i) => ({ k, ...phoneCaptions[i
       <div class="pt3__ph">
         <div class="pt3__s">
           {p.k === 'center'
-            ? <video autoplay muted loop playsinline preload="metadata" poster={poster} aria-label={p.alt}><source src={video} type="video/mp4" /></video>
+            ? <video preload="none" data-lazy muted loop playsinline poster={poster} aria-label={p.alt}><source src={video} type="video/mp4" /></video>
             : <img src={phones[p.k]} alt={p.alt} decoding="async" />}
         </div>
         <img class="pt3__f" src="/images/work/markit/iphone-15-pro-frame.webp" alt="" decoding="async" />
