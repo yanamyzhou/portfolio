@@ -4,7 +4,7 @@ export const site = {
   email: 'mailto:yanamyzhou@gmail.com',
   linkedin: 'https://www.linkedin.com/in/yanamyzhou',
   resume: '/resume.pdf',                              // TODO: drop resume.pdf into /public
-  tagline: 'From sketch to mobile to desktop, powered by jasmine milk tea',
+  tagline: 'Thanks for coming along for the ride.',
 };
 
 export const projects = [

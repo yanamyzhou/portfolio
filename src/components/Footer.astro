@@ -6,8 +6,8 @@ const year = Math.max(2027, new Date().getFullYear());
 <footer class="footer">
   <div class="container footer__inner">
     <div class="footer__intro">
-      <h2 class="footer__title">Next stop: let's work together</h2>
-      <p class="footer__tagline">{site.tagline} <span aria-hidden="true">🧋</span></p>
+      <h2 class="footer__title">See you at the next stop.</h2>
+      <p class="footer__tagline">{site.tagline}</p>
       <p class="footer__copy">© <span data-year>{year}</span> Amy Zhou</p>
     </div>
     <div class="footer__cols">
@@ -73,6 +73,11 @@ const year = Math.max(2027, new Date().getFullYear());
 
   @media (max-width: 720px) {
     .footer__inner { flex-direction: column; gap: var(--s-32); padding-block: var(--s-40); }
+    /* two even columns, so Navigation starts at the middle of the screen instead of crowding Contact */
+    .footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-24); padding-bottom: 32px; }
+    .footer__heading { margin-bottom: 4px; }
+    .footer ul { gap: 0; }
+    .footer ul a { display: inline-flex; align-items: center; min-height: 40px; font-size: 16px; }
   }
 </style>
 
