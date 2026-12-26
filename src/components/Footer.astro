@@ -1,7 +1,7 @@
 ---
 import { site } from '../site.js';
-// starts at 2027, then follows the calendar. The script below keeps it right even if the site isn't rebuilt.
-const year = Math.max(2027, new Date().getFullYear());
+// always the current year. The script below keeps it right even if the site isn't rebuilt.
+const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container footer__inner">
@@ -123,7 +123,7 @@ const year = Math.max(2027, new Date().getFullYear());
 <script>
   import { nextStop } from '../scripts/footer.js';
   const y = document.querySelector('[data-year]');
-  if (y) y.textContent = String(Math.max(2027, new Date().getFullYear()));
+  if (y) y.textContent = String(new Date().getFullYear());
   const f = document.querySelector<HTMLElement>('.footer');
   /* the drawings load only when you get close to the bottom of the page */
   if (f) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); nextStop(f); } }, { rootMargin: '800px 0px' }).observe(f);
