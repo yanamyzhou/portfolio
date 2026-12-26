@@ -196,15 +196,19 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-page { letter-spacing: var(--tracking-body); --salt-text-action-letterSpacing: var(--tracking-body); }
   .cs-page [class*="tracking-[-"] { letter-spacing: 0 !important; }
   /* Typography system inside case studies (mockup UI inside .cs-mock/.cs-phone/.bm keeps its own sizes) */
-  .cs-page [style*="font-weight:300"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-weight: 400 !important; line-height: var(--lh-body) !important; }
+  .cs-page [style*="font-weight:300"]:not(.cs-mock *):not(.cs-phone *):not(.bm *),
+  .cs-page [style*="font-weight: 300"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-weight: 400 !important; line-height: var(--lh-body) !important; }
   .cs-page .text-\[13px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-small) !important; }
   .cs-page .text-\[15px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-body) !important; }
   .cs-page .text-\[19px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-h3) !important; }
   .cs-page .text-\[34px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *),
   .cs-page .text-\[48px\]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-stat) !important; line-height: 1.1 !important; }
   .cs-page .text-\[40px\][style*="font-weight:500"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-h1) !important; line-height: 1.15 !important; }
+  /* Body paragraphs: one size, weight, line height and color in every case study */
+  .cs-page :is(p, div)[class*="text-[16px]"]:is([class*="text-[#4a4a4a]"], [class*="text-[#6b6b73]"]):not(.cs-mock *):not(.cs-phone *):not(.bm *),
+  .cs-page div[class*="text-[16px]"][class*="text-[#4a4a4a]"] > p:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: var(--type-body) !important; line-height: var(--lh-body) !important; font-weight: 400 !important; color: #4a4a4a !important; white-space: normal !important; }
   /* Section eyebrows (THE CHALLENGE, RESEARCH...) keep their project color */
-  .cs-page h2[id^="sec-"] { font-size: var(--type-small) !important; font-weight: 500 !important; letter-spacing: var(--tracking-label) !important; }
+  .cs-page .cs-main h2[id^="sec-"][id]:not(.x):not(.y):not(.z) { font-size: var(--type-small) !important; font-weight: 500 !important; line-height: 1.4 !important; letter-spacing: var(--tracking-label) !important; }
   /* ---------- Spacing system (see src/styles/TYPOGRAPHY.md) ---------- */
   .cs-page h2[id^="sec-"] { text-transform: uppercase; }
   [data-cs-head] { width: 100%; align-self: flex-start; }
@@ -411,11 +415,9 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 
   /* CLARIS (plain-markup case study, built from the approved wireframe) */
   .cl-page { width: 100%; display: flex; justify-content: center; background: #fff; font-family: var(--font-sans); }
-  .cl-col { width: 912px; max-width: 100%; padding: 40px 0 150px; box-sizing: border-box; }
+  .cl-col { width: 912px; max-width: 100%; padding: 40px 0 72px; box-sizing: border-box; }
   .cl-root p { margin-block: 0; }
-  .cl-root h2[id^="sec-"] { letter-spacing: .1em !important; font-size: 14px !important; line-height: normal !important; }
   .cl-root img { max-width: 100%; }
-  .cs-m .cl-root .cl-title { font-size: 30px !important; line-height: 1.2 !important; }
   .cs-m .cl-root .cl-grid { grid-template-columns: 1fr !important; }
   .cs-m .cl-root .cl-meta, .cs-m .cl-root .cl-g4 { grid-template-columns: 1fr 1fr !important; }
   .cs-m .cl-root .cl-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
@@ -581,7 +583,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
   .jp-demo { width: 100%; }
-  .al-stack { display: flex; flex-direction: column; gap: 24px; width: 100%; padding-top: 64px; }
+  .al-stack { display: flex; flex-direction: column; gap: 24px; width: 100%; }
   .al-card { position: relative; box-sizing: border-box; width: 100%; padding: 32px 32px 28px; border: 1px solid #e5e7eb; border-radius: 16px; background: #FDFDFD; }
   .al-card p, .al-card ul { margin: 0; padding: 0; }
   .al-kicker { font-size: 12px; line-height: 1.5; color: #8c98aa; }
@@ -595,13 +597,23 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .al-list span { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; }
   .al-list span img { width: 9px; height: 9px; }
   .cs-m .al-card { padding: 20px 16px; }
-  .cs-m .al-stack { padding-top: 24px; gap: 16px; }
+  .cs-m .al-stack { gap: 16px; }
   .cs-m .al-shot { margin: 16px 0; }
   .cs-m .al-shot.al-pad { padding: 12px 8px; }
   .al-shot.al-pad img { border-radius: 0; }
   /* rebuilt outcome / learnings / photos */
   .cs-outcome { width: 100%; box-sizing: border-box; padding: 32px 40px 34px; border-radius: 18px; background: linear-gradient(135deg, #FFFBF2 0%, #FDEFF4 50%, #E9F0FF 100%); font: 500 1.75rem/1.75 var(--font-sans); color: #2A2A33; margin: 0; }
   .cs-outcome.jp { background: linear-gradient(135deg, #FBF8F4 0%, #F4EBE1 50%, #EBDCCB 100%); }
+  /* loan portal: workflow diagram beside its caption */
+  .jp-flow { display: flex; align-items: center; justify-content: space-between; width: 912px; }
+  .jp-flow-t { width: 340px; }
+  .jp-flow-d { width: 454px; height: 785.5px; flex: none; }
+  /* markit: "→ Product Decision: ..." under each insight */
+  .mk-pd { display: flex; gap: 6px; margin: 0; font-size: 13px; line-height: 20px; color: #4a4a4a; }
+  .mk-pd b { font-weight: 500; color: #141412; }
+  .cs-stats.cs-stats { grid-template-columns: none !important; grid-auto-columns: minmax(0, 1fr) !important; grid-auto-flow: column; width: 100% !important; }
+  .cs-stats.cs-stats > * { width: auto !important; }
+  .cs-page .dz-trio { margin-top: 16px; }
   .oc-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: start; width: 100%; padding-top: 24px; }
   .oc-row p, .oc-list { margin: 0; padding: 0; }
   .oc-text { font-size: 16px; line-height: 1.6; color: #4a4a4a; }
@@ -617,14 +629,14 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; padding-bottom: 26px; box-sizing: border-box; font-family: var(--font-sans); }
   .cs-learn .n { color: #c2406b; font-weight: 300; font-size: 16px; margin: 0 0 16px; }
   .cs-learn h3 { font-weight: 500; font-size: 17px; line-height: 1.35; color: #1a1a1a; margin: 0 0 12px; }
-  .cs-learn p { font-weight: 300; font-size: 16px; line-height: 1.6; color: #6b6b73; margin: 0; }
+  .cs-learn p { font-weight: 400; font-size: 16px; line-height: 1.6; color: #4a4a4a; margin: 0; }
   .cs-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--card-gap); width: 100%; }
   .cs-photos span { display: block; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #f3f3f3; }
   .cs-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
   /* ---------- phones ---------- */
   .cs-fig { transform-origin: top left; flex: none !important; }
   .cs-m .cs-page { width: auto !important; transform: none !important; margin: 0 !important; padding: 8px 20px 0; box-sizing: border-box; }
-  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-proto *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.al-stack):not(.al-stack *):not(.jp-demo):not(.jp-demo *):not(.oc-row):not(.oc-row *):not(.cs-gap):not(.cs-paras p):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.ko-card):not(.ko-card *):not(.ia6):not(.ia6 *):not(.cl):not(.cl *):not(.cl-head):not(.cl-head *):not(.cl-sec):not(.cl-sec > *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
+  .cs-m .cs-main *:not(.cs-fig):not(.cs-fig *):not(.cs-proto *):not(.cs-phone):not(.cs-phone *):not(.ty-sample):not(.cs-photos *):not(.ca-img *):not(br):not(.cs-mock):not(.cs-photos):not(.ca-grid):not(.ty-grid):not(.crit):not(.cs-learn):not(.cs-outcome):not(.al-stack):not(.al-stack *):not(.jp-demo):not(.jp-demo *):not(.oc-row):not(.oc-row *):not(.cs-gap):not(.cs-paras p):not(.mk-pd):not(.mk-pd *):not(.hmw):not(.ty-win):not(.ill-grid):not(.ill-grid *):not(.mo-rows):not(.mo-rows *):not(.ko-card):not(.ko-card *):not(.ia6):not(.ia6 *):not(.cl):not(.cl *):not(.cl-head):not(.cl-head *):not(.cl-sec):not(.cl-sec > *):not(.tt-rows):not(.tt-rows *):not(.bm):not(.bm *):not(.bm-trio):not(.dz-trio):not(.dz-trio *):not(.dz-walk):not(.dz-walk *):not(.jp-trio):not(.jp-trio *):not(.an-vid):not(.an-vid *):not(video) {
     width: auto !important; min-width: 0 !important; max-width: 100% !important;
     height: auto !important; min-height: 0 !important; white-space: normal !important;
   }
@@ -642,7 +654,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .cs-col { flex-direction: column !important; align-items: stretch !important; }
   .cs-m .cs-main .cs-unpin { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; translate: none !important; }
   /* phones: same 2-up metric cards in every case study (an odd last card spans the row) */
-  .cs-m .cs-main .cs-stats.cs-stats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .cs-m .cs-main .cs-stats.cs-stats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-flow: row !important; gap: 12px !important; }
   .cs-m .cs-main .cs-stats.cs-stats > * { width: auto !important; grid-column: auto !important; grid-row: auto !important; margin: 0 !important; }
   .cs-m .cs-main .cs-stats.cs-stats > :last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
   /* phones: final palette stays one line like the other options */
@@ -691,9 +703,37 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .cs-mock-row { gap: 12px; }
   .cs-m .cs-mock .cs-phone { --pw: 92px !important; margin-top: 0 !important; }
   .cs-m .cs-mock .cs-phone:nth-child(2n+1) { margin-top: 24px !important; }
-  .cs-m .cs-next { padding-left: 20px !important; padding-right: 20px !important; }
   .cs-m .cs-next { padding-top: 56px !important; padding-bottom: 64px !important; }
   .cs-m .cs-next-grid { flex-direction: column; gap: 28px; align-items: center; }
+  /* ---------- iPhone layouts for the pieces that used to shrink ---------- */
+  .cs-m .cs-main .jp-flow { flex-direction: column; align-items: stretch !important; gap: 28px; }
+  .cs-m .cs-main .jp-flow > .jp-flow-t { width: 100% !important; }
+  /* manual vs digital stays a side-by-side comparison */
+  .cs-m .cs-main .jp-cmp > div { padding: 18px 12px !important; }
+  .cs-m .cs-main .jp-cmp-r.jp-cmp-r.jp-cmp-r { flex-direction: row !important; flex-wrap: nowrap !important; align-items: stretch !important; gap: 8px !important; }
+  .cs-m .cs-main .jp-cmp-r.jp-cmp-r.jp-cmp-r > * { flex: 1 1 0 !important; min-width: 0 !important; }
+  .cs-m .cs-main .jp-cmp-r.jp-cmp-r.jp-cmp-r > :nth-child(2) { display: none !important; }
+  .cs-m .cs-main .jp-cmp-r > div > div { padding: 12px !important; }
+  .cs-m .cs-main .jp-cmp-r > div > div > :first-child:has(img) { display: none !important; }
+  .cs-m .cs-main .jp-cmp-r p { text-align: left; }
+  .cs-m .cs-main .jp-cmp-r .flex-col { align-items: flex-start !important; }
+  /* phone callouts become a readable list under the phone */
+  .cs-m .cs-main .mk-co { height: auto !important; width: 100% !important; }
+  .cs-m .cs-main .mk-co > div { display: flex; flex-direction: column; gap: 14px; height: auto !important; }
+  .cs-m .cs-main .mk-co .cs-phone { position: relative !important; left: auto !important; margin: 0 auto 14px; --pw: 190px !important; }
+  .cs-m .cs-main .mk-co > div > .absolute { position: static !important; width: 100% !important; display: block; padding-left: 14px; border-left: 2px solid #dfe9e3; }
+  .cs-m .cs-main .mk-co > div > .absolute > :is(.h-px, [class*="size-[6px]"]) { display: none !important; }
+  .cs-m .cs-main .mk-co .absolute div { padding: 0 !important; width: 100% !important; align-items: flex-start !important; }
+  .cs-m .cs-main .mk-co .absolute p { width: auto !important; white-space: normal !important; text-align: left; font-size: 14px !important; line-height: 21px !important; }
+  /* feature cards: text uses the full card, phone sits in the middle */
+  .cs-m .cs-main [class*="pr-[var(--salt-spacing-400,48px)]"] { padding-right: 0 !important; }
+  .cs-m .cs-main [class*="figma-only"]:has(> .cs-phone) { padding: 24px 0 0 !important; align-items: center !important; }
+  .cs-m .cs-main :has(> .cs-ustat) { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .cs-m .cs-main .dz-goals.dz-goals { row-gap: 20px !important; }
+  .cs-m .dz-trio { margin-top: 0; }
+  /* wide tables scroll sideways to the edge of the screen, so it's clear there is more */
+  .cs-m .cl-root .cl-scroll, .cs-m .cl-root .cl-scroll2 { margin-right: -20px; padding-right: 20px; -webkit-overflow-scrolling: touch; }
+  .cs-m .cs-next { padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 
 <script>
@@ -779,17 +819,17 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   // Spacing system: every section header gets the same rhythm, whatever the Figma frame did.
   // eyebrow > heading 8px, heading > first paragraph 16px, heading > a card/visual 32px.
   const normed = []; // [element, its style before the spacing pass], so the phone layout can start clean
-  const spacingPass = () => {
+  const spacingPass = (phone = false) => {
   if (!page) return;
   normed.splice(0).forEach(([el, css]) => { el.style.cssText = css; });
   {
     const css = getComputedStyle(document.documentElement);
     const px = (v, d) => parseFloat(css.getPropertyValue(v)) || d;
-    const EB_H = px('--space-eyebrow-heading', 8), H_BODY = px('--space-heading-body', 16), H_VIS = px('--space-text-visual', 32), SECTION = px('--space-section', 120);
-    const sc = page.getBoundingClientRect().width / 1440 || 1;
+    const EB_H = px('--space-eyebrow-heading', 8), H_BODY = px('--space-heading-body', 16), H_VIS = phone ? 24 : px('--space-text-visual', 32), SECTION = phone ? 80 : px('--space-section', 120), CONTENT = phone ? 32 : px('--space-body-content', 48);
+    const sc = phone ? 1 : page.getBoundingClientRect().width / 1440 || 1;
     const R = (el) => el.getBoundingClientRect();
     const isText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.replace(/\u200b/g, '').trim());
-    const isBox = (el) => el.matches('img, video, .slotimg, .cs-outcome') || (el.offsetHeight > 40 && el.offsetWidth > 120 && (getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(getComputedStyle(el).borderTopWidth) > 0));
+    const isBox = (el) => el.matches('img, video, .slotimg, .cs-outcome, .hmw, .ill-card') || (el.offsetHeight > 40 && el.offsetWidth > 120 && (getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(getComputedStyle(el).borderTopWidth) > 0));
     const fixed = (el) => / h-\[/.test(' ' + (el.getAttribute('class') || '')) || el.style.height;
     // move `branch` so the gap between `above` and `below` becomes `want`; undo it if the layout didn't follow
     // the bottom edge you can actually see: a box that overflows a clipping frame ends where the frame does
@@ -802,7 +842,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       const m = parseFloat(getComputedStyle(branch).marginTop) || 0;
       branch.style.setProperty('margin-top', (m + delta) + 'px', 'important');
       // let fixed-height Figma frames above it grow or shrink by the same amount
-      for (let a = branch.parentElement; a && a !== page; a = a.parentElement) {
+      if (!phone) for (let a = branch.parentElement; a && a !== page; a = a.parentElement) {
         if (fixed(a)) { saved.push([a, a.style.cssText]); a.style.setProperty('height', (a.offsetHeight + delta) + 'px', 'important'); }
       }
       if (Math.abs(gap() - want) > 2) saved.forEach(([el, css]) => { el.style.cssText = css; });
@@ -839,11 +879,30 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         if (r.top < top - 0.5) { top = r.top; next = el; }
       }
       if (!next) continue;
-      const para = isText(next) && !isBox(next) && parseFloat(getComputedStyle(next).fontSize) <= 18 && !next.matches('[id^="sec-"], .cs-num');
+      const para = isText(next) && !isBox(next) && parseFloat(getComputedStyle(next).fontSize) <= 18 && !next.matches('[id^="sec-"], .cs-num, h3') && !/^0\d$/.test(next.textContent.trim());
       shift(branchOf(h, next), h, next, para ? H_BODY : H_VIS);
+      if (!para) continue;
+      // end of the body text > the picture, cards or list after it: the same gap in every section
+      const isBody = (el) => { const o = getComputedStyle(el); return !isBox(el) && o.display !== 'inline' && Math.abs(parseFloat(o.fontSize) - 16) < 0.6 && parseInt(o.fontWeight) < 500 && o.color === 'rgb(74, 74, 74)' && !el.matches('.cs-num') && Math.abs(R(el).left - R(h).left) < 4 && R(el).width > R(h.parentElement).width * 0.6; };
+      let last = next;
+      for (const el of all) {
+        if (last.contains(el) || !(last.compareDocumentPosition(el) & 4)) continue;
+        if (el.matches('.cs-gap') || !(isText(el) || isBox(el))) continue;
+        if (!isBody(el)) break;
+        last = el;
+      }
+      if (!isBody(last)) continue;
+      let after = null, at = Infinity;
+      for (const el of all) {
+        if (last.contains(el) || !(last.compareDocumentPosition(el) & 4) || el.matches('.cs-gap')) continue;
+        if (!(isText(el) || isBox(el))) continue;
+        const r = R(el); if (r.height === 0 || r.top < R(last).bottom - 2) continue;
+        if (r.top < at - 0.5) { at = r.top; after = el; }
+      }
+      if (after && !after.matches('h2[id^="sec-"]')) shift(branchOf(last, after), last, after, CONTENT);
     }
     // sub-section titles (Brand elements, Award group overview...): 32px under body text, 56px under a visual, 16px above their content
-    const SUB_FIRST = H_VIS, SUB_NEXT = 56, SUB_BELOW = 16;
+    const SUB_FIRST = CONTENT, SUB_NEXT = phone ? 40 : 56, SUB_BELOW = 16;
     for (const sub of page.querySelectorAll('.cs-main .cs-sub')) {
       const all = [...page.querySelectorAll('.cs-main *')];
       let prev = null, pb = -Infinity;
@@ -877,13 +936,13 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
-    const OWN = '.cs-hero-media, .cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .al-stack, .jp-demo, .oc-row, .cs-paras, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
+    const OWN = '.cs-hero-media, .cs-proto, .cs-phone, .cs-mock, .cs-photos, .ca-grid, .ty-grid, .ty-card, .crit, .cs-learn, .cs-outcome, .hmw, .al-stack, .jp-demo, .oc-row, .cs-paras, .mk-co, .mk-pd, .cs-toc, .cs-anchor, .ill-grid, .mo-rows, .dz-trio, .dz-walk, .an-vid, .bm, .bm-trio, .tt-rows, .mt-rows, .ko-card, .ia6, .cl, .cl-head';
     let mobile = false, figs = [];
 
     const toMobile = () => {
       mobile = true;
       // the phone column has its own rhythm: drop the desktop spacing pass first
-      normed.forEach(([el, css]) => { el.style.cssText = css; });
+      normed.splice(0).forEach(([el, css]) => { el.style.cssText = css; });
       page.style.transform = ''; page.style.margin = ''; fit.style.height = '';
       const root = page.querySelector('.cs-main');
       const all = [...root.querySelectorAll('*')].filter((el) => !el.closest(OWN));
@@ -903,6 +962,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         if (el.offsetWidth >= 120 && el.offsetHeight >= 40 && !el.textContent.trim() &&
             (el.matches('img, svg, video') || el.querySelector('img, svg, video, .slotimg'))) set.add(el);
       }
+      root.querySelectorAll('[data-cs-figure]').forEach((el) => set.add(el));
       figs = [...set].filter((f) => ![...set].some((g) => g !== f && g.contains(f)))
         .map((el) => ({ el, w: el.offsetWidth, h: el.offsetHeight }));
       // rows and grids, judged by their desktop layout
@@ -979,8 +1039,10 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
         if (pl > 32 && el.offsetWidth > 600) { el.style.setProperty('padding-left', '22px', 'important'); el.style.setProperty('padding-right', '22px', 'important'); }
       }
       fit.classList.add('cs-m');
-      scaleFigs();
+      phoneSpace();
     };
+    // phones get the same rhythm with smaller steps
+    const phoneSpace = () => { normed.splice(0).forEach(([el, css]) => { el.style.cssText = css; }); scaleFigs(); spacingPass(true); };
     const scaleFigs = () => {
       for (const f of figs) {
         f.el.style.transform = ''; f.el.style.marginRight = ''; f.el.style.marginBottom = '';
@@ -1024,7 +1086,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     if (fit.clientWidth >= PHONE) start();
     window.addEventListener('resize', apply);
     // fonts and images change text heights after the first pass: measure the spacing again once they settle
-    const respace = () => { if (mobile) return; spacingPass(); apply(); laidOut(); };
+    const respace = () => { if (mobile) { phoneSpace(); return; } spacingPass(); apply(); laidOut(); };
     if (document.fonts) document.fonts.ready.then(() => { respace(); });
     window.addEventListener('load', () => setTimeout(respace, 150));
     new ResizeObserver(() => { if (!mobile) apply(); }).observe(page);
