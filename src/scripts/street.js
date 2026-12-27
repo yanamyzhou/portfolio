@@ -2,7 +2,7 @@
  * My little street: one painted building per project, and a small bus that drives to the one you point at.
  * Everything is laid out once at a fixed size (wide or narrow), then scaled to the column.
  */
-import { room, fetchRoom } from './inside.js';
+import { room, fetchRoom, roomReady } from './inside.js';
 const still = () => window.isStill();
 const el = (h) => {
   const t = document.createElement('template');
@@ -103,7 +103,9 @@ export function street(root, PJ) {
   };
   const enter = (i, calm, wait) => {
     clearTimeout(intent);
-    if (inside !== i) leave();
+    seen();
+    unpeek();
+    if (inside >= 0) leave(inside === i);
     over = i;
     root.classList.add('is-visited'); // the bus can't slide under the pointer and steal it
     const got = fetchRoom(PJ[i][1]);
@@ -114,6 +116,31 @@ export function street(root, PJ) {
       if (cur === i && !dragging) go(i);
       rooms[i].open(calm || still());
     }, wait);
+  };
+  /* once per visitor: the windows light up along the street, one front wall washes away for a moment, and it closes again.
+     Only where hovering works, only while nobody is touching the street, and never for people who ask for less motion. */
+  const PEEK = 2;
+  let peeking = [];
+  const unpeek = () => {
+    peeking.forEach(clearTimeout);
+    peeking = [];
+    box.querySelectorAll('.hs-wink').forEach((b) => b.classList.remove('hs-wink'));
+  };
+  const seen = () => {
+    try { localStorage.setItem('peeked', '1'); } catch { /* private window: it may show again next time */ }
+  };
+  const peek = async () => {
+    try { if (localStorage.getItem('peeked')) return; } catch { return; }
+    if (still() || !matchMedia('(hover: hover) and (pointer: fine)').matches || !(await fetchRoom(PJ[PEEK][1])) || over >= 0) return;
+    const go = () => {
+      if (over >= 0 || !on || document.hidden) return;
+      const B = [...box.querySelectorAll('.hs-b')], at = (ms, f) => peeking.push(setTimeout(f, ms));
+      seen();
+      B.forEach((b, i) => { at(i * 170, () => b.classList.add('hs-wink')); i !== PEEK && at(i * 170 + 520, () => b.classList.remove('hs-wink')); });
+      at(980, () => { rooms[PEEK] ||= room(PJ[PEEK][1], B[PEEK].querySelector('.hs-bd'), L.k); inside = PEEK; rooms[PEEK].open(false, true); });
+      at(2700, () => { leave(); B[PEEK].classList.remove('hs-wink'); });
+    };
+    peeking.push(setTimeout(go, 1600));
   };
   const out = (now) => {
     over = -1;
@@ -319,7 +346,7 @@ export function street(root, PJ) {
   const o = new IntersectionObserver(
     (e) => {
       on = e[0].isIntersecting;
-      if (!on) out(true);
+      if (!on) (unpeek(), out(true));
       if (on) {
         if (still()) go(cur < 0 ? 0 : cur);
         else next();
@@ -349,14 +376,18 @@ export function street(root, PJ) {
   /* a new theme repaints the rooms. If one is open, it closes and comes back finished once the new picture is here */
   addEventListener('themechange', () => {
     const i = over;
-    out(true);
-    if (i >= 0) enter(i, true, 0);
+    unpeek();
+    /* the switch waits for the open room's new picture, so it can stay open. Otherwise it closes until it's ready */
+    if (i < 0 || !roomReady(PJ[i][1])) {
+      out(true);
+      if (i >= 0) enter(i, true, 0);
+    }
     warm();
   });
   /* the rooms wait until the page itself is done, and only for people with a pointer that can hover */
   const warm = () => {
     if (!matchMedia('(any-hover: hover)').matches) return;
-    const run = () => PJ.forEach((p) => fetchRoom(p[1]));
+    const run = () => (PJ.forEach((p) => fetchRoom(p[1])), peek());
     'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 600);
   };
   document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });

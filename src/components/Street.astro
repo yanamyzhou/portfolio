@@ -32,11 +32,13 @@ const stops = projects.filter((p) => !p.hidden && p.slug in building).map((p) =>
   .hs-bd{position:absolute;inset:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 80%}
   .hs-b.on .hs-bd{transform:scale(1.035)}
   .hs-lit{opacity:0;transition:opacity .35s}
-  .hs-b.on .hs-lit{opacity:1}
+  .hs-b.on .hs-lit,.hs-b.hs-wink .hs-lit{opacity:1}
   .hs-b b{position:absolute;text-align:center;font-weight:500;font-size:calc(14px*var(--z,1));line-height:1.3;color:var(--text-muted);transition:color .2s;white-space:nowrap;display:flex;justify-content:center}
   .hs-b q{quotes:none;border-bottom:1px solid transparent;transition:border-color .2s}
   .hs-b.on b{color:var(--accent)}
   .hs-b:hover q{border-color:#DDA9BF}
+  /* over the street the pointer dot gets small, so it never covers a face */
+  html:has(.hs:hover) .cursor .cursor__dot{transform:scale(.58);opacity:.8;transition:transform .2s ease,opacity .2s ease}
   /* inside: the front wall washes away */
   .hs-in-wash{position:absolute;inset:0;display:none;pointer-events:none;-webkit-mask:url(/images/inside/wash.webp) 0 100%/100% 260% no-repeat;mask:url(/images/inside/wash.webp) 0 100%/100% 260% no-repeat}
   .hs-in-wash.is-open{display:block}
