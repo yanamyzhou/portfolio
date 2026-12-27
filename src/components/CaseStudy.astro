@@ -428,7 +428,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .ia6-setup { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .ia6-pill { background: #eef6f1; border: 1px solid #cfe2d6; border-radius: 999px; padding: 11px 30px; font-size: 15px; line-height: 22px; font-weight: 600; color: #141412; }
   .ia6-sub { font-size: 12px; line-height: 16px; color: #767670; }
-  .ia6-sub2 { font-size: 11px; line-height: 14px; color: #75756e; }
+  .ia6-sub2 { font-size: 12px; line-height: 14px; color: #75756e; }
   .ia6-lines { display: block; width: 100%; height: 44px; margin-top: 14px; }
   .ia6-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .ia6-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; box-shadow: 0 1px 2px #0000000a; padding: 22px 22px 24px; min-width: 0; }
@@ -505,15 +505,19 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .mk-final { height: auto; }
   .mk-ft { width: 100%; max-width: 440px; }
   .cs-m .cs-main .mk-final .cs-phone { --pw: min(270px, 74vw) !important; }
-  /* nothing written on the page goes below 11px (labels inside product mockups keep their own size) */
-  .cs-page [class*="text-[9px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 11px !important; }
-  .cs-page [class*="text-[9.5px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 11px !important; }
+  /* nothing written on the page goes below 12px, which is 11px once a wide layout is scaled to fit a laptop (labels inside product mockups keep their own size) */
+  .cs-page [class*="text-[9px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 12px !important; }
+  .cs-page [class*="text-[9.5px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 12px !important; }
   .cs-page [class*="text-[10.5px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 12px !important; }
   /* on phones the workflow diagram shrinks to fit, so its words start bigger */
   .cs-m.cs-m.cs-m.cs-m.cs-m .jp-flow-d p:not([class*="translate-x"]) { font-size: 14.5px !important; }
+  .cs-m.cs-m.cs-m.cs-m.cs-m .jp-flow-d p[class*="translate-x"] { font-size: 14.5px !important; letter-spacing: 0 !important; text-transform: none !important; }
   .cs-m .cl-legend span { font-size: 13px !important; }
-  .cs-page.cs-page [class*="text-[10px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 11px !important; }
+  .cs-page [class*="text-[11px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *):not([class*="translate-x"]) { font-size: 12px !important; }
+  .cs-page [class*="label-fontSize,10px"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 12px !important; }
+  .cs-page.cs-page [class*="text-[10px]"]:not(.cs-mock *):not(.cs-phone *):not(.bm *) { font-size: 12px !important; }
   .cs-page [class*="text-[#9ca3af]"]:is(p, span):not(.cs-mock *):not(.cs-phone *):not(.bm *) { color: #5f6877 !important; }
+  .cs-page :is(img, a, button, [tabindex]) { scroll-margin-top: 110px; } /* a focused piece never lands under the menu */
   .cs-page :is(.cl-scroll, .cl-scroll2, [role="region"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* before and after: the same card and switch as CLARIS */
   .tt-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -605,10 +609,10 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   /* Designathon typography options (font samples exported from Figma as vectors) */
   .ty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--card-gap); width: 100%; }
   .ty-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px 18px 18px; background: #fff; font-family: var(--font-sans); box-sizing: border-box; }
-  .ty-opt { font-size: 11px; line-height: 16px; color: #6e737d; }
+  .ty-opt { font-size: 12px; line-height: 16px; color: #6e737d; }
   .ty-name { margin-top: 10px; font-size: 13px; line-height: 20px; font-weight: 600; color: #1a1a1a; }
   .ty-sample { display: block; height: auto; max-width: 100%; margin: 16px 0 18px; }
-  .ty-cap { align-self: stretch; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 11px; line-height: 16px; color: #6e737d; }
+  .ty-cap { align-self: stretch; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 12px; line-height: 16px; color: #6e737d; }
   .ty-win { width: 100%; margin-top: -4px; padding: 22px 24px 20px; }
   .opt-win { margin-top: -4px; }
   .opt-win .pal-row > div > span { text-align: center; }
@@ -618,7 +622,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .ty-aa { display: flex; align-items: flex-end; gap: 60px; margin-top: 12px; }
   .ty-aa div { display: flex; flex-direction: column; gap: 6px; }
   .ty-aa b { color: #141420; line-height: 1; }
-  .ty-aa small { font-size: 11px; color: #6e737d; }
+  .ty-aa small { font-size: 12px; color: #6e737d; }
   .ty-check { position: absolute; top: 0; right: 0; line-height: 0; }
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 

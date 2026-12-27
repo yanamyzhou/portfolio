@@ -4,7 +4,7 @@
  * into the case studies. The hue is always kept, so each project keeps its own accent.
  */
 export const NIGHT = {
-  bg: '#211D29', surface: '#302A39', raised: '#3D3548', line: '#50465C', wire: '#8E8199',
+  bg: '#211D29', surface: '#302A39', raised: '#3D3548', line: '#50465C', wire: '#A396AE',
   ivory: '#F5EDE7', soft: '#E2D9E0', muted: '#C4B9CC', faint: '#B0A5BC',
 };
 /** Good, bad and neutral marks: each one is 3:1 or more against the page, against a card, and against the white symbol inside it */
@@ -99,6 +99,7 @@ export function nightInk(value, kind) {
   const p = parse(value); if (!p) return value;
   const [L, C] = toLch(p);
   if (STATUS[value.toUpperCase()]) return STATUS[value.toUpperCase()];
+  if (kind === 'stroke' && value.toUpperCase() === '#5F6675') return NIGHT.wire; // connecting lines
   if (kind === 'stroke') return L > 0.97 ? value : night(value, L > 0.6 ? 'wire' : 'text'); // white strokes are the symbol inside a badge
   if (C > 0.1 && L > 0.7) return value; // gold stars stay gold
   if (L > 0.9 && C < 0.05) return value; // white glyphs on colored badges
