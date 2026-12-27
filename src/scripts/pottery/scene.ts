@@ -167,6 +167,11 @@ export class Stage {
     this.scene.add(this.floor, this.contact, this.foot);
     this.ground(-0.5);
   }
+  /** on a dark page a shadow has to be darker than the page, or it glows */
+  night(on: boolean) {
+    (this.floor.material as ShadowMaterial).color.set(on ? '#0B070E' : '#5A2F45');
+    for (const m of [this.contact, this.foot]) (m.material as MeshBasicMaterial).color.set(on ? '#1C1820' : '#fff');
+  }
   ground(y: number) { this.floor.position.y = y; this.contact.position.y = y + 0.004; }
   gallery(on: boolean, foot = 0.6) {
     this.wheel.visible = !on; this.pedestal.visible = on;
@@ -193,8 +198,9 @@ export class Stage {
 
   /** A clean picture of the piece, with nothing from the page in it */
   photo(name: string, view: View): HTMLCanvasElement {
-    const W = 2400, H = 3000, r = this.renderer, dpr = r.getPixelRatio(), was = this.view, hover = this.u.uHoverA.value;
-    this.u.uHoverA.value = 0; this.view = view; r.setPixelRatio(1); r.setSize(W, H, false); this.aim(W, H, 0); this.render();
+    const W = 2400, H = 3000, r = this.renderer, dpr = r.getPixelRatio(), was = this.view, hover = this.u.uHoverA.value, dark = document.documentElement.dataset.theme === 'dark';
+    this.night(false); // the saved card always has a light backdrop
+    this.u.uHoverA.value = 0; this.view = view; r.setPixelRatio(1); r.setSize(W, H, false); this.aim(W, H, 0); this.render(); this.night(dark);
     const out = document.createElement('canvas'); out.width = W; out.height = H;
     const g = out.getContext('2d')!, wall = g.createLinearGradient(0, 0, 0, H);
     wall.addColorStop(0, '#FBF9F7'); wall.addColorStop(0.62, '#F7F1EE'); wall.addColorStop(1, '#F1E7E4'); g.fillStyle = wall; g.fillRect(0, 0, W, H);

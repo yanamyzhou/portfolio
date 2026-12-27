@@ -3,7 +3,7 @@
    ============================================================ */
 :root {
   /* Font: swap this one line to change the whole site's typeface */
-  --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree', 'Figtree Stand-in', system-ui, -apple-system, sans-serif;
   /* Michelle-style spacing: open body text, headlines at normal spacing */
   --tracking-body: 0.01em;
   --tracking-display: 0;
@@ -13,17 +13,34 @@
   --footer-bg: #EFE3E8;        /* soft mulberry-tinted pearl */
   --text-strong: #1A1A1A;      /* name, card titles, footer headings */
   --text-body: #4A4A4A;        /* case study body */
-  --text-muted: #6B7280;       /* card one-liners, footer text, logo */
+  --text-muted: #636A78;       /* card one-liners, footer text, logo */
   --text-soft: #606673;        /* nav links, hero intro (per Figma note) */
   --accent: #733559;           /* mulberry: active nav, cursor dot */
   /* soft rose family for the hero and About headline (gradient runs mulberry to rose) */
-  --rose-ink: #B17C97;         /* hero sentence */
-  --rose-text: #846979;        /* quiet lines under or beside headlines */
+  --rose-ink: #A9728F;         /* hero sentence */
+  --rose-text: #7C6272;        /* quiet lines under or beside headlines */
   --rose-glyph: #C9A3B6;       /* bows, bunny, little glyphs */
   --rose-line: #E9D9DF;        /* hairline dividers */
-  --rose-gradient: linear-gradient(100deg, #733559 0%, #9C6A86 45%, #B07C97 100%);
+  --rose-gradient: linear-gradient(100deg, #733559 0%, #9C6A86 45%, #A9728F 100%);
   --line: #E5E7EB;
   --pearl: rgba(255, 255, 255, 0.78);
+
+  /* Roles. Components use these, and night only swaps the values. */
+  --nav-bg: rgba(250, 249, 248, 0.96);  /* under the menu once you scroll */
+  --surface: #FFFFFF;
+  --edge: #E5E7EB;             /* quiet card edges */
+  --edge-control: #868C98;     /* edges you need to see: inputs, selected tabs */
+  --link: #733559;
+  --link-line: #A47B90;
+  --link-hover: #5F2A49;
+  --focus: #733559;
+  --selected-bg: #F3F4F6;
+  --selected-text: #141412;
+  --selected-edge: #868C98;
+  --disabled: #8B7F88;
+  --error: #A8325A;
+  --success: #16A34A;
+  --danger: #EF4444;
 
   /* Project card gradients (top color fades to porcelain) */
   --card-claris: #B5D8F2;
@@ -95,4 +112,49 @@
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   Night. The same town after dark: only the values change, never the layout.
+   Colors written directly in the case studies are turned at build time (src/theme).
+   ============================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* surfaces */
+  --bg: #211D29;
+  --surface: #302A39;
+  --raised: #3D3548;
+  --footer-bg: #2B2433;
+  --nav-bg: rgba(33, 29, 41, 0.96);
+  --pearl: rgba(61, 53, 72, 0.96);
+  /* words */
+  --text-strong: #F5EDE7;      /* titles, warm ivory */
+  --text-body: #E2D9E0;
+  --text-muted: #C4B9CC;       /* secondary */
+  --text-soft: #D0C6D6;        /* menu links, intros */
+  --text-index: #B0A5BC;       /* captions, 01 02 03 */
+  /* brand */
+  --accent: #D5A0B7;           /* dusty rose */
+  --rose-ink: #CDB4C8;
+  --rose-text: #C9B8C6;
+  --rose-glyph: #B499AF;
+  --rose-line: #463C50;
+  --rose-gradient: linear-gradient(100deg, #E3B4C8 0%, #CDA9C6 45%, #B8AAD9 100%);
+  --moon: #F3E6C8;
+  /* edges */
+  --line: #50465C;
+  --edge: #50465C;
+  --edge-control: #8E8199;
+  /* states */
+  --link: #E0B3C6;
+  --link-line: #A97F95;
+  --link-hover: #F0CBDA;
+  --focus: #F0CBDA;
+  --selected-bg: #D5A0B7;
+  --selected-text: #211D29;
+  --selected-edge: #D5A0B7;
+  --disabled: #8E8199;
+  --error: #F2A0B0;
+  --success: #3F9A60;
+  --danger: #DC5A5E;
 }

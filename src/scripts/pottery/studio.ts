@@ -36,6 +36,8 @@ export function pottery(root: HTMLElement) {
   let stage: Stage;
   let dpr = Math.min(devicePixelRatio || 1, 2);
   try { stage = new Stage(cv, clay, coat, dpr); } catch { root.classList.add('is-off'); $('.pot__none').hidden = false; return; }
+  stage.night(document.documentElement.dataset.theme === 'dark');
+  addEventListener('themechange', (e) => { stage.night((e as CustomEvent).detail === 'dark'); stage.render(); });
 
   let step: Step = 'idle', mode: Mode = 'dip', glaze: Glaze | null = null, finish = 0.5;
   let speed = calm ? 0.15 : 0.4, vel = calm ? 0 : 0.5, turn = 0, brush = 0.1, touched = false, busy = false;
@@ -86,10 +88,12 @@ export function pottery(root: HTMLElement) {
     all('.pot__steps li').forEach((l) => (l.dataset.step === s ? l.setAttribute('aria-current', 'step') : l.removeAttribute('aria-current')));
     cv.setAttribute('aria-label', { idle: 'Clay on a pottery wheel', sculpt: 'Your clay on the wheel. Use the sliders button to shape it with a keyboard.', glaze: 'Your vase, ready to glaze', fire: 'Your vase in the kiln', reveal: 'Your finished vase on a stone pedestal' }[s]);
     want.wet = s === 'idle' || s === 'sculpt' ? 1 : 0; want.hover = 0; cur.classList.remove('on');
+    if (s !== 'idle') $('[data-say]').textContent = { sculpt: 'Step 1 of 4, sculpt.', glaze: 'Step 2 of 4, glaze.', fire: 'Step 3 of 4. Your vase is in the kiln.', reveal: 'Step 4 of 4. Your vase is finished.' }[s];
     if (s === 'sculpt') hint(HINTS.sculpt); else if (s === 'glaze') hint(HINTS[mode]); else hideHint();
     sync();
   }
-  const focus = (sel: string) => { const el = $(sel); setTimeout(() => el.focus({ preventScroll: true }), 420); };
+  // the next step's controls fade in, and nothing can hold focus until they are visible, so try until it sticks
+  const focus = (sel: string, tries = 16) => { const el = $(sel); setTimeout(() => { el.focus({ preventScroll: true }); if (document.activeElement !== el && tries) focus(sel, tries - 1); }, tries === 16 ? 420 : 80); };
   const inView = () => setTimeout(() => {
     const r = root.getBoundingClientRect(), nav = document.querySelector('[data-nav]')?.getBoundingClientRect().height ?? 80;
     scrollTo({ top: scrollY + r.top - nav + 6, behavior: calm ? 'auto' : 'smooth' });
@@ -105,6 +109,7 @@ export function pottery(root: HTMLElement) {
   function kiln() {
     coat.finish(); room.style.minHeight = `${room.offsetHeight}px`; go('fire'); inView();
     if (calm) { want.fired = stage.u.uFired.value = 1; stage.gallery(true, clay.mean(0)); room.style.minHeight = ''; go('reveal'); stage.view = framing(); stage.shift = want.shift; focus('[data-do="save"]'); return; }
+    root.tabIndex = -1; root.style.outline = 'none'; root.focus({ preventScroll: true }); // the button that was pressed is gone, so keep the place
     fire = 0;
   }
   function firing(dt: number) {
@@ -250,7 +255,8 @@ export function pottery(root: HTMLElement) {
     // if a device can't keep up, soften the picture before the motion suffers
     if (gap < 0.5) { seen++; slow += gap; if (seen === 45) { if (slow / seen > 0.026 && dpr > 1) { dpr = Math.max(1, dpr * 0.75); stage.renderer.setPixelRatio(dpr); fit(); } seen = 0; slow = 0; } }
 
-    const goal = step === 'idle' ? (calm ? 0 : 0.5) : step === 'sculpt' ? speed * 5.5 : step === 'glaze' ? (ring ? 5.5 : mode === 'dip' && !calm ? 0.45 : 0) : step === 'fire' ? 0.5 : calm ? 0 : 0.22;
+    const resting = (window as any).isStill(); // the menu's pause button also stops the wheel turning on its own
+    const goal = step === 'idle' ? (resting ? 0 : 0.5) : step === 'sculpt' ? speed * 5.5 : step === 'glaze' ? (ring ? 5.5 : mode === 'dip' && !resting ? 0.45 : 0) : step === 'fire' ? 0.5 : resting ? 0 : 0.22;
     if (!spinning) { vel = near(vel, goal, dt, ring ? 5 : 1.8); turn += vel * dt; }
     stage.pot.rotation.y = turn; stage.wheel.getObjectByName('spin')!.rotation.y = turn;
 

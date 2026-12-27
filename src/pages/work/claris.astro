@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PasswordGate from '../../components/PasswordGate.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
 
 const toc = [
@@ -16,11 +15,12 @@ const toc = [
   ['Reflection', 'REFLECTION'],
 ];
 ---
+{/* Private. middleware.js at the root of the project checks the password on the server before this page is ever sent. */}
 <Base
   current="work"
+  noindex
   title="CLARIS · Amy Zhou"
   description="Designing a 0-to-1 platform to modernize complex lending workflows."
 >
-  <PasswordGate name="CLARIS" hash="c2cd7e0abe1c5cea21a361042b779f565409dcd98e562e5bb5720c5e4d607ea7" />
   <CaseStudy slug="claris" toc={toc} />
 </Base>

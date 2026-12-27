@@ -2,7 +2,7 @@
  * My little street: one painted building per project, and a small bus that drives to the one you point at.
  * Everything is laid out once at a fixed size (wide or narrow), then scaled to the column.
  */
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = () => window.isStill();
 const el = (h) => {
   const t = document.createElement('template');
   t.innerHTML = h.trim();
@@ -155,7 +155,7 @@ export function street(root, PJ) {
     clearTimeout(tour);
     tour = setTimeout(
       () => {
-        if (on && !held && !dragging) {
+        if (on && !held && !dragging && !still()) {
           go((cur + 1) % 4);
           next();
         }
@@ -164,7 +164,7 @@ export function street(root, PJ) {
     );
   };
   const kick = () => {
-    if (still) {
+    if (still()) {
       x = tx;
       pose();
       return;
@@ -207,6 +207,11 @@ export function street(root, PJ) {
     box.innerHTML = '';
     sc.size(L);
     const R = L.b;
+    /* after dark only: a small moon and a few stars between the rooftops (hidden by day in night.css) */
+    const sky = L === big
+      ? { m: [772, 6, 46], s: [[222, 22, 3], [246, 74, 2], [484, 30, 2.4], [506, 92, 1.8], [748, 92, 2], [812, 72, 1.8], [842, 18, 2.6], [1052, 34, 2.6], [1066, 86, 1.8], [10, 18, 2.2], [206, 118, 1.6], [470, 128, 1.6]] }
+      : { m: [402, 4, 27], s: [[124, 14, 2], [140, 48, 1.5], [262, 16, 1.7], [274, 56, 1.4], [394, 50, 1.5], [540, 22, 1.8], [552, 58, 1.4]] };
+    box.append(el(`<div class="hs-night" aria-hidden="true"><i class="hs-moon" style="left:${sky.m[0]}px;top:${sky.m[1]}px;width:${sky.m[2]}px;height:${sky.m[2]}px"></i>${sky.s.map(([sx, sy, r], j) => `<i class="hs-star" style="left:${sx - r}px;top:${sy - r}px;width:${2 * r}px;height:${2 * r}px;--d:${-j * 0.9}s"></i>`).join('')}</div>`));
     for (const [k, cx, y] of L.cl) {
       const e = sprite('town', 5, 4, k, cx, 0);
       e.style.top = y + 'px';
@@ -278,7 +283,7 @@ export function street(root, PJ) {
   Promise.all(
     ['town', L === big ? 'street' : 'street-s'].map((n) => {
       const i = new Image();
-      i.src = `/images/play/${n}.webp`;
+      i.src = (window.nightArt || String)(`/images/play/${n}.webp`);
       return i.decode().catch(() => {});
     }),
   ).then(() => root.classList.remove('hs-wait'));
@@ -286,7 +291,7 @@ export function street(root, PJ) {
     (e) => {
       on = e[0].isIntersecting;
       if (on) {
-        if (still) go(0);
+        if (still()) go(cur < 0 ? 0 : cur);
         else next();
         kick();
       }
@@ -309,4 +314,8 @@ export function street(root, PJ) {
     } else sc.size(L);
   };
   addEventListener('resize', rs);
+  addEventListener('motionchange', () => {
+    if (still()) clearTimeout(tour);
+    else if (on) next();
+  });
 }

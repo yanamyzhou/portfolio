@@ -46,7 +46,7 @@ const experience = [
     </div>
     <ul class="polaroids">
       {polaroids.map((p, i) => (
-        <li class="polaroid reveal" tabindex="0" style={`--r: ${p.tilt}; transition-delay: ${i * 25}ms;`}>
+        <li class="polaroid reveal" style={`--r: ${p.tilt}; transition-delay: ${i * 25}ms;`}>
           <img src={p.src} alt={p.alt} loading="lazy" decoding="async" style={`object-position: ${p.pos};`} />
           <p>{p.label}</p>
         </li>
@@ -58,14 +58,14 @@ const experience = [
   <section class="container details" aria-label="Experience and currently">
     <div class="block block--exp reveal">
       <h2 class="section-title">Experience</h2>
-      <div class="exp">
+      <ul class="exp">
         {experience.map((e) => (
-          <div class="exp__row">
+          <li class="exp__row">
             <span class="exp__role">{e.role} <span class="exp__org">– {e.org}</span></span>
             <span class="exp__when">{e.when}</span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
 
     <div class="block reveal">
@@ -106,7 +106,7 @@ const experience = [
     top: -0.1em;
     color: var(--rose-glyph);
   }
-  .intro__body { display: flex; flex-direction: column; gap: var(--s-16); color: #836A79; font-size: var(--type-lead); line-height: var(--lh-body); }
+  .intro__body { display: flex; flex-direction: column; gap: var(--s-16); color: var(--rose-text); font-size: var(--type-lead); line-height: var(--lh-body); }
 
   /* ---------- Shared section heading ---------- */
   .section-head { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; }
@@ -159,6 +159,7 @@ const experience = [
   .block { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; display: flex; flex-direction: column; gap: var(--s-40); }
   /* Experience */
   .block--exp { display: grid; grid-template-columns: 320px 1fr; gap: var(--s-40) 48px; align-items: start; }
+  .exp { list-style: none; margin: 0; padding: 0; }
   .exp__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rose-line); line-height: 1.4; }
   .exp__row:first-child { padding-top: 8px; }
   .exp__role { font-size: var(--type-lead); color: #2F2529; }

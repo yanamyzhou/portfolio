@@ -1,5 +1,9 @@
 @import './tokens.css';
 
+
+/* While Figtree is on its way, the device's own Arial stands in, stretched to Figtree's exact measurements, so lines don't rewrap when it lands */
+@font-face { font-family: 'Figtree Stand-in'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 98.63%; ascent-override: 96.3%; descent-override: 25.3%; line-gap-override: 0%; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -66,7 +70,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -192,6 +196,7 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- Touch screens: every link and button is easy to hit. Mouse and trackpad layouts are unchanged. ---------- */
 @media (pointer: coarse) {
   .nav__link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; margin-inline: -8px; }
+  .nav__link.is-current::after { left: 8px !important; right: 8px !important; bottom: 7px !important; }
   .nav__logo { min-height: 44px; }
   .footer ul a { display: inline-flex; align-items: center; min-height: 40px; }
   .footer ul { gap: 0 !important; }
@@ -202,4 +207,21 @@ h1, h2, h3, p { margin: 0; }
   .cl-tgb.cl-tgb { min-height: 40px; }
   .clv button { position: relative; }
   .clv button::before { content: ""; position: absolute; inset: -9px; }
+}
+
+/* The menu's pause button: everything that moves on its own stops where it is */
+:is(html.is-still, #_) *, :is(html.is-still, #_) *::before, :is(html.is-still, #_) *::after { /* #_ only adds weight, so this wins over every animation */
+  animation-play-state: paused !important; }
+
+/* Windows high contrast: keep the pieces that are drawn with background colors */
+@media (forced-colors: active) {
+  html.has-cursor, html.has-cursor * { cursor: auto !important; }
+  .cursor { display: none !important; }
+  .nav__mark { forced-color-adjust: none; background: CanvasText !important; }
+  .nav__link.is-current::after { background: Highlight !important; }
+  .cl-tgb[aria-pressed="true"], .pot__seg button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .pot__sw button { forced-color-adjust: none; }
+  .pot__rng input { -webkit-appearance: auto !important; appearance: auto !important; }
+  .cs-toc a.is-active::before { background: Highlight !important; }
+  .cl-root [style*="rotate(45deg)"], .cl-root [style*="solid transparent"], .cl-nb, .spr, .card__media, .hs-road { forced-color-adjust: none; }
 }

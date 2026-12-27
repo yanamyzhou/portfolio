@@ -25,7 +25,7 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
 ---
 <div class="me-photo reveal">
   <div class="me-flip">
-    <button class="me-face me-front" type="button" aria-label="Flip me: turn the photo over">
+    <button class="me-face me-front" type="button" aria-label="Flip me: turn the photo over to paint a picture">
       <img class="p" src="/images/about/portrait.jpg" alt="Portrait of Amy" width="952" height="1190" draggable="false" />
       <span class="me-cap">Flip me</span>
     </button>
@@ -81,7 +81,7 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
   .me-flip.on,.me-flip.on:hover{transform:rotateY(180deg) scale(1.16)}
   .me-face{box-sizing:border-box;background:#fff;border:1px solid #EEE4E8;border-radius:5px;box-shadow:0 12px 28px rgba(120,60,90,.15);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px 12px 0}
   .me-face img.p{display:block;width:100%;aspect-ratio:476/595;object-fit:cover;border-radius:2px}
-  .me-cap{height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8A6D7D}
+  .me-cap{height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#735C68}
   .me-back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(180deg,#FDF0F4,#FFFBF6);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:30px 24px 0}
   .me-front{appearance:none;font:inherit;color:inherit;display:block;width:100%;text-align:center;cursor:pointer}
   .me-front:focus-visible{outline:2px solid #733559;outline-offset:3px}

@@ -29,16 +29,42 @@ const exts = ['webp', 'jpg', 'jpeg', 'png', 'svg'];
 const contain = /^(character|logo|icon|mascot)/i;
 const dev = import.meta.env.DEV;
 
+// What each picture shows, for people who can't see it. Pictures left out of this list are decoration.
+const describe = {
+  'image-forbes': "Forbes article titled Why Your Groceries Are Still So Expensive",
+  'image-tasting-table': "Tasting Table article titled Why Grocery Store Sale Prices Aren’t All That They Appear To Be",
+  'image-reddit': "Reddit post from a shopper frustrated by how hard it is to find quality Asian ingredients in the US",
+  'screenshot20240928-at43232-pm1': "Competitive analysis notes for Basket: features, search and interface",
+  'screenshot20240928-at43240-pm1': "Basket scored against the feature checklist",
+  'screenshot20240928-at43304-pm1': "Competitive analysis notes and feature checklist for Grocery Pal",
+  'screenshot20240928-at43049-pm1': "Competitive analysis notes and feature checklist for Bring!",
+  'competitive-analysis': "Affinity map of interview quotes in five groups: multiple store visits and ethnic products, saving money, disorganized grocery lists, deals and cost-effective shopping, and what people buy at ethnic stores",
+  'browser-frame-screenshot-9': "Exploration 01 moodboard: space, infinity, wonder",
+  'browser-frame-screenshot-10': "Exploration 02 moodboard: butterflies, guidance, transformation",
+  'browser-frame-screenshot-11': "Final direction moodboard: whales, clouds and a doorway in the sky",
+  'option-1-moodboard': "Option 1 palette on a cloud scene",
+  'option-2-moodboard': "Option 2 palette on a cloud scene",
+  'option-3-moodboard': "Option 3 palette on a cloud scene",
+  'image-sky-horizon-selected-palette-15': "Option 4, the chosen palette, on a cloud scene",
+  'image-character-sketches-16': "Early character sketches: four animals glowing on a dark blue background",
+  'website-screenshot-17': "Final character designs: fox, bunny, lion, bird and turtle",
+};
+
 html = html.replace(/<span class="slotimg">([^<]*)<\/span>/g, (_, label) => {
   const name = slugify(label);
   const ext = exts.find((e) => fs.existsSync(path.join(dir, `${name}.${e}`)));
   if (ext) {
     const fit = contain.test(label.trim()) ? 'contain' : 'cover';
     const pos = /^screenshot \(1\)$/i.test(label.trim()) ? 'top' : 'center';
-    return `<img src="/images/work/${slug}/${name}.${ext}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};object-position:${pos};border-radius:inherit;display:block;max-width:none">`;
+    return `<img src="/images/work/${slug}/${name}.${ext}" alt="${describe[name] ?? ''}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${fit};object-position:${pos};border-radius:inherit;display:block;max-width:none">`;
   }
   // placeholder: label only shows while developing, so the live site never shows file names
   return `<span class="slotimg" data-slot="${name}">${dev ? label : ''}</span>`;
+});
+
+html = html.replace(/<img\b[^>]*>/g, (tag) => {
+  const name = /([\w-]+)\.(?:webp|png|jpe?g)/.exec(tag)?.[1];
+  return describe[name] ? tag.replace(/\salt=""/, ` alt="${describe[name]}"`) : tag;
 });
 
 // Sticky section tabs: tag the matching eyebrow (or the very top) with an id
@@ -100,16 +126,16 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
 ---
 <div class="cs-fit" data-cs-fit style={`background:${background}`}>
     {tocItems.length > 0 && (
-      <aside class="cs-toc" aria-label="On this page">
+      <nav class="cs-toc" aria-label="On this page">
         <div class="cs-toc-inner">
-          <p class="cs-back"><a href="/" class="cs-back-link">&larr; Work</a><span class="cs-back-sep">/</span><span class="cs-back-name">{projectTitle}</span></p>
+          <p class="cs-back"><a href="/" class="cs-back-link">&larr; Work</a><span class="cs-back-sep" aria-hidden="true">/</span><span class="cs-back-name">{projectTitle}</span></p>
           <ol>
             {tocItems.map((t) => (
               <li><a href={`#${t.id}`} data-toc={t.id}>{t.label}</a></li>
             ))}
           </ol>
         </div>
-      </aside>
+      </nav>
     )}
   <p class="cs-back-top"><a href="/">&larr; Work</a></p>
   <div class="jp cs-page" data-cs-page style={`background:${background}`}>
@@ -159,7 +185,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   html { scroll-behavior: auto; }
   .bg-clouds { display: none !important; }
   .nav { background: rgba(255, 255, 255, 0) !important; }
-  .nav.is-scrolled { background: rgba(255, 255, 255, 0.62) !important; }
+  .nav.is-scrolled { background: rgba(255, 255, 255, 0.96) !important; }
   /* headings are for structure only: they take their looks from the design, not from the browser */
   :where(.cs-main) :where(h1, h2, h3) { font-size: inherit; font-weight: inherit; margin: 0; }
   .slotimg {
@@ -260,15 +286,15 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-toc-inner { position: absolute; inset: 0; padding-left: calc(34px * var(--k)); font-family: var(--font-sans); }
   .cs-back { position: absolute; left: calc(34px * var(--k)); top: 112px; margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: calc(14px * var(--k)); line-height: 1.3; white-space: nowrap; pointer-events: auto; max-width: calc(100% - 34px * var(--k) - 8px); }
   .cs-back-link, .cs-back-sep { flex: none; }
-  .cs-back-link { color: #6b6b76; text-decoration: none; transition: color .2s; }
+  .cs-back-link { color: var(--text-muted); text-decoration: none; transition: color .2s; }
   .cs-back-link:hover { color: var(--accent); }
   .cs-back-sep { color: #cfcfd6; }
-  .cs-back-name { color: #2f2529; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .cs-back-name { color: #2f2529; min-width: 0; white-space: normal; text-wrap: balance; } /* long names take a second line, never cut off */
   .cs-toc ol { position: absolute; left: calc(34px * var(--k)); right: 8px; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; pointer-events: auto; }
   .cs-toc li { margin: 0; }
-  .cs-toc a[data-toc] { position: relative; display: block; font-size: calc(14px * var(--k)); line-height: 1.75; color: #6b6b76; text-decoration: none; transition: color .2s; }
-  .cs-toc a[data-toc]:hover { color: #6b5560; }
-  .cs-toc a[data-toc].is-active { color: var(--accent); }
+  .cs-toc a[data-toc] { position: relative; display: block; font-size: calc(14px * var(--k)); line-height: 1.75; color: var(--text-muted); text-decoration: none; transition: color .2s; }
+  .cs-toc a[data-toc]:hover { color: var(--text-strong); }
+  .cs-toc a[data-toc].is-active { color: var(--accent); font-weight: 600; }
   .cs-toc a[data-toc].is-active::before { content: ''; position: absolute; left: -22px; top: .85em; width: 6px; height: 6px; margin-top: -3px; background: var(--accent); border-radius: 50%; }
   @media (max-width: 900px) { .cs-toc { display: none; } }
   html[data-cs-norail] .cs-toc { display: none; }
@@ -446,8 +472,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-m .cl-root .cl-legend i { width: 13px !important; height: 9px !important; border-radius: 3px !important; flex: none; }
   .cs-m .cl-root .cl-scroll { padding-top: 40px; margin-top: 28px !important; }
   .cl-tgb { font-family: inherit; font-size: 14px; line-height: 20px; padding: 6px 16px; border: 0; border-radius: 8px; cursor: pointer; background: transparent; color: #6b7280; font-weight: 400; }
-  .cl-tgb[aria-pressed="true"] { background: #f3f4f6; color: #141412; font-weight: 500; }
-  .cl-tgb:focus-visible { outline: 2px solid #00477B; outline-offset: 1px; }
+  .cl-tgb[aria-pressed="true"] { background: var(--selected-bg); color: var(--selected-text); font-weight: 500; box-shadow: inset 0 0 0 1px var(--selected-edge); }
+  .cl-tgb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .cl-fr[hidden] { display: none; }
   .ko-card { width: 912px; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 28px 28px 40px; border-radius: 20px; border: 1px solid #e9edf1; background: linear-gradient(110deg, #ffffff 0%, #f6f8fb 60%, #edf2f8 100%); }
   .ko-text { flex: 1 1 0; min-width: 0; max-width: 560px; }
@@ -787,7 +813,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       if (rail && nextEl) rail.classList.toggle('is-hidden', nextEl.getBoundingClientRect().top < window.innerHeight * 0.7);
       let cur = 0;
       anchors.forEach((el, i) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = i; });
-      links.forEach((a, i) => a.classList.toggle('is-active', i === cur));
+      links.forEach((a, i) => { a.classList.toggle('is-active', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -806,7 +832,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     const page = document.querySelector<HTMLElement>('[data-cs-page]');
     if (!mover || !eb || !back || !ol || !first || !page) return;
     const k = parseFloat(getComputedStyle(back).fontSize) / 14 || 1;
-    ol.style.top = back.getBoundingClientRect().bottom + 30 * k + 'px';
+    ol.style.top = back.getBoundingClientRect().top + 48.2 * k + 'px';
     ol.style.transform = 'none';
     mover.style.marginTop = '0px';
     const sc = page.getBoundingClientRect().width / 1440 || 1;
@@ -898,7 +924,9 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
       shift(branchOf(h, next), h, next, para ? H_BODY : H_VIS);
       if (!para) continue;
       // end of the body text > the picture, cards or list after it: the same gap in every section
-      const isBody = (el) => { const o = getComputedStyle(el); return !isBox(el) && o.display !== 'inline' && Math.abs(parseFloat(o.fontSize) - 16) < 0.6 && parseInt(o.fontWeight) < 500 && o.color === 'rgb(74, 74, 74)' && !el.matches('.cs-num') && Math.abs(R(el).left - R(h).left) < 4 && R(el).width > R(h.parentElement).width * 0.6; };
+      // body text is recognized by its color, day or night, straight from the token
+      const bodyInk = `rgb(${(getComputedStyle(document.documentElement).getPropertyValue('--text-body').trim().slice(1).match(/../g) || []).map((x) => parseInt(x, 16)).join(', ')})`;
+      const isBody = (el) => { const o = getComputedStyle(el); return !isBox(el) && o.display !== 'inline' && Math.abs(parseFloat(o.fontSize) - 16) < 0.6 && parseInt(o.fontWeight) < 500 && (o.color === 'rgb(74, 74, 74)' || o.color === bodyInk) && !el.matches('.cs-num') && Math.abs(R(el).left - R(h).left) < 4 && R(el).width > R(h.parentElement).width * 0.6; };
       let last = next;
       for (const el of all) {
         if (last.contains(el) || !(last.compareDocumentPosition(el) & 4)) continue;
@@ -947,7 +975,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   }
   };
   spacingPass();
-  { const eb = document.querySelector('.cs-main h2[id^="sec-"]'); const tone = { jpmorganchase: ['#865F42', '#F6F0EA'], markit: ['#0F3832', '#EAF3EE'], 'orange-county-designathon': ['#C23A73', '#FCEFF4'] }[location.pathname.split('/').filter(Boolean).pop()]; if (eb) document.querySelectorAll('.cs-stats').forEach((el) => { el.style.setProperty('--stat-color', tone ? tone[0] : getComputedStyle(eb).color); if (tone) el.style.setProperty('--stat-fill', tone[1]); }); }
+  { const eb = document.querySelector('.cs-main h2[id^="sec-"]'); const tone = { jpmorganchase: ['#865F42', '#F6F0EA'], markit: ['#0F3832', '#EAF3EE'], 'orange-county-designathon': ['#C23A73', '#FCEFF4'] }[location.pathname.split('/').filter(Boolean).pop()]; const slugNow = location.pathname.split('/').filter(Boolean).pop(); const dayInk = 'rgb(0, 71, 123)'; if (eb) document.querySelectorAll('.cs-stats').forEach((el) => { if (tone) { el.style.setProperty('--stat-color', `var(--stat-ink-${slugNow}, ${tone[0]})`); el.style.setProperty('--stat-fill', `var(--stat-bg-${slugNow}, ${tone[1]})`); } else el.style.setProperty('--stat-color', 'var(--stat-ink-claris, ' + dayInk + ')'); }); }
 
   if (fit && page) {
     const W = 1440, PHONE = 760;
@@ -1097,7 +1125,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     };
     const laidOut = () => window.dispatchEvent(new Event('cs:laidout'));
     const start = () => { apply(); laidOut(); };
-    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    // phones are laid out right away, everyone else once more when the pictures are in
+    if (document.readyState === 'complete' || fit.clientWidth < PHONE) start(); else window.addEventListener('load', start);
     if (fit.clientWidth >= PHONE) start();
     window.addEventListener('resize', apply);
     // fonts and images change text heights after the first pass: measure the spacing again once they settle
@@ -1113,6 +1142,55 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     set();
     new ResizeObserver(set).observe(p);
   });
+</script>
+
+<dialog class="cs-zoom" aria-label="Enlarged picture">
+  <form method="dialog"><button class="cs-zoom__x" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" /></svg></button></form>
+  <div class="cs-zoom__in" tabindex="0" role="group" aria-label="Picture, scroll to see all of it"><img alt="" /></div>
+</dialog>
+<style is:global>
+  /* small links and player buttons: at least 24px to aim at, without moving anything */
+  .cs-back a { padding-block: 5px !important; margin-block: -5px !important; }
+  .dz-live { position: relative; }
+  .dz-live::before { content: ''; position: absolute; inset: -6px 0; }
+  /* phones: wait for the phone layout instead of flashing the wide one. Shows by itself after 3 seconds if anything goes wrong */
+  @media (max-width: 759.9px) { html.js .cs-fit:not(.cs-m) { visibility: hidden; animation: csShow 0s linear 3s forwards; } }
+  @keyframes csShow { to { visibility: visible; } }
+  .clv-b { min-width: 32px; min-height: 32px; }
+  .cs-main img.is-zoom { cursor: zoom-in; }
+  .cs-main img.is-zoom:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 3px !important; }
+  .cs-zoom { box-sizing: border-box; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(24, 20, 30, .94); color: #F5EDE7; }
+  .cs-zoom::backdrop { background: transparent; }
+  .cs-zoom__in { position: absolute; inset: 0; overflow: auto; display: grid; padding: max(72px, env(safe-area-inset-top)) clamp(12px, 3vw, 48px) 32px; box-sizing: border-box; }
+  .cs-zoom__in:focus-visible { outline: 2px solid #F0CBDA; outline-offset: -4px; }
+  .cs-zoom img { margin: auto; max-width: none; height: auto; border-radius: 8px; background: #fff; }
+  .cs-zoom__x { all: unset; box-sizing: border-box; position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3D3548; box-shadow: inset 0 0 0 1px #8E8199; cursor: pointer; }
+  .cs-zoom__x:hover { background: #50465C; }
+  .cs-zoom__x:focus-visible { outline: 2px solid #F0CBDA; outline-offset: 2px; }
+  html:has(.cs-zoom[open]) { overflow: hidden; }
+</style>
+<script>
+  // Detailed screenshots open larger: click, tap, or Enter. Escape or the X closes it and puts you back where you were.
+  const box = document.querySelector<HTMLDialogElement>('.cs-zoom');
+  const big = box?.querySelector('img');
+  const ready = () => document.querySelectorAll<HTMLImageElement>('.cs-main img[src$=".webp"], .cs-main img[src$=".png"], .cs-main img[src$=".jpg"]').forEach((i) => {
+    if (i.classList.contains('is-zoom') || i.closest('.cs-photos, .card, .cs-next, .bm, .cs-phone, .ph, button, a, .cs-hero-media, [aria-hidden="true"], .ill-card')) return;
+    const { width: w, height: h } = i.getBoundingClientRect();
+    if (!i.naturalWidth || !i.alt || w < 200 || h < 24 || i.naturalWidth < w * 1.25) return;
+    i.classList.add('is-zoom'); i.tabIndex = 0; i.setAttribute('role', 'button'); i.setAttribute('aria-label', `Enlarge: ${i.alt}`);
+  });
+  document.querySelectorAll('.cs-main img').forEach((i) => i.addEventListener('load', ready));
+  addEventListener('load', () => setTimeout(ready, 900)); addEventListener('cs:laidout', ready);
+  const open = (i: HTMLImageElement) => {
+    if (!box || !big) return;
+    big.src = i.currentSrc || i.src; big.alt = i.alt;
+    big.style.width = `${Math.min(i.naturalWidth, Math.max(innerWidth - 24, innerWidth < 760 ? Math.min(i.naturalWidth, 1100) : Math.min(innerWidth - 96, 1500)))}px`;
+    box.showModal(); box.querySelector<HTMLElement>('.cs-zoom__x')?.focus(); box.querySelector('.cs-zoom__in')?.scrollTo(0, 0);
+    box.addEventListener('close', () => i.focus({ preventScroll: true }), { once: true });
+  };
+  const on = (e: Event) => (e.target as HTMLElement).closest?.('img.is-zoom') as HTMLImageElement | null;
+  document.addEventListener('click', (e) => { const i = on(e); if (i) open(i); else if (e.target === box?.querySelector('.cs-zoom__in')) box?.close(); });
+  document.addEventListener('keydown', (e) => { const i = on(e); if (i && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(i); } });
 </script>
 
 <script>

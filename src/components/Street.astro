@@ -5,9 +5,10 @@ const label = { claris: 'CLARIS', jpmorganchase: 'Loan portal', markit: 'markit'
 const building = { markit: 0, jpmorganchase: 1, claris: 2, 'orange-county-designathon': 3 };
 const stops = projects.filter((p) => !p.hidden && p.slug in building).map((p) => [building[p.slug], p.slug, label[p.slug]]);
 ---
-<link rel="preload" as="image" href="/images/play/street.webp" media="(min-width: 681px)" fetchpriority="high" />
-<link rel="preload" as="image" href="/images/play/street-s.webp" media="(max-width: 680px)" fetchpriority="high" />
-<link rel="preload" as="image" href="/images/play/town.webp" fetchpriority="high" />
+<script is:inline>
+  // fetch the street early, already painted for day or night
+  [innerWidth > 680 ? 'street' : 'street-s', 'town'].forEach(function (n) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.href = nightArt('/images/play/' + n + '.webp'); document.head.appendChild(l); });
+</script>
 <div class="hs-wrap"><div class="hs" role="group" aria-label="A street with one building for each project" data-stops={JSON.stringify(stops)}><div class="hs-in"></div></div><p class="hs-hint">Tap a house or drag the bus. Tap the house again to step inside.</p></div>
 
 <script>
