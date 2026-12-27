@@ -23,9 +23,9 @@ const {
     <meta name="theme-color" content="#FAF9F8" />
     <script is:inline>
       // Day or night, decided before anything is drawn so the wrong theme never flashes.
-      // First visit follows the device. After that, whatever the visitor picked.
+      // Everyone starts in the daytime, whatever their device is set to. After that, whatever the visitor picked.
       (function (d) {
-        var r = d.documentElement, q = matchMedia('(prefers-color-scheme: dark)'), art = /*night-art*/"", has = {}, eye = null, saved = null;
+        var r = d.documentElement, art = /*night-art*/"", has = {}, eye = null, saved = null;
         art.split(' ').forEach(function (f) { has['/images/' + f] = 1; });
         var N = '/images/night/', DAY = /\/images\/(?!night\/)[\w\/-]+\.(?:webp|svg|png)/, DARK = /\/images\/night\/[\w\/-]+\.(?:webp|svg|png)/;
         // the same picture, painted for the current theme
@@ -47,7 +47,7 @@ const {
           if (t !== 'dark' && eye) { eye.disconnect(); eye = null; }
         };
         try { saved = localStorage.getItem('theme'); } catch (e) {}
-        set(saved === 'dark' || saved === 'light' ? saved : q.matches ? 'dark' : 'light');
+        set(saved === 'dark' ? 'dark' : 'light');
         var turn = function (t) { set(t); all(r, t === 'dark'); dispatchEvent(new CustomEvent('themechange', { detail: t })); };
         var repaint = function (dark) {
           var want = {};
@@ -72,7 +72,6 @@ const {
             v.finished.catch(function () {}).then(function () { r.classList.remove('is-turning'); });
           });
         };
-        q.addEventListener('change', function (e) { var s = null; try { s = localStorage.getItem('theme'); } catch (x) {} if (!s) turn(e.matches ? 'dark' : 'light'); });
         addEventListener('storage', function (e) { if (e.key === 'theme' && e.newValue) turn(e.newValue); });
         addEventListener('pageshow', function (e) { if (!e.persisted) return; var s = null; try { s = localStorage.getItem('theme'); } catch (x) {} if (s && s !== r.dataset.theme) turn(s); });
         r.classList.add('js');
