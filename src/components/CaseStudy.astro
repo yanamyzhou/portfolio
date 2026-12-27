@@ -124,6 +124,15 @@ const listed = projects.filter((p) => !p.hidden);
 const idx = listed.findIndex((p) => p.slug === slug);
 const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) % listed.length]).filter((p) => p.slug !== slug);
 ---
+<script is:inline>
+  // The page's final size and place, worked out before the first paint, so nothing slides after it opens. apply() below uses the same numbers.
+  (function (r) {
+    var vw = r.clientWidth, s = vw >= 1360 ? 0.94 : Math.min(0.94, (vw - 48) / 912);
+    if (vw < 760) return;
+    r.style.setProperty('--cs-s', String(s)); r.style.setProperty('--cs-w', 912 * s + 'px');
+    r.toggleAttribute('data-cs-norail', (vw - 912 * s) / 2 - 16 < 176);
+  })(document.documentElement);
+</script>
 <div class="cs-fit" data-cs-fit style={`background:${background}`}>
     {tocItems.length > 0 && (
       <nav class="cs-toc" aria-label="On this page">
@@ -204,6 +213,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     padding: 0 12px;
   }
   .cs-fit { width: 100%; overflow: clip; }
+  @media (min-width: 760px) { html.js .cs-fit:not(.cs-m) > [data-cs-page] { transform: scale(var(--cs-s, .94)); margin-left: calc((100% - 1440px * var(--cs-s, .94)) / 2); } }
   /* One typeface for the whole portfolio: Figtree with Michelle-style open spacing.
      Overrides the Inter that came from Figma, and lifts the Figma negative tracking. */
   /* narrower windows have no side column, so the way back sits at the top of the page */
@@ -1132,6 +1142,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     // phones are laid out right away, everyone else once more when the pictures are in
     if (document.readyState === 'complete' || fit.clientWidth < PHONE) start(); else window.addEventListener('load', start);
     if (fit.clientWidth >= PHONE) start();
+    document.documentElement.setAttribute('data-cs-set', ''); // everything is in its final place: show it
     window.addEventListener('resize', apply);
     // fonts and images change text heights after the first pass: measure the spacing again once they settle
     const respace = () => { if (mobile) { phoneSpace(); return; } spacingPass(); apply(); laidOut(); };
@@ -1157,7 +1168,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-back a { padding-block: 5px !important; margin-block: -5px !important; }
   .dz-live { position: relative; }
   .dz-live::before { content: ''; position: absolute; inset: -6px 0; }
-  /* phones: wait for the phone layout instead of flashing the wide one. Shows by itself after 3 seconds if anything goes wrong */
+  /* wait for the final layout instead of showing it move into place. Shows by itself after 3 seconds if anything goes wrong */
+  @media (min-width: 760px) { html.js:not([data-cs-set]) .cs-fit { visibility: hidden; animation: csShow 0s linear 3s forwards; } }
   @media (max-width: 759.9px) { html.js .cs-fit:not(.cs-m) { visibility: hidden; animation: csShow 0s linear 3s forwards; } }
   @keyframes csShow { to { visibility: visible; } }
   .clv-b { min-width: 32px; min-height: 32px; }
@@ -1165,7 +1177,7 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-main img.is-zoom:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 3px !important; }
   .cs-zoom { box-sizing: border-box; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(24, 20, 30, .94); color: #F5EDE7; }
   .cs-zoom::backdrop { background: transparent; }
-  .cs-zoom__in { position: absolute; inset: 0; overflow: auto; display: grid; padding: max(72px, env(safe-area-inset-top)) clamp(12px, 3vw, 48px) 32px; box-sizing: border-box; }
+  .cs-zoom__in { position: absolute; inset: 0; overflow: auto; display: grid; padding: max(72px, env(safe-area-inset-top)) clamp(12px, 3vw, 48px) max(72px, env(safe-area-inset-bottom)); box-sizing: border-box; }
   .cs-zoom__in:focus-visible { outline: 2px solid #F0CBDA; outline-offset: -4px; }
   .cs-zoom img { margin: auto; max-width: none; height: auto; border-radius: 8px; background: #fff; }
   .cs-zoom__x { all: unset; box-sizing: border-box; position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3D3548; box-shadow: inset 0 0 0 1px #8E8199; cursor: pointer; }
@@ -1185,11 +1197,29 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   });
   document.querySelectorAll('.cs-main img').forEach((i) => i.addEventListener('load', ready));
   addEventListener('load', () => setTimeout(ready, 900)); addEventListener('cs:laidout', ready);
+  /* the whole picture, centered both ways with equal space around it. If that would make it no bigger than it already is on
+     the page (a very tall one, or any on a phone), it opens larger instead: centered across, starting at the top, and you scroll */
+  let from: HTMLImageElement | null = null;
+  const fit = () => {
+    const pane = box?.querySelector<HTMLElement>('.cs-zoom__in');
+    if (!big || !pane || !from) return;
+    const [w, h] = from.dataset.fullSize?.split('x').map(Number) ?? [from.naturalWidth, from.naturalHeight], side = Math.min(48, Math.max(12, innerWidth * 0.03));
+    const wide = innerWidth - side * 2, whole = Math.min(w, wide, ((innerHeight - 144) * w) / h);
+    big.style.width = `${Math.floor(innerWidth < 760 ? Math.max(whole, Math.min(w, 1100)) : whole > from.getBoundingClientRect().width * 1.1 ? whole : Math.min(w, wide))}px`;
+    if (box?.open) pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, 0);
+  };
+  addEventListener('resize', () => { if (box?.open) fit(); });
+  const sharps = new Map<string, HTMLImageElement>();
+  const sharp = (i: HTMLImageElement) => { const u = i.dataset.full!; if (!sharps.has(u)) { const f = new Image(); f.src = u; sharps.set(u, f); } return sharps.get(u)!; };
+  ['pointerover', 'focusin'].forEach((t) => document.addEventListener(t, (e) => { const i = (e.target as HTMLElement).closest?.('img.is-zoom[data-full]') as HTMLImageElement | null; if (i) sharp(i); }));
   const open = (i: HTMLImageElement) => {
     if (!box || !big) return;
     big.src = i.currentSrc || i.src; big.alt = i.alt;
-    big.style.width = `${Math.min(i.naturalWidth, Math.max(innerWidth - 24, innerWidth < 760 ? Math.min(i.naturalWidth, 1100) : Math.min(innerWidth - 96, 1500)))}px`;
-    box.showModal(); box.querySelector<HTMLElement>('.cs-zoom__x')?.focus(); box.querySelector('.cs-zoom__in')?.scrollTo(0, 0);
+    /* the page carries a light copy; the full-size original takes its place, at the same size on screen, as soon as it is here */
+    const full = i.dataset.full && sharp(i);
+    if (full) full.decode().then(() => { if (from === i) big.src = full.src; }).catch(() => {});
+    from = i; fit();
+    box.showModal(); box.querySelector<HTMLElement>('.cs-zoom__x')?.focus(); fit();
     box.addEventListener('close', () => i.focus({ preventScroll: true }), { once: true });
   };
   const on = (e: Event) => (e.target as HTMLElement).closest?.('img.is-zoom') as HTMLImageElement | null;

@@ -92,7 +92,6 @@ function enter(w, { instant = false, from = null } = {}) {
   if (popping) { queued = [w, { instant, from }]; return; }   // still on the way out: finish that first, then come back in
   if (state !== 'out') { if (state === 'leaving') { opener = from || opener; if (w === world) return resume(); } return walk(w); }
   opener = from; kept = scrollY; state = 'entering';
-  document.documentElement.classList.toggle('has-gutter', innerWidth > document.documentElement.clientWidth);
   ui.root.hidden = false;
   document.documentElement.classList.add('is-inside');
   dispatchEvent(new CustomEvent('worldchange', { detail: w.id }));
@@ -155,7 +154,6 @@ function home() {
   $('main').style.transformOrigin = '';
   scene?.destroy(); scene = null; world = null;
   ui.scene.replaceChildren(); ui.root.hidden = true; ui.root.classList.remove('is-leaving', 'is-opening');
-  document.documentElement.classList.remove('has-gutter');
   if (!popping) setTimeout(() => state === 'out' && (history.scrollRestoration = 'auto'), 300);
 }
 
