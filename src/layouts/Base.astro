@@ -56,11 +56,9 @@ const {
         addEventListener('storage', function (e) { if (e.key === 'theme' && e.newValue) turn(e.newValue); });
         addEventListener('pageshow', function (e) { if (!e.persisted) return; var s = null; try { s = localStorage.getItem('theme'); } catch (x) {} if (s && s !== r.dataset.theme) turn(s); });
         r.classList.add('js');
-        // Pause animations: remembered, and always on for people whose device asks for less motion
+        // Less motion for people whose device asks for it
         var calm = matchMedia('(prefers-reduced-motion: reduce)');
-        try { if (localStorage.getItem('still') === '1') r.classList.add('is-still'); } catch (e) {}
-        window.isStill = function () { return calm.matches || r.classList.contains('is-still'); };
-        window.setStill = function (v) { r.classList.toggle('is-still', v); try { localStorage.setItem('still', v ? '1' : '0'); } catch (e) {} dispatchEvent(new CustomEvent('motionchange', { detail: v })); };
+        window.isStill = function () { return calm.matches; };
       })(document);
     </script>
     <link rel="preload" as="font" type="font/woff2" href={figtree} crossorigin />

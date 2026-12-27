@@ -209,10 +209,6 @@ h1, h2, h3, p { margin: 0; }
   .clv button::before { content: ""; position: absolute; inset: -9px; }
 }
 
-/* The menu's pause button: everything that moves on its own stops where it is */
-:is(html.is-still, #_) *, :is(html.is-still, #_) *::before, :is(html.is-still, #_) *::after { /* #_ only adds weight, so this wins over every animation */
-  animation-play-state: paused !important; }
-
 /* Windows high contrast: keep the pieces that are drawn with background colors */
 @media (forced-colors: active) {
   html.has-cursor, html.has-cursor * { cursor: auto !important; }
