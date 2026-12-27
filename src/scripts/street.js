@@ -2,6 +2,7 @@
  * My little street: one painted building per project, and a small bus that drives to the one you point at.
  * Everything is laid out once at a fixed size (wide or narrow), then scaled to the column.
  */
+import { room, fetchRoom } from './inside.js';
 const still = () => window.isStill();
 const el = (h) => {
   const t = document.createElement('template');
@@ -79,14 +80,45 @@ export function street(root, PJ) {
     tour = 0,
     held = false,
     t0 = 0,
-    picked = -1,
-    finger = false,
     dragging = false,
     idle = 0;
   const stop = (i) => {
     const a = AC[i],
       m = L.x[i] + ((a[0] + a[1]) / 2 + 10) * L.k;
+    /* while someone looks inside, the bus waits just before the building so it never hides the story */
+    if (inside === i && i) return L.x[i] + (a[0] + 10) * L.k - 106 * L.bus;
     return Math.max(8 * L.bus, m - (L === big ? 118 : 70) * L.bus);
+  };
+  /* ---- looking inside. One building at a time, only when someone means to; the bus passing by never opens one. */
+  let inside = -1,
+    intent = 0,
+    over = -1;
+  const rooms = [];
+  const leave = (now) => {
+    clearTimeout(intent);
+    if (inside < 0) return;
+    const i = inside;
+    inside = -1;
+    rooms[i]?.close(now);
+  };
+  const enter = (i, calm, wait) => {
+    clearTimeout(intent);
+    if (inside !== i) leave();
+    over = i;
+    root.classList.add('is-visited'); // the bus can't slide under the pointer and steal it
+    const got = fetchRoom(PJ[i][1]);
+    intent = setTimeout(async () => {
+      if (!(await got) || over !== i || !on) return;
+      rooms[i] ||= room(PJ[i][1], box.querySelectorAll('.hs-bd')[i], L.k);
+      inside = i;
+      if (cur === i && !dragging) go(i);
+      rooms[i].open(calm || still());
+    }, wait);
+  };
+  const out = (now) => {
+    over = -1;
+    root.classList.remove('is-visited');
+    leave(now);
   };
   const go = (i, user) => {
     cur = i;
@@ -98,17 +130,15 @@ export function street(root, PJ) {
     }
     kick();
   };
-  /* on a touch screen the tour waits a while after your last tap, then carries on */
+  /* after someone drags the bus the tour waits a while, then carries on */
   const rest = () => {
     clearTimeout(idle);
     idle = setTimeout(() => {
       held = false;
-      picked = -1;
       next();
     }, 9000);
   };
   const pick = (i) => {
-    picked = i;
     go(i, true);
     rest();
   };
@@ -204,6 +234,8 @@ export function street(root, PJ) {
   };
   const build = () => {
     L = sc.w() < 640 ? sm : big;
+    out(true);
+    rooms.length = 0;
     box.innerHTML = '';
     sc.size(L);
     const R = L.b;
@@ -235,24 +267,21 @@ export function street(root, PJ) {
       d.append(m, n);
       box.append(b);
       b.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'touch') go(j, true);
+        if (e.pointerType === 'touch') return;
+        go(j, true);
+        enter(j, false, 170);
       });
       b.addEventListener('focus', () => {
-        if (b.matches(':focus-visible')) go(j, true);
+        if (!b.matches(':focus-visible')) return;
+        go(j, true);
+        enter(j, true, 0);
       });
+      b.addEventListener('blur', () => out(still()));
       b.addEventListener('pointerleave', (e) => {
         if (e.pointerType === 'touch') return;
+        if (document.activeElement !== b || !b.matches(':focus-visible')) out();
         held = false;
         next();
-      });
-      /* touch: the first tap drives the bus there, a second tap opens the case study */
-      b.addEventListener('pointerdown', (e) => {
-        finger = e.pointerType === 'touch';
-      });
-      b.addEventListener('click', (e) => {
-        if (!finger || picked === j || e.detail === 0) return;
-        e.preventDefault();
-        pick(j);
       });
     });
     const k = L.bus,
@@ -290,6 +319,7 @@ export function street(root, PJ) {
   const o = new IntersectionObserver(
     (e) => {
       on = e[0].isIntersecting;
+      if (!on) out(true);
       if (on) {
         if (still()) go(cur < 0 ? 0 : cur);
         else next();
@@ -314,6 +344,22 @@ export function street(root, PJ) {
     } else sc.size(L);
   };
   addEventListener('resize', rs);
+  /* coming back with the browser's back button: every front wall is closed again */
+  addEventListener('pageshow', (e) => e.persisted && out(true));
+  /* a new theme repaints the rooms. If one is open, it closes and comes back finished once the new picture is here */
+  addEventListener('themechange', () => {
+    const i = over;
+    out(true);
+    if (i >= 0) enter(i, true, 0);
+    warm();
+  });
+  /* the rooms wait until the page itself is done, and only for people with a pointer that can hover */
+  const warm = () => {
+    if (!matchMedia('(any-hover: hover)').matches) return;
+    const run = () => PJ.forEach((p) => fetchRoom(p[1]));
+    'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 600);
+  };
+  document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });
   addEventListener('motionchange', () => {
     if (still()) clearTimeout(tour);
     else if (on) next();
