@@ -2,7 +2,7 @@
  * My little street: one painted building per project, and a small bus that drives to the one you point at.
  * Everything is laid out once at a fixed size (wide or narrow), then scaled to the column.
  */
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = () => window.isStill();
 const el = (h) => {
   const t = document.createElement('template');
   t.innerHTML = h.trim();
@@ -155,7 +155,7 @@ export function street(root, PJ) {
     clearTimeout(tour);
     tour = setTimeout(
       () => {
-        if (on && !held && !dragging) {
+        if (on && !held && !dragging && !still()) {
           go((cur + 1) % 4);
           next();
         }
@@ -164,7 +164,7 @@ export function street(root, PJ) {
     );
   };
   const kick = () => {
-    if (still) {
+    if (still()) {
       x = tx;
       pose();
       return;
@@ -291,7 +291,7 @@ export function street(root, PJ) {
     (e) => {
       on = e[0].isIntersecting;
       if (on) {
-        if (still) go(0);
+        if (still()) go(cur < 0 ? 0 : cur);
         else next();
         kick();
       }
@@ -314,4 +314,8 @@ export function street(root, PJ) {
     } else sc.size(L);
   };
   addEventListener('resize', rs);
+  addEventListener('motionchange', () => {
+    if (still()) clearTimeout(tour);
+    else if (on) next();
+  });
 }

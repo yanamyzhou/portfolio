@@ -13,8 +13,9 @@ import postcss from 'postcss';
 import { nightValue, nightInk } from './night-colors.mjs';
 
 // recreations of real products, and the painted card animations, keep their original colors
-const KEEP_CSS = /\.(cs-mock|cs-phone|bm\b|bm-|slotimg|al-shot|tt-shot|pal-|ty-sample|me-face|me-photo|pt-|me-cap|cursor|card__media|card__intro|zt\b|zfade|scene|browser|ph\b|ph--|ph__|dz-proto|cs-proto|fb\b|fb-|ns-|hs-road)|data-theme/;
+const KEEP_CSS = /\.(cs-mock|cs-phone|bm\b|bm-|slotimg|al-shot|tt-shot|pal-|ty-sample|me-face|me-photo|pt-|me-cap|cursor|card__media|card__intro|zt\b|zfade|scene|browser|ph\b|ph--|ph__|dz-proto|cs-proto|fb\b|fb-|ns-|hs-road|pot__sw)|data-theme/;
 const KEEP_HTML = /(^|\s)(cs-mock|cs-phone|bm|bm-trio|al-shot|tt-shot|pal-row|ty-sample|card__media|browser|me-photo|ko-svg)(\s|$)/;
+const THIN = /(?:^|;)\s*(?:height|width):\s*[12](?:\.\d+)?px|(?:^|;)\s*width:\s*([5-9]|10)px;\s*height:\s*\1px/; // a 1 or 2px box is a connecting line and a tiny square or dot is a marker, not a surface
 const VOID = new Set('area base br col embed hr img input link meta source track wbr path circle rect line ellipse polygon polyline use stop'.split(' '));
 
 export function nightCss(css) {
@@ -53,7 +54,7 @@ export function nightHtml(html, page) {
       const i = d.indexOf(':'); if (i < 0) return d;
       const prop = d.slice(0, i).trim().toLowerCase();
       if (empty && prop.startsWith('background')) return d;
-      const v = nightValue(prop, d.slice(i + 1), name);
+      const v = nightValue(prop, d.slice(i + 1), name, /^background/.test(prop) && THIN.test(css) ? 'wire' : null);
       return v === null ? d : d.slice(0, i + 1) + v;
     }).join(';') + '"');
     a = a.replace(/(\s(fill|stroke)=")(#[0-9a-fA-F]{3,8})"/g, (m, p, kind, c) => { const n = nightInk(c, kind); return n === c ? m : `${p}${name(c, n, kind === 'fill' ? 'f' : 'k')}"`; });

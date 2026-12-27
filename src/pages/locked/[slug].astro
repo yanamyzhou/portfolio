@@ -1,0 +1,14 @@
+---
+/** The password screen. middleware.js shows this in place of a private case study until the password is right. */
+import Base from '../../layouts/Base.astro';
+import PasswordGate from '../../components/PasswordGate.astro';
+export const getStaticPaths = () => [
+  { params: { slug: 'claris' }, props: { name: 'CLARIS' } },
+  { params: { slug: 'jpmorganchase' }, props: { name: 'The loan portal' } },
+];
+const { slug } = Astro.params;
+const { name } = Astro.props;
+---
+<Base current="work" noindex title={`${name} · Amy Zhou`} description={`${name} is password protected.`}>
+  <PasswordGate name={name} action={`/work/${slug}/`} />
+</Base>

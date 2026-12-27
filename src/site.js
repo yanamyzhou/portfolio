@@ -55,7 +55,7 @@ export const projects = [
       { alt: 'Comparing bok choy prices by store and adding one to a list' },
       { alt: "Jane's shared grocery list" },
     ],
-    scene: { name: 'markit', loop: 23.8, rate: 0.92 }, // one list, one stop: hot pot with Mom
+    scene: { name: 'markit', loop: 23.8, rate: 0.92, still: '/images/scenes/markit-still.webp' }, // one list, one stop: hot pot with Mom
   },
   {
     slug: 'orange-county-designathon',
@@ -67,7 +67,7 @@ export const projects = [
     color: 'var(--card-designathon)',
     layout: 'screen',
     video: '/videos/card-designathon-loop.mp4',
-    scene: { name: 'designathon', loop: 7.75 }, // hide and peek
+    scene: { name: 'designathon', loop: 7.75, still: '/images/scenes/designathon-still.webp' }, // hide and peek
   },
   {
     slug: 'anteater-awards',

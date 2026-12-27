@@ -28,6 +28,7 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
     </div>
 
     <p class="pot__hint" aria-live="polite"></p>
+    <p class="sr-only" data-say aria-live="polite"></p>
 
     <fieldset class="pot__panel" data-for="glaze">
       <legend class="sr-only">Glaze options</legend>
@@ -139,7 +140,7 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
   .pot__ic:hover { background: rgba(115,53,89,.07); }
   .pot__ic:active { transform: scale(.92); }
   .pot button:disabled { opacity: .35; pointer-events: none; }
-  .pot :is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pot :is(button, input):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .pot__set { display: flex; align-items: center; }
 
   /* only the current step's controls are there */
@@ -153,9 +154,9 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
 
   .pot__rng { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 24px; color: #7A6070; }
   .pot__rng input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; cursor: pointer; border-radius: 10px; touch-action: pan-y; }
-  .pot__rng input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: #E3CBD6; }
-  .pot__rng input::-moz-range-track { height: 3px; border-radius: 3px; background: #E3CBD6; }
-  .pot__rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8.5px; border-radius: 50%; background: #fff; border: 5px solid var(--accent); box-shadow: 0 2px 6px rgba(115,53,89,.18); }
+  .pot__rng input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: #A47B90; }
+  .pot__rng input::-moz-range-track { height: 4px; border-radius: 4px; background: #A47B90; }
+  .pot__rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; border: 5px solid var(--accent); box-shadow: 0 2px 6px rgba(115,53,89,.18); }
   .pot__rng input::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 5px solid var(--accent); }
   .pot__speed { width: 250px; }
   .pot__speed span { white-space: nowrap; }
@@ -166,15 +167,17 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
   .pot__fold { display: none; }
   .pot__sw { display: grid; grid-template-columns: repeat(4, 44px); gap: 8px 14px; margin-left: -2px; }
   .pot__sw button { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; border: 4px solid transparent; background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.65), rgba(255,255,255,0) 42%), radial-gradient(circle at 62% 70%, rgba(60,25,40,0) 40%, rgba(60,25,40,.16) 78%), var(--c); background-clip: padding-box; box-shadow: inset 0 0 0 0 #0000; transition: transform .25s var(--ease), box-shadow .2s; }
-  .pot__sw button { box-shadow: 0 0 0 1px transparent; filter: drop-shadow(0 2px 3px rgba(90,47,69,.2)); }
+  .pot__sw button { position: relative; box-shadow: inset 0 0 0 1px rgba(90,47,69,.5); filter: drop-shadow(0 2px 3px rgba(90,47,69,.2)); }
   .pot__sw button:hover { transform: scale(1.08); }
   .pot__sw button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+  /* the chosen glaze also carries a check, so it never depends on telling colors apart */
+  .pot__sw button[aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23733559' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5'/%3E%3C/svg%3E"); }
   .pot__name { margin: 10px 0 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--accent); }
   .pot__lab { margin: 18px 0 6px; font-size: 14px; line-height: 20px; color: #7A6070; }
   .pot__seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; background: rgba(115,53,89,.07); border-radius: 13px; }
   .pot__seg button { all: unset; box-sizing: border-box; cursor: pointer; height: 38px; text-align: center; font-size: 15px; color: #6E5364; border-radius: 10px; transition: background .2s, color .2s, box-shadow .2s; }
   .pot__seg button:hover { color: var(--accent); }
-  .pot__seg button[aria-pressed="true"] { background: #fff; color: var(--accent); font-weight: 500; box-shadow: 0 1px 4px rgba(115,53,89,.14); }
+  .pot__seg button[aria-pressed="true"] { background: #fff; color: var(--accent); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--accent); }
   .pot__panel .pot__rng { margin-top: 10px; }
   .pot__add { margin-top: -6px; }
   .pot__add .pot__quiet { margin-left: -10px; }
@@ -231,7 +234,7 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
     .pot__fold[aria-expanded="true"] svg { transform: rotate(180deg); }
     .pot__fold[aria-expanded="false"] + .pot__opts { display: none; }
     .pot__sw { grid-template-columns: repeat(7, 1fr); gap: 0; justify-items: center; margin: 0 -4px; }
-    .pot__name { display: none; }
+    .pot__name { grid-column: 1 / -1; margin: 0; font-size: 15px; }
     .pot__opts { display: grid; grid-template-columns: 60px 1fr; align-items: center; row-gap: 10px; padding-bottom: 8px; }
     .pot__sw, .pot__rng, .pot__add { grid-column: 1 / -1; }
     .pot__lab { margin: 0; font-size: 15px; }

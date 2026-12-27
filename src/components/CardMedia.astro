@@ -16,7 +16,10 @@ const zero = intro && project.zeroIntro;
 ---
 <div role={zero || scene ? 'img' : undefined} aria-label={zero || scene ? animAlt : undefined} data-intro={zero ? 'zero' : undefined} class:list={['card__media', `card__media--${layout}`, project.anchorLeft && 'card__media--screen-left', project.fitWhole && 'card__media--screen-contain']} style={`--card-color: ${color};${fade ? ` --card-fade: ${fade};` : ''}`}>
   {scene ? (
-    <div class="scene" aria-hidden="true" data-loop={scene.loop} data-rate={scene.rate ?? 1}><Fragment set:html={`<template shadowrootmode="open">${scene.html}</template>`} /></div>
+    <>
+      {scene.still && <img class="card__still" src={scene.still} alt="" width="786" height="484" loading={index < 1 ? 'eager' : 'lazy'} decoding="async" />}
+      <div class="scene" aria-hidden="true" data-loop={scene.loop} data-rate={scene.rate ?? 1}><Fragment set:html={`<template shadowrootmode="open">${scene.still ? '<style>.card:not(.run){visibility:hidden}</style>' : ''}${scene.html}</template>`} /></div>
+    </>
   ) : zero ? (
     <div class="card__intro zt" aria-hidden="true" set:html={zeroToOne}></div>
   ) : layout === 'phones' && phones ? (
@@ -53,6 +56,10 @@ const zero = intro && project.zeroIntro;
     justify-content: center;
     padding: 6% 7% 0;
   }
+
+  /* a finished picture from the animation. It holds the card until every drawing has arrived, or for good if scripts are off */
+  .card__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+  .card__media.is-live .card__still { visibility: hidden; }
 
   .card__media img,
   .browser {
@@ -127,7 +134,7 @@ const zero = intro && project.zeroIntro;
   .zt .dg { position: absolute; left: 0; right: 0; top: calc(50% - 4cqw); height: 30cqw; transform: translateY(-50%); text-align: center; }
 /* 6 systems count down to 1 workspace: each number changes as a system lands */
   .zt .dg .n i { position: absolute; left: 0; right: 0; top: 0; font-style: normal; font-size: 22cqw; line-height: 1; font-weight: 600; color: #2B4B7E; opacity: 0; }
-  .zt .dg .n i:first-child { opacity: .38; }
+  .zt .dg .n i:first-child { opacity: .66; }
   .run .zt .dg .n i { animation: ztN .2s cubic-bezier(.3,1.5,.5,1) calc(var(--t0, 0s) + var(--a)) both, ztNo .01s linear calc(var(--t0, 0s) + var(--b)) forwards; }
   .run .zt .dg .n i:first-child { animation: ztN .4s ease .05s both, ztNo .01s linear calc(var(--t0, 0s) + var(--b)) forwards; }
   .run .zt .dg .n i:last-child { animation: ztN .5s cubic-bezier(.3,1.7,.5,1) calc(var(--t0, 0s) + var(--a)) both; }
