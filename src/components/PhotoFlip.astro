@@ -11,9 +11,13 @@ const parts = [
   ["roof", "the roof", "M44 33L54 13H122L132 33Z"],
   ["ledge", "the ledge", "M43 31.6H133V37.0H43Z"],
   ["door", "the door", "M103.4 80H120.60000000000001V115H103.4Z"],
-  ["window", "the windows", "M55 42H80V59H55ZM96 42H111V59H96ZM52 80H92V99H52ZM106.5 84H117.5V96H106.5Z"],
+  ["window", "the windows", "M51.4 38.6H85.6V59.0H51.4ZM96 42H111V59H96ZM52 80H92V99H52ZM106.5 84H117.5V96H106.5Z"],
   ["shutters", "the shutters", "M89.6 42H95.0V59H89.6ZM112 42H117.4V59H112Z"],
-  ["box", "the flower box", "M53 59H82V64.4H53Z"],
+  ["myhair", "Amy’s hair", "M52.84 59V49.58C52.84 37.42 67.48 37.42 67.48 49.58V59Z"],
+  ["myface", "Amy’s face", "M55.32 50.82C55.32 60.24 65.24 60.24 65.24 50.82C64.0 48.58 62.76 46.85 61.77 45.11C60.04 47.84 57.56 49.58 55.32 50.82Z"],
+  ["momhair", "Mom’s hair", "M67.85000000000001 53.54A3.35 3.35 0 1 0 74.55 53.54A3.35 3.35 0 1 0 67.85000000000001 53.54ZM67.35000000000001 48.34A3.35 3.35 0 1 0 74.05 48.34A3.35 3.35 0 1 0 67.35000000000001 48.34ZM70.33000000000001 44.12A3.35 3.35 0 1 0 77.03 44.12A3.35 3.35 0 1 0 70.33000000000001 44.12ZM74.79 43.62A3.35 3.35 0 1 0 81.49 43.62A3.35 3.35 0 1 0 74.79 43.62ZM78.01 46.85A3.35 3.35 0 1 0 84.71 46.85A3.35 3.35 0 1 0 78.01 46.85ZM78.01 52.55A3.35 3.35 0 1 0 84.71 52.55A3.35 3.35 0 1 0 78.01 52.55ZM71.70 49.82A4.46 5.70 0 1 0 80.62 49.82A4.46 5.70 0 1 0 71.70 49.82Z"],
+  ["momface", "Mom’s face", "M71.57 52.3A4.59 5.21 0 1 0 80.75 52.3A4.59 5.21 0 1 0 71.57 52.3Z"],
+  ["box", "the flower box", "M50.6 59H86.6V64.4H50.6Z"],
   ["awning", "the awning", "M44.0 66H53.8V74Q53.8 79 48.9 79Q44.0 79 44.0 74ZM63.6 66H73.3V74Q73.3 79 68.4 79Q63.6 79 63.6 74ZM83.1 66H92.9V74Q92.9 79 88.0 79Q83.1 79 83.1 74ZM102.7 66H112.4V74Q112.4 79 107.6 79Q102.7 79 102.7 74ZM122.2 66H132.0V74Q132.0 79 127.1 79Q122.2 79 122.2 74Z"],
   ["stripes", "the awning stripes", "M53.8 66H63.6V74Q63.6 79 58.7 79Q53.8 79 53.8 74ZM73.3 66H83.1V74Q83.1 79 78.2 79Q73.3 79 73.3 74ZM92.9 66H102.7V74Q102.7 79 97.8 79Q92.9 79 92.9 74ZM112.4 66H122.2V74Q122.2 79 117.3 79Q112.4 79 112.4 74Z"],
   ["fruit", "the fruit", "M53.3 102.6A3.7 3.7 0 1 0 60.7 102.6A3.7 3.7 0 1 0 53.3 102.6ZM59.099999999999994 101.6A3.7 3.7 0 1 0 66.5 101.6A3.7 3.7 0 1 0 59.099999999999994 101.6ZM64.89999999999999 102.6A3.7 3.7 0 1 0 72.3 102.6A3.7 3.7 0 1 0 64.89999999999999 102.6ZM73.3 102.6A3.7 3.7 0 1 0 80.7 102.6A3.7 3.7 0 1 0 73.3 102.6ZM79.1 101.6A3.7 3.7 0 1 0 86.5 101.6A3.7 3.7 0 1 0 79.1 101.6ZM84.89999999999999 102.6A3.7 3.7 0 1 0 92.3 102.6A3.7 3.7 0 1 0 84.89999999999999 102.6ZM55.4 93A3.6 3.6 0 1 0 62.6 93A3.6 3.6 0 1 0 55.4 93ZM63.6 93.4A3.4 3.4 0 1 0 70.4 93.4A3.4 3.4 0 1 0 63.6 93.4ZM72.4 93A3.6 3.6 0 1 0 79.6 93A3.6 3.6 0 1 0 72.4 93ZM81.19999999999999 93.4A3.4 3.4 0 1 0 88.0 93.4A3.4 3.4 0 1 0 81.19999999999999 93.4Z"],
@@ -39,6 +43,8 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
       <div class="pt-art">
         {parts.map(([k, , d]) => <div class="pt-p" data-r={k}><svg viewBox="0 0 176 132" aria-hidden="true"><path d={d} /></svg></div>)}
         <img class="pt-lines" data-src={D + 'lines.webp'} alt="" />
+        {/* Amy and Mom: sharp faces over the pencil lines */}
+        <svg class="pt-face" viewBox="0 0 176 132" aria-hidden="true"><path d="M52.84 59V49.58C52.84 37.42 67.48 37.42 67.48 49.58V59Z" fill="none"/><path d="M55.32 50.82C55.32 60.24 65.24 60.24 65.24 50.82C64.0 48.58 62.76 46.85 61.77 45.11C60.04 47.84 57.56 49.58 55.32 50.82Z" fill="none"/><path d="M71.57 52.3A4.59 5.21 0 1 0 80.75 52.3A4.59 5.21 0 1 0 71.57 52.3Z" fill="none"/><path d="M65.74 43.13L70.7 39.16V46.6ZM65.74 43.13L62.02 38.91L66.98 38.17Z" fill="#FFFDF7"/><ellipse cx="58.05" cy="52.43" rx=".85" ry="1.1" fill="#6E4A58" stroke="none"/><ellipse cx="62.52" cy="52.43" rx=".85" ry="1.1" fill="#6E4A58" stroke="none"/><path d="M58.8 55.65q1.5 1.3 3 0" fill="none"/><circle cx="73.92" cy="52.06" r="1.8" fill="none"/><circle cx="78.39" cy="52.06" r="1.8" fill="none"/><path d="M75.72 52.06h0.87" fill="none"/><circle cx="73.92" cy="52.18" r=".7" fill="#6E4A58" stroke="none"/><circle cx="78.39" cy="52.18" r=".7" fill="#6E4A58" stroke="none"/><path d="M74.79 55.9q1.35 1.1 2.7 0" fill="none"/></svg>
         <svg class="pt-hit" viewBox="0 0 176 132">
           {parts.map(([k, n, d]) => <path d={d} data-k={k} tabindex="0" role="button" aria-label={`Paint ${n}`} />)}
         </svg>
@@ -114,6 +120,10 @@ const px = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
   /* bare paper: a part left blank stays cream, whatever is painted behind it */
   .pt-p path{fill:#FFFDF7}
   .pt-p.dry svg{display:none}
+  /* the two people keep a faint tint until painted, so they read as people */
+  .pt-p[data-r=myhair] path{fill:#E6D5D8}
+  .pt-p[data-r=momhair] path{fill:#EFE4E2}
+  .pt-face{pointer-events:none;stroke:#6E4A58;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
   .pt-hit path{fill:transparent;cursor:pointer;outline:none}
   .pt-hit [data-k=fruit]{stroke:transparent;stroke-width:4;pointer-events:all}
   .pt-hit path:focus-visible{stroke:#733559;stroke-width:2}

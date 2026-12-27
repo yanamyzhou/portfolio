@@ -43,14 +43,10 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
           <button type="button" data-finish="0" aria-pressed="false">Matte</button><button type="button" data-finish="0.5" aria-pressed="true">Satin</button><button type="button" data-finish="1" aria-pressed="false">Glossy</button>
         </div>
         <p class="pot__lab" id="pot-how">How</p>
-        <div class="pot__seg" role="group" aria-labelledby="pot-how">
-          <button type="button" data-mode="dip" aria-pressed="true">Dip</button><button type="button" data-mode="paint" aria-pressed="false">Paint</button><button type="button" data-mode="band" aria-pressed="false">Bands</button>
+        <div class="pot__seg pot__seg--two" role="group" aria-labelledby="pot-how">
+          <button type="button" data-mode="dip" aria-pressed="true">Dip</button><button type="button" data-mode="paint" aria-pressed="false">Paint</button>
         </div>
         <label class="pot__rng" data-brush hidden><span>Width</span><input type="range" min="0.04" max="0.22" step="0.01" value="0.1" data-in="brush" /></label>
-        <div class="pot__add" data-band hidden>
-          <label class="pot__rng"><span>Height</span><input type="range" min="0.06" max="0.98" step="0.01" value="0.6" data-in="bandAt" /></label>
-          <button class="pot__quiet" type="button" data-do="band">Add a band here</button>
-        </div>
       </div>
     </fieldset>
 
@@ -70,6 +66,12 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
       <button class="pot__btn" type="button" data-do="glaze">Continue to glazing</button>
     </div>
 
+    <div class="pot__turn" data-for="glaze" role="group" aria-label="Turn your vase">
+      <button class="pot__ic" type="button" data-turn="-1" aria-label="Turn left"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5L7 10L12 15" /></svg></button>
+      <span aria-hidden="true">Turn</span>
+      <button class="pot__ic" type="button" data-turn="1" aria-label="Turn right"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L13 10L8 15" /></svg></button>
+    </div>
+
     <div class="pot__bar" data-for="glaze">
       <div class="pot__set">
         <button class="pot__ic" type="button" data-do="undo" aria-label="Undo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4L3.5 8L7.5 12M4 8H11.5A4.5 4.5 0 0 1 11.5 17H8" /></svg></button>
@@ -81,8 +83,7 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
     </div>
 
     <div class="pot__copy pot__done" data-for="reveal">
-      <h3 class="pot__title">One of a kind.</h3>
-      <p>Made by you.</p>
+      <h3 class="pot__title">Your piece is ready.</h3>
       <label class="pot__field"><span>Name your creation</span><input type="text" maxlength="40" placeholder="Untitled vase" autocomplete="off" data-in="name" /></label>
       <button class="pot__btn" type="button" data-do="save">Download image</button>
       <div class="pot__set"><button class="pot__quiet" type="button" data-do="glaze">Keep editing</button><button class="pot__quiet" type="button" data-do="again">Make another</button></div>
@@ -179,8 +180,11 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
   .pot__seg button:hover { color: var(--accent); }
   .pot__seg button[aria-pressed="true"] { background: #fff; color: var(--accent); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--accent); }
   .pot__panel .pot__rng { margin-top: 10px; }
-  .pot__add { margin-top: -6px; }
-  .pot__add .pot__quiet { margin-left: -10px; }
+  .pot__seg--two { grid-template-columns: repeat(2, 1fr); }
+  /* turning is its own control, so nobody has to discover that dragging beside the vase does it */
+  .pot__turn { position: absolute; z-index: 4; left: 50%; bottom: 62px; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 2px; background: #fff; border: 1px solid #E3BFD0; border-radius: 999px; box-shadow: 0 4px 14px rgba(115,53,89,.14); transition: opacity .45s, visibility .45s; }
+  .pot__turn span { font-size: 15px; font-weight: 500; color: var(--accent); user-select: none; -webkit-user-select: none; }
+  .pot__turn .pot__ic { border-radius: 50%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
   .pot__field { display: block; margin-top: 22px; }
   .pot__field span { display: block; font-size: 14px; line-height: 20px; color: #7A6070; }
@@ -219,7 +223,8 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
     .pot__done { order: 4; }
     .pot:not([data-stage="idle"]) .pot__intro, .pot:not([data-stage="reveal"]) .pot__done { display: none; }
     .pot__bar, .pot__panel, .pot__sliders { position: static; translate: none; width: auto; }
-    .pot:not([data-stage="sculpt"]) .pot__bar[data-for="sculpt"], .pot:not([data-stage="glaze"]) .pot__bar[data-for="glaze"], .pot:not([data-stage="glaze"]) .pot__panel { display: none; }
+    .pot:not([data-stage="sculpt"]) .pot__bar[data-for="sculpt"], .pot:not([data-stage="glaze"]) .pot__bar[data-for="glaze"], .pot:not([data-stage="glaze"]) .pot__panel, .pot:not([data-stage="glaze"]) .pot__turn { display: none; }
+    .pot__turn { position: static; translate: none; order: 3; align-self: center; margin-top: 2px; }
     .pot__hint { position: static; translate: none; order: 3; align-self: center; margin: 4px 0 8px; min-height: 22px; }
     .pot__panel { order: 4; }
     .pot__sliders { order: 4; }
@@ -236,9 +241,9 @@ const parts = [['Rim', '1'], ['Neck', '.8'], ['Middle', '.5'], ['Foot', '.12']];
     .pot__sw { grid-template-columns: repeat(7, 1fr); gap: 0; justify-items: center; margin: 0 -4px; }
     .pot__name { grid-column: 1 / -1; margin: 0; font-size: 15px; }
     .pot__opts { display: grid; grid-template-columns: 60px 1fr; align-items: center; row-gap: 10px; padding-bottom: 8px; }
-    .pot__sw, .pot__rng, .pot__add { grid-column: 1 / -1; }
+    .pot__sw, .pot__rng { grid-column: 1 / -1; }
     .pot__lab { margin: 0; font-size: 15px; }
-    .pot__panel .pot__rng, .pot__add { margin-top: 0; }
+    .pot__panel .pot__rng { margin-top: 0; }
     .pot__panel .pot__rng span { width: 46px; }
     .pot[data-stage="glaze"] .pot__view { height: clamp(280px, 39svh, 400px); }
     .pot__seg button { height: 42px; }
