@@ -2,7 +2,7 @@
  * My little street: one painted building per project, and a small bus that drives to the one you point at.
  * Everything is laid out once at a fixed size (wide or narrow), then scaled to the column.
  */
-import { room, fetchRoom } from './inside.js';
+import { room, fetchRoom, roomReady } from './inside.js';
 const still = () => window.isStill();
 const el = (h) => {
   const t = document.createElement('template');
@@ -90,6 +90,8 @@ export function street(root, PJ) {
     return Math.max(8 * L.bus, m - (L === big ? 118 : 70) * L.bus);
   };
   /* ---- looking inside. One building at a time, only when someone means to; the bus passing by never opens one. */
+  let away = false;
+  const worlds = () => import('../worlds/shell.js');
   let inside = -1,
     intent = 0,
     over = -1;
@@ -103,7 +105,9 @@ export function street(root, PJ) {
   };
   const enter = (i, calm, wait) => {
     clearTimeout(intent);
-    if (inside !== i) leave();
+    seen();
+    unpeek();
+    if (inside >= 0) leave(inside === i);
     over = i;
     root.classList.add('is-visited'); // the bus can't slide under the pointer and steal it
     const got = fetchRoom(PJ[i][1]);
@@ -114,6 +118,31 @@ export function street(root, PJ) {
       if (cur === i && !dragging) go(i);
       rooms[i].open(calm || still());
     }, wait);
+  };
+  /* once per visitor: the windows light up along the street, one front wall washes away for a moment, and it closes again.
+     Only where hovering works, only while nobody is touching the street, and never for people who ask for less motion. */
+  const PEEK = 2;
+  let peeking = [];
+  const unpeek = () => {
+    peeking.forEach(clearTimeout);
+    peeking = [];
+    box.querySelectorAll('.hs-wink').forEach((b) => b.classList.remove('hs-wink'));
+  };
+  const seen = () => {
+    try { localStorage.setItem('peeked', '1'); } catch { /* private window: it may show again next time */ }
+  };
+  const peek = async () => {
+    try { if (localStorage.getItem('peeked')) return; } catch { return; }
+    if (still() || !matchMedia('(hover: hover) and (pointer: fine)').matches || !(await fetchRoom(PJ[PEEK][1])) || over >= 0) return;
+    const go = () => {
+      if (over >= 0 || !on || away || document.hidden) return;
+      const B = [...box.querySelectorAll('.hs-b')], at = (ms, f) => peeking.push(setTimeout(f, ms));
+      seen();
+      B.forEach((b, i) => { at(i * 170, () => b.classList.add('hs-wink')); i !== PEEK && at(i * 170 + 520, () => b.classList.remove('hs-wink')); });
+      at(980, () => { rooms[PEEK] ||= room(PJ[PEEK][1], B[PEEK].querySelector('.hs-bd'), L.k); inside = PEEK; rooms[PEEK].open(false, true); });
+      at(2700, () => { leave(); B[PEEK].classList.remove('hs-wink'); });
+    };
+    peeking.push(setTimeout(go, 1600));
   };
   const out = (now) => {
     over = -1;
@@ -180,12 +209,17 @@ export function street(root, PJ) {
     };
     h.addEventListener('pointerup', end);
     h.addEventListener('pointercancel', end);
+    /* the bus parks in front of a building: a press that never became a drag was meant for the building behind it.
+       This waits for the click itself, so the same tap can never also land on whatever appears next */
+    h.addEventListener('click', (e) => {
+      if (!moved) document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.closest('.hs-b'))?.closest('.hs-b').click();
+    });
   };
   const next = () => {
     clearTimeout(tour);
     tour = setTimeout(
       () => {
-        if (on && !held && !dragging && !still()) {
+        if (on && !held && !dragging && !away && !still()) {
           go((cur + 1) % 4);
           next();
         }
@@ -252,12 +286,12 @@ export function street(root, PJ) {
     }
     box.append(el(`<u class="hs-road" style="top:${R - 2}px;height:${L === big ? 30 : 24}px"></u>`));
     for (const [i, k, ex] of L.ex) box.append(sprite('town', 5, i, k, ex, R));
-    PJ.forEach(([i, s, t], j) => {
+    PJ.forEach(([i, , t, door], j) => {
       const k = L.k,
         a = AC[j],
-        h = `/work/${s}/`,
+        h = `/#${door}`,
         b = el(
-          `<a class="hs-b" href="${h}" aria-label="${t} case study" style="left:${L.x[j]}px;top:${R - 134 * k}px;width:${104 * k}px;height:${140 * k + 62}px"><span class="hs-bd"></span><b style="top:${134 * k + (L === big ? 40 : 32)}px;left:${(a[0] + 10) * k}px;width:${(a[1] - a[0]) * k}px"><q>${t}</q></b></a>`,
+          `<a class="hs-b" href="${h}" data-id="${door}" aria-label="Step inside ${t}" style="left:${L.x[j]}px;top:${R - 134 * k}px;width:${104 * k}px;height:${140 * k + 62}px"><span class="hs-bd"></span><b style="top:${134 * k + (L === big ? 40 : 32)}px;left:${(a[0] + 10) * k}px;width:${(a[1] - a[0]) * k}px"><q>${t}</q></b></a>`,
         ),
         d = b.firstChild;
       const art = L === big ? 'street' : 'street-s';
@@ -277,6 +311,16 @@ export function street(root, PJ) {
         enter(j, true, 0);
       });
       b.addEventListener('blur', () => out(still()));
+      /* a click or a tap steps inside. The room is fetched from the first touch, so it is there when the camera arrives */
+      const near = () => worlds().then((w) => w.warmWorld(door));
+      b.addEventListener('pointerenter', near, { once: true });
+      b.addEventListener('pointerdown', near, { once: true });
+      b.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        go(j, true);
+        worlds().then((w) => w.visit(door, b)).catch(() => (location.href = `/work/${PJ[j][1]}/`));
+      });
       b.addEventListener('pointerleave', (e) => {
         if (e.pointerType === 'touch') return;
         if (document.activeElement !== b || !b.matches(':focus-visible')) out();
@@ -319,7 +363,7 @@ export function street(root, PJ) {
   const o = new IntersectionObserver(
     (e) => {
       on = e[0].isIntersecting;
-      if (!on) out(true);
+      if (!on) (unpeek(), out(true));
       if (on) {
         if (still()) go(cur < 0 ? 0 : cur);
         else next();
@@ -349,17 +393,33 @@ export function street(root, PJ) {
   /* a new theme repaints the rooms. If one is open, it closes and comes back finished once the new picture is here */
   addEventListener('themechange', () => {
     const i = over;
-    out(true);
-    if (i >= 0) enter(i, true, 0);
+    unpeek();
+    /* the switch waits for the open room's new picture, so it can stay open. Otherwise it closes until it's ready */
+    if (i < 0 || !roomReady(PJ[i][1])) {
+      out(true);
+      if (i >= 0) enter(i, true, 0);
+    }
     warm();
   });
   /* the rooms wait until the page itself is done, and only for people with a pointer that can hover */
   const warm = () => {
     if (!matchMedia('(any-hover: hover)').matches) return;
-    const run = () => PJ.forEach((p) => fetchRoom(p[1]));
+    const run = () => (PJ.forEach((p) => fetchRoom(p[1])), peek());
     'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 600);
   };
   document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });
+  /* the small script for the worlds arrives once the page has settled; their pictures wait until someone reaches for a house */
+  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => worlds().catch(() => {}), { timeout: 4000 }), { once: true });
+  /* a shared link, a refresh, or Back from a case study lands inside; while someone is inside, the street rests */
+  if (PJ.some((p) => location.hash === `#${p[3]}`)) worlds().then((w) => w.arriveAt(location.hash.slice(1)));
+  addEventListener('worldchange', (e) => {
+    away = !!e.detail;
+    unpeek();
+    clearTimeout(tour);
+    if (away) return out(false);
+    held = false;
+    if (on) next();
+  });
   addEventListener('motionchange', () => {
     if (still()) clearTimeout(tour);
     else if (on) next();

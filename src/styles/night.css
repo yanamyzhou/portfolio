@@ -24,8 +24,13 @@ html[data-theme="dark"] .cursor__pill { box-shadow: 0 8px 30px rgba(8, 5, 12, 0.
 html[data-theme="dark"] :is(.pot__btn, .pw-open) { background: var(--accent); color: var(--bg); }
 html[data-theme="dark"] :is(.pot__btn, .pw-open):hover { background: var(--link-hover); }
 
-/* theme change: a soft crossfade of the whole page */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
+/* theme change: evening (or morning) spreads out from the button. Each building goes from one finished painting to the other,
+   with no in-between fade that would wash it out */
+@property --turn { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes turn { from { --turn: 0px; } to { --turn: var(--turn-end); } }
+html.is-turning::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html.is-turning::view-transition-new(root) { mix-blend-mode: normal; animation: turn .75s cubic-bezier(.45, .1, .4, 1) both;
+  -webkit-mask: radial-gradient(circle at var(--turn-x) var(--turn-y), #000 max(0px, calc(var(--turn) - 170px)), transparent var(--turn)); mask: radial-gradient(circle at var(--turn-x) var(--turn-y), #000 max(0px, calc(var(--turn) - 170px)), transparent var(--turn)); }
 
 /* ---------- Home: my little street, at night ---------- */
 .hs-night { display: none; }
