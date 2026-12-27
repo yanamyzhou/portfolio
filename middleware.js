@@ -10,8 +10,8 @@
 import { next, rewrite } from '@vercel/functions/middleware';
 
 const HASH = {
-  claris: 'a247a7a4b544fccba58468d67df47ac24d6b15fca3c440c4c291914d1fd97205',
-  jpmorganchase: 'a247a7a4b544fccba58468d67df47ac24d6b15fca3c440c4c291914d1fd97205',
+  claris: 'c2cd7e0abe1c5cea21a361042b779f565409dcd98e562e5bb5720c5e4d607ea7',
+  jpmorganchase: 'c2cd7e0abe1c5cea21a361042b779f565409dcd98e562e5bb5720c5e4d607ea7',
 };
 
 export const config = {
