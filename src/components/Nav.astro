@@ -26,11 +26,6 @@ const links = [
           </li>
         ))}
         <li class="nav__tools">
-          <button class="nav__theme nav__motion" type="button" aria-label="Pause animations" data-tip="Pause animations">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path class="pause" d="M9 6v12M15 6v12" stroke-width="2" /><path class="play" d="M8.5 6.2v11.6L18 12Z" />
-            </svg>
-          </button>
           <button class="nav__theme nav__sky" type="button" aria-label="Switch to dark mode" data-tip="Switch to dark mode">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" />
@@ -46,17 +41,15 @@ const links = [
 <script>
   const root = document.documentElement, w = window as any;
   const name = (b: Element | null, t: string) => { b?.setAttribute('aria-label', t); b?.setAttribute('data-tip', t); };
-  const sky = document.querySelector<HTMLButtonElement>('.nav__sky'), motion = document.querySelector<HTMLButtonElement>('.nav__motion');
+  const sky = document.querySelector<HTMLButtonElement>('.nav__sky');
   const say = () => {
     name(sky, root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    name(motion, w.isStill() ? 'Play animations' : 'Pause animations');
   };
-  say(); addEventListener('themechange', say); addEventListener('motionchange', say);
+  say(); addEventListener('themechange', say);
   sky?.addEventListener('click', () => w.setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
-  motion?.addEventListener('click', () => w.setStill(!w.isStill()));
   // Escape puts a tooltip away without moving you
   addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.nav__tools')?.classList.add('no-tip'); });
-  [sky, motion].forEach((b) => ['pointerenter', 'focus'].forEach((e) => b?.addEventListener(e, () => document.querySelector('.nav__tools')?.classList.remove('no-tip'))));
+  [sky].forEach((b) => ['pointerenter', 'focus'].forEach((e) => b?.addEventListener(e, () => document.querySelector('.nav__tools')?.classList.remove('no-tip'))));
 </script>
 
 <style>
@@ -121,11 +114,6 @@ const links = [
   .nav__theme:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .nav__tools { display: flex; margin: -10px -12px -10px -8px; }
   .nav__theme { position: relative; }
-  .nav__motion .play { display: none; }
-  :global(html.is-still) .nav__motion .play { display: inline; }
-  :global(html.is-still) .nav__motion .pause { display: none; }
-  /* visitors who already ask their device for less motion have nothing left to pause */
-  @media (prefers-reduced-motion: reduce) { .nav__motion { display: none; } }
   .nav__theme::after { content: attr(data-tip); position: absolute; right: 0; top: 100%; padding: 5px 10px; border-radius: 8px; background: var(--text-strong); color: var(--bg); font-size: 13px; line-height: 20px; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.15s ease 0.25s, visibility 0s linear 0.4s; }
   .nav__theme:is(:hover, :focus-visible)::after { opacity: 1; visibility: visible; transition-delay: 0.35s, 0s; }
   .nav__tools:has(.nav__theme:hover) .nav__theme:focus-visible:not(:hover)::after { opacity: 0; visibility: hidden; transition: none; } /* one tooltip at a time */

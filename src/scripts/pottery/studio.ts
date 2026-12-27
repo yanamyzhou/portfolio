@@ -255,7 +255,7 @@ export function pottery(root: HTMLElement) {
     // if a device can't keep up, soften the picture before the motion suffers
     if (gap < 0.5) { seen++; slow += gap; if (seen === 45) { if (slow / seen > 0.026 && dpr > 1) { dpr = Math.max(1, dpr * 0.75); stage.renderer.setPixelRatio(dpr); fit(); } seen = 0; slow = 0; } }
 
-    const resting = (window as any).isStill(); // the menu's pause button also stops the wheel turning on its own
+    const resting = (window as any).isStill(); // no turning on its own for people who ask for less motion
     const goal = step === 'idle' ? (resting ? 0 : 0.5) : step === 'sculpt' ? speed * 5.5 : step === 'glaze' ? (ring ? 5.5 : mode === 'dip' && !resting ? 0.45 : 0) : step === 'fire' ? 0.5 : resting ? 0 : 0.22;
     if (!spinning) { vel = near(vel, goal, dt, ring ? 5 : 1.8); turn += vel * dt; }
     stage.pot.rotation.y = turn; stage.wheel.getObjectByName('spin')!.rotation.y = turn;
