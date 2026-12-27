@@ -8,6 +8,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* the scrollbar's strip is always kept free, so moving between short and long pages, or opening a picture, never nudges the page sideways */
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
 }
 
