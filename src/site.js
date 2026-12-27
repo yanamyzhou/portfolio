@@ -41,7 +41,7 @@ export const projects = [
   {
     slug: 'markit',
     title: 'markit',
-    blurb: 'Helping shoppers compare grocery prices and plan purchases together (2nd of 9 teams)',
+    blurb: 'Helping shoppers compare grocery prices and plan purchases together (2nd place)',
     image: '/images/card-markit.webp',
     alt: 'Three iPhone screens from the markit grocery app',
     animAlt: 'Animation: Amy and her mom share one grocery list, buy it all at the cheapest store, and eat hot pot together',
