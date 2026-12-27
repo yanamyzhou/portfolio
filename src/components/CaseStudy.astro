@@ -1192,6 +1192,8 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .cs-zoom__in { position: absolute; inset: 0; overflow: auto; display: grid; padding: max(72px, env(safe-area-inset-top)) clamp(12px, 3vw, 48px) max(72px, env(safe-area-inset-bottom)); box-sizing: border-box; }
   .cs-zoom__in:focus-visible { outline: 2px solid #F0CBDA; outline-offset: -4px; }
   .cs-zoom img { box-sizing: border-box; margin: auto; max-width: none; height: auto; border-radius: 8px; background: #fff; }
+  .cs-zoom img[hidden] { display: none; }
+  .cs-zoom .cs-phone .scr img { width: 100%; height: 100%; margin: 0; padding: 0; border-radius: 0; background: none; }
   .cs-zoom__x { all: unset; box-sizing: border-box; position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3D3548; box-shadow: inset 0 0 0 1px #8E8199; cursor: pointer; }
   .cs-zoom__x:hover { background: #50465C; }
   .cs-zoom__x:focus-visible { outline: 2px solid #F0CBDA; outline-offset: 2px; }
@@ -1221,9 +1223,20 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
     /* a thin strip that sits in white space on the page keeps that space around it when enlarged */
     const pad = from.closest('.al-shot') ? Math.round(Math.max(20, Math.min(56, innerWidth * 0.035))) : 0;
     big.style.padding = pad ? `${Math.round(pad * 1.5)}px ${pad}px` : '';
-    const phone = !!from.closest('.cs-phone');
-    big.style.borderRadius = phone ? '28px' : '';
-    big.style.width = `${Math.floor(phone ? (innerWidth < 760 ? wide : whole) : innerWidth < 760 ? Math.max(whole, Math.min(w, 1100)) : whole > from.getBoundingClientRect().width * 1.1 ? whole : Math.min(w, wide))}px`;
+    /* a phone screen opens inside its phone, the whole device on screen */
+    pane.querySelector('.cs-phone')?.remove();
+    const device = from.closest<HTMLElement>('.cs-phone');
+    big.hidden = !!device;
+    if (device) {
+      const copy = device.cloneNode(true) as HTMLElement, shot = copy.querySelector('img')!;
+      const ratio = device.offsetWidth / device.offsetHeight;
+      copy.style.cssText = `--pw:${Math.floor(Math.min(wide, (innerHeight - 144) * ratio))}px;position:relative;margin:auto`;
+      shot.className = ''; shot.loading = 'eager';
+      ['tabindex', 'role', 'aria-label'].forEach((a) => shot.removeAttribute(a));
+      pane.append(copy);
+      return;
+    }
+    big.style.width = `${Math.floor(innerWidth < 760 ? Math.max(whole, Math.min(w, 1100)) : whole > from.getBoundingClientRect().width * 1.1 ? whole : Math.min(w, wide))}px`;
     if (box?.open) pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, 0);
   };
   addEventListener('resize', () => { if (box?.open) fit(); });
