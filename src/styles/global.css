@@ -167,9 +167,10 @@ h1, h2, h3, p { margin: 0; }
     color: var(--text-strong);
     font-size: 14px;
     letter-spacing: var(--tracking-display);
-    transition: transform 0.35s var(--ease-out), opacity 0.25s ease;
+    /* it eases in, and leaves without a fade so it never sits on top of what comes next */
+    transition: none;
   }
-  .cursor.is-project .cursor__pill { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .cursor.is-project .cursor__pill { transition: transform 0.35s var(--ease-out), opacity 0.25s ease; opacity: 1; transform: translate(-50%, -50%) scale(1); }
   .cursor.is-project .cursor__dot { opacity: 0; }
 }
 

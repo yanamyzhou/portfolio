@@ -63,7 +63,8 @@ const links = [
     -webkit-backdrop-filter: blur(0px);
     backdrop-filter: blur(0px);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.3s ease, background-color 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
+    /* the background itself never fades in: a half-clear menu over a bright picture can't be read */
+    transition: border-color 0.3s ease;
   }
   /* once content scrolls under it, it frosts with the page tint */
   .nav.is-scrolled {

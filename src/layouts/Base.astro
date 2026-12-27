@@ -20,6 +20,7 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FAF9F8" />
     <script is:inline>
       // Day or night, decided before anything is drawn so the wrong theme never flashes.
       // First visit follows the device. After that, whatever the visitor picked.
@@ -68,7 +69,6 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#FAF9F8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -94,7 +94,7 @@ const {
     <script>
       // Nav border once you scroll
       const nav = document.querySelector('[data-nav]');
-      const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 8);
+      const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 0);
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -135,15 +135,29 @@ const {
         let x = innerWidth / 2, y = innerHeight / 2;
         // The dot sticks to the pointer with no easing, so it never trails behind
         const place = () => { cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+        const over = (t) => {
+          cursor.classList.toggle('is-project', !!t?.closest('[data-cursor="project"]'));
+          cursor.classList.toggle('is-link', !!t?.closest(CLICKABLE) && !t?.closest('[data-cursor="project"]'));
+        };
         window.addEventListener('mousemove', (e) => {
           x = e.clientX; y = e.clientY;
           place();
           cursor.classList.add('is-active');
-          const t = e.target instanceof Element ? e.target : null;
-          cursor.classList.toggle('is-project', !!t?.closest('[data-cursor="project"]'));
-          cursor.classList.toggle('is-link', !!t?.closest(CLICKABLE) && !t?.closest('[data-cursor="project"]'));
+          over(e.target instanceof Element ? e.target : null);
         });
-        document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
+        // The page can move or change under a pointer that stays still. The label goes at once,
+        // and comes back only if the pointer is resting on a project when the scrolling stops.
+        let rest = 0;
+        const drop = () => { clearTimeout(rest); cursor.classList.remove('is-project', 'is-link'); };
+        window.addEventListener('scroll', () => {
+          drop();
+          rest = setTimeout(() => cursor.classList.contains('is-active') && over(document.elementFromPoint(x, y)), 140);
+        }, { passive: true, capture: true });
+        ['focusin', 'keydown', 'click'].forEach((e) => document.addEventListener(e, drop, true));
+        const away = () => { drop(); cursor.classList.remove('is-active'); };
+        document.addEventListener('mouseleave', away);
+        document.addEventListener('visibilitychange', () => document.hidden && away());
+        ['blur', 'pagehide', 'pageshow'].forEach((e) => window.addEventListener(e, away));
         place();
         // a dialog sits above the page, so the dot has to move into it to stay visible
         document.querySelectorAll('dialog').forEach((d) => new MutationObserver(() => (d.open ? d : document.body).append(cursor)).observe(d, { attributes: true, attributeFilter: ['open'] }));

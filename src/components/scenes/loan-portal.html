@@ -1,12 +1,16 @@
 <style>
 .card { position: relative; container-type: inline-size; overflow: hidden; opacity: 1; }
-.card.out { opacity: 0; transition: opacity 0.4s; }
+/* the ink sinks back into the paper, so the name is always there */
+.card.run.out .wk { animation: jO .4s ease both; mask: none; }
+.card.run.out .gd { opacity: 0; animation: none; }
+.card.run.out .ps { animation: none; }
+.card:not(.run) .wk { mask: none; }
 .jl { position: absolute; left: 50%; top: 50%; width: 46cqw; transform: translate(-50%, -50%); overflow: visible; display: block; }
 .ps { transition: none; }
 .ps .hi { fill: rgb(255, 254, 248); transform: translate(9px, 11px); }
 .ps .lo { fill: rgb(168, 126, 44); opacity: 0.8; transform: translate(-8px, -9px); }
 .ps .fc { fill: rgb(243, 230, 195); }
-.run .ps { animation: 1s ease 0.1s 1 normal both running jP, 0.7s ease 3.5s 1 normal forwards running jO; }
+.run .ps { animation: 0.7s ease 3.5s 1 normal forwards running jO; }
 .wk { mask: linear-gradient(100deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 44%, transparent 56%) 100% 0px / 300% 100% no-repeat; }
 .wk path { fill: rgb(17, 17, 17); }
 .run .wk { animation: 2.3s cubic-bezier(0.45, 0.05, 0.4, 1) 1.15s 1 normal both running jW; }
