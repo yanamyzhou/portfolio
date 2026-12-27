@@ -90,8 +90,6 @@ export function street(root, PJ) {
     return Math.max(8 * L.bus, m - (L === big ? 118 : 70) * L.bus);
   };
   /* ---- looking inside. One building at a time, only when someone means to; the bus passing by never opens one. */
-  let away = false;
-  const worlds = () => import('../worlds/shell.js');
   let inside = -1,
     intent = 0,
     over = -1;
@@ -135,7 +133,7 @@ export function street(root, PJ) {
     try { if (localStorage.getItem('peeked')) return; } catch { return; }
     if (still() || !matchMedia('(hover: hover) and (pointer: fine)').matches || !(await fetchRoom(PJ[PEEK][1])) || over >= 0) return;
     const go = () => {
-      if (over >= 0 || !on || away || document.hidden) return;
+      if (over >= 0 || !on || document.hidden) return;
       const B = [...box.querySelectorAll('.hs-b')], at = (ms, f) => peeking.push(setTimeout(f, ms));
       seen();
       B.forEach((b, i) => { at(i * 170, () => b.classList.add('hs-wink')); i !== PEEK && at(i * 170 + 520, () => b.classList.remove('hs-wink')); });
@@ -219,7 +217,7 @@ export function street(root, PJ) {
     clearTimeout(tour);
     tour = setTimeout(
       () => {
-        if (on && !held && !dragging && !away && !still()) {
+        if (on && !held && !dragging && !still()) {
           go((cur + 1) % 4);
           next();
         }
@@ -286,12 +284,12 @@ export function street(root, PJ) {
     }
     box.append(el(`<u class="hs-road" style="top:${R - 2}px;height:${L === big ? 30 : 24}px"></u>`));
     for (const [i, k, ex] of L.ex) box.append(sprite('town', 5, i, k, ex, R));
-    PJ.forEach(([i, , t, door], j) => {
+    PJ.forEach(([i, slug, t], j) => {
       const k = L.k,
         a = AC[j],
-        h = `/#${door}`,
+        h = `/work/${slug}/`,
         b = el(
-          `<a class="hs-b" href="${h}" data-id="${door}" aria-label="Step inside ${t}" style="left:${L.x[j]}px;top:${R - 134 * k}px;width:${104 * k}px;height:${140 * k + 62}px"><span class="hs-bd"></span><b style="top:${134 * k + (L === big ? 40 : 32)}px;left:${(a[0] + 10) * k}px;width:${(a[1] - a[0]) * k}px"><q>${t}</q></b></a>`,
+          `<a class="hs-b" href="${h}" aria-label="${t} case study" style="left:${L.x[j]}px;top:${R - 134 * k}px;width:${104 * k}px;height:${140 * k + 62}px"><span class="hs-bd"></span><b style="top:${134 * k + (L === big ? 40 : 32)}px;left:${(a[0] + 10) * k}px;width:${(a[1] - a[0]) * k}px"><q>${t}</q></b></a>`,
         ),
         d = b.firstChild;
       const art = L === big ? 'street' : 'street-s';
@@ -311,16 +309,6 @@ export function street(root, PJ) {
         enter(j, true, 0);
       });
       b.addEventListener('blur', () => out(still()));
-      /* a click or a tap steps inside. The room is fetched from the first touch, so it is there when the camera arrives */
-      const near = () => worlds().then((w) => w.warmWorld(door));
-      b.addEventListener('pointerenter', near, { once: true });
-      b.addEventListener('pointerdown', near, { once: true });
-      b.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        e.preventDefault();
-        go(j, true);
-        worlds().then((w) => w.visit(door, b)).catch(() => (location.href = `/work/${PJ[j][1]}/`));
-      });
       b.addEventListener('pointerleave', (e) => {
         if (e.pointerType === 'touch') return;
         if (document.activeElement !== b || !b.matches(':focus-visible')) out();
@@ -408,18 +396,6 @@ export function street(root, PJ) {
     'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 600);
   };
   document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });
-  /* the small script for the worlds arrives once the page has settled; their pictures wait until someone reaches for a house */
-  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => worlds().catch(() => {}), { timeout: 4000 }), { once: true });
-  /* a shared link, a refresh, or Back from a case study lands inside; while someone is inside, the street rests */
-  if (PJ.some((p) => location.hash === `#${p[3]}`)) worlds().then((w) => w.arriveAt(location.hash.slice(1)));
-  addEventListener('worldchange', (e) => {
-    away = !!e.detail;
-    unpeek();
-    clearTimeout(tour);
-    if (away) return out(false);
-    held = false;
-    if (on) next();
-  });
   addEventListener('motionchange', () => {
     if (still()) clearTimeout(tour);
     else if (on) next();
