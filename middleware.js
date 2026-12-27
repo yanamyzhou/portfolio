@@ -9,10 +9,11 @@
  */
 import { next, rewrite } from '@vercel/functions/middleware';
 
-const HASH = {
-  claris: 'c2cd7e0abe1c5cea21a361042b779f565409dcd98e562e5bb5720c5e4d607ea7',
-  jpmorganchase: 'c2cd7e0abe1c5cea21a361042b779f565409dcd98e562e5bb5720c5e4d607ea7',
-};
+// either one opens both case studies; to retire one, delete its line
+const HASHES = [
+  'c2cd7e0abe1c5cea21a361042b779f565409dcd98e562e5bb5720c5e4d607ea7',
+  'bebcc463e3d7ac6fb21da1bbdaebd47ecc63d3d7d302f24dabdce213b29a6f81', // for friends
+];
 
 export const config = {
   matcher: [
@@ -26,6 +27,7 @@ export const config = {
 const OPEN = /\/claris-(icon|wordmark)\.(svg|webp)$/; // the logo is on the public home page
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((x) => x.toString(16).padStart(2, '0')).join('');
 const same = (a, b) => { let d = a.length ^ b.length; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i % b.length); return d === 0; };
+const known = async (s) => { const h = await sha(s); return HASHES.map((x) => same(h, x)).includes(true); };
 const owner = (path) => (/^\/(images\/(night\/)?)?work\/claris(\/|$)|^\/videos\/claris-/.test(path) ? 'claris' : 'jpmorganchase');
 
 const PRIVATE = { 'Cache-Control': 'private, no-cache', 'X-Robots-Tag': 'noindex' };
@@ -37,7 +39,7 @@ export default async function middleware(request) {
 
   if (page && request.method === 'POST') {
     const said = String((await request.formData().catch(() => new FormData())).get('password') ?? '').slice(0, 200);
-    const ok = same(await sha(said), HASH[slug]), quiet = request.headers.get('x-quiet') === '1';
+    const ok = await known(said), quiet = request.headers.get('x-quiet') === '1';
     await new Promise((r) => setTimeout(r, ok ? 0 : 500)); // slows down guessing
     const headers = new Headers({ 'Cache-Control': 'no-store' });
     if (ok) headers.append('Set-Cookie', `pass=${encodeURIComponent(said)}; Path=/; HttpOnly; Secure; SameSite=Lax`);
@@ -49,7 +51,7 @@ export default async function middleware(request) {
   const cookie = (request.headers.get('cookie') ?? '').split(/;\s*/).find((c) => c.startsWith('pass='));
   let pass = '';
   try { pass = decodeURIComponent(cookie?.slice(5) ?? ''); } catch {}
-  if (pass && same(await sha(pass), HASH[slug])) return next({ headers: PRIVATE });
+  if (pass && await known(pass)) return next({ headers: PRIVATE });
   if (!page) return new Response('This picture is part of a private case study.', { status: 401, headers: { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' } });
   return rewrite(new URL(`/locked/${slug}/`, url), { headers: PRIVATE });
 }
