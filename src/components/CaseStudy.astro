@@ -502,15 +502,13 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .mt-item > p { flex: 1 1 0; min-width: 0; }
   .mt-item > .cs-mark { flex: 0 0 18px !important; min-width: 18px !important; overflow: visible; }
   .tt-rows { width: 912px; max-width: 100%; margin-top: 8px; font-family: 'Graphik Trial', Inter, system-ui, sans-serif; }
-  .tt-row { display: block; box-sizing: border-box; background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); padding: 32px 32px 30px; margin-top: 24px; }
+  /* before and after, laid out like CLARIS: name and toggle, the screen, then what changed. No card around it. */
+  .tt-row { display: block; margin-top: 56px; }
   .tt-row:first-child { margin-top: 0; }
-  .tt-rows { counter-reset: tt; }
-  .tt-row { counter-increment: tt; }
-  .tt-label::before { content: counter(tt, decimal-leading-zero) "\00a0 \00a0·\00a0 \00a0"; }
-  .tt-left { display: block; }
-  .tt-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; font-weight: 400; }
-  .tt-head { font-size: 20px; line-height: 28px; color: #141412; font-weight: 500; margin-top: 8px; max-width: 760px; }
-  .tt-body { font-size: 15px; line-height: 24px; color: #4a4a4a; font-weight: 300; margin-top: 8px; max-width: 760px; }
+  .tt-left { display: block; margin-top: 20px; }
+  .tt-label { font-size: 17px; line-height: 26px; color: #141412; font-weight: 500; }
+  .tt-head { display: inline; font-size: 16px; line-height: 24px; color: #141412; font-weight: 500; }
+  .tt-body { display: inline; font-size: 16px; line-height: 24px; color: #4a4a4a; font-weight: 400; margin-left: .3em; }
   /* markit Final Experience: big phones, so the interface can be read */
   .mk-final { height: auto; }
   .mk-ft { width: 100%; max-width: 440px; }
@@ -532,16 +530,17 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   /* before and after: the same card and switch as CLARIS */
   .tt-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .cl-tg { display: flex; gap: 2px; width: fit-content; flex: none; border: 1px solid #e5e7eb; border-radius: 10px; padding: 3px; }
-  .tt-shot { margin-top: 20px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #f3f5f6; }
+  .tt-shot { margin-top: 16px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #f3f5f6; }
   .tt-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1692 / 880; }
-  .tt-sol { display: block; margin-top: 18px; font-size: 15px; line-height: 24px; color: #141412; }
-  .tt-sol-l { display: inline; margin-right: 8px; font-size: 15px; line-height: 24px; color: #141412; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 0; }
-  .tt-sol-t { display: inline; font-size: 15px; line-height: 24px; color: #141412; font-weight: 400; margin: 0; }
-  .cs-m .tt-row { display: block !important; padding: 22px 18px 22px; margin-top: 16px; }
+  .tt-sol { display: block; margin-top: 8px; font-size: 16px; line-height: 24px; color: #141412; }
+  .tt-sol-l { display: inline; margin-right: 8px; font-size: 16px; line-height: 24px; color: #141412; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 0; }
+  .tt-sol-t { display: inline; font-size: 16px; line-height: 24px; color: #4a4a4a; font-weight: 400; margin: 0; }
+  .cs-m .tt-row { display: block !important; margin-top: 40px; }
+  .cs-m .tt-row:first-child { margin-top: 0; }
   .cs-m .tt-shot { margin-top: 16px; }
-  .cs-m .tt-sol { display: block !important; margin-top: 14px; }
-  .cs-m .tt-sol-l { display: inline; margin-right: 8px; font-size: 15px; line-height: 24px; color: #141412; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 0; }
-  .cs-m .tt-sol-t { display: inline; font-size: 15px; line-height: 24px; color: #141412; font-weight: 400; margin: 0; }
+  .cs-m .tt-sol { display: block !important; margin-top: 8px; }
+  .cs-m .tt-sol-l { display: inline; margin-right: 8px; font-size: 16px; line-height: 24px; color: #141412; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 0; }
+  .cs-m .tt-sol-t { display: inline; font-size: 16px; line-height: 24px; color: #4a4a4a; font-weight: 400; margin: 0; }
   .cs-m .mt-row { display: block !important; padding: 22px 0 24px; }
   .cs-m .mt-row > .mt-title { margin-bottom: 14px !important; }
   .cs-m .mo-rows { gap: 40px; }
@@ -633,7 +632,6 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
   .ty-aa div { display: flex; flex-direction: column; gap: 6px; }
   .ty-aa b { color: #141420; line-height: 1; }
   .ty-aa small { font-size: 12px; color: #6e737d; }
-  .ty-check { position: absolute; top: 0; right: 0; line-height: 0; }
   .cs-corner { position: absolute; top: 1px; right: 1px; line-height: 0; overflow: hidden; z-index: 2; }
 
   .jp-demo { width: 100%; }
@@ -1111,6 +1109,14 @@ const next = idx < 0 ? listed.slice(0, 2) : [1, 2].map((n) => listed[(idx + n) %
           f.el.style.transform = `scale(${s})`;
           f.el.style.marginRight = `${-f.w * (1 - s)}px`;
           f.el.style.marginBottom = `${-f.h * (1 - s)}px`;
+        }
+        // the check ribbon is a marker, not part of the picture: it stays the same size on every card
+        const tick = f.el.querySelector(':scope > .cs-corner');
+        if (tick) {
+          const k = f.el.style.transform ? s : 1;
+          tick.style.transformOrigin = 'top right';
+          tick.style.transform = `scale(${1 / k})`;
+          tick.style.borderTopRightRadius = `${13 * k}px`;
         }
       }
     };
