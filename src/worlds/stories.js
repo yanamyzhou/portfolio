@@ -138,9 +138,9 @@ export function markit(a) {
 export function design(a) {
   const say = (t) => a.onsay?.(t);
   const SKY = [
-    ['Creativity', 'creative direction for the whole event', 5, [[118, 66], [150, 34], [159, 43], [127, 75], [112, 81]], 'M118 66L150 34L159 43L127 75L112 81ZM118 66L127 75M142 42L151 51'],
-    ['Collaboration', 'a team of five designers', -5, [[136, 26], [163, 44], [153, 74], [119, 74], [109, 44]], 'M136 26L163 44L153 74L119 74L109 44Z'],
-    ['Design', 'one brand, from the mascots to the website', 13, [[108, 36], [108, 76], [164, 76], [164, 36], [136, 56]], 'M108 36V76H164V36ZM108 76Q136 20 164 76'],
+    ['Creativity', 'setting the creative direction', 5, [[118, 66], [150, 34], [159, 43], [127, 75], [112, 81]], 'M118 66L150 34L159 43L127 75L112 81ZM118 66L127 75M142 42L151 51'],
+    ['Collaboration', 'five designers and one developer', -5, [[136, 26], [163, 44], [153, 74], [119, 74], [109, 44]], 'M136 26L163 44L153 74L119 74L109 44Z'],
+    ['Design', 'one cohesive website', 13, [[108, 36], [108, 76], [164, 76], [164, 36], [136, 56]], 'M108 36V76H164V36ZM108 76Q136 20 164 76'],
   ];
   const turtle = a.add('turtle', 206, 50); a.add('tripod', 166, 108);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
