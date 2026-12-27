@@ -6,14 +6,13 @@ import { GLAZES, type Glaze } from './glazes-list';
 import { Stage, type View } from './scene';
 
 type Step = 'idle' | 'sculpt' | 'glaze' | 'fire' | 'reveal';
-type Mode = 'dip' | 'paint' | 'band';
+type Mode = 'dip' | 'paint';
 const HINTS = {
   sculpt: 'Drag the clay to shape your vase.',
   tall: 'Pull the rim to change the height.',
   still: 'Wheel stopped. Press in uneven shapes.',
   dip: 'Pick a glaze to dip your vase.',
-  paint: 'Brush it on. Drag beside the vase to turn it.',
-  band: 'Press the vase to paint a band as it turns.',
+  paint: 'Brush it on. Use the Turn arrows to paint every side.',
 };
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
@@ -75,7 +74,7 @@ export function pottery(root: HTMLElement) {
   function setFinish(f: number) { finish = want.finish = f; press('[data-finish]', (b) => +b.dataset.finish! === f); }
   function setMode(m: Mode) {
     mode = m; press('[data-mode]', (b) => b.dataset.mode === m);
-    $('[data-brush]').hidden = m === 'dip'; $('[data-band]').hidden = m !== 'band';
+    $('[data-brush]').hidden = m === 'dip';
     if (m !== 'dip' && !glaze) pick(GLAZES[2]);
     hint(HINTS[m]);
   }
@@ -136,7 +135,6 @@ export function pottery(root: HTMLElement) {
       focus('[data-glaze]');
     },
     fire: kiln,
-    band: () => { if (glaze && !ring) { coats.mark(); ring = { t: +$<HTMLInputElement>('[data-in="bandAt"]').value, turned: 0, last: null, held: false }; sync(); } },
     again: () => { busy = true; swap(() => { clay.reset(); coat.clear(); shapes.clear(); coats.clear(); glaze = null; touched = false; press('[data-glaze]', () => false); $('.pot__name').textContent = 'Pick a glaze'; $<HTMLInputElement>('[data-in="name"]').value = ''; setFinish(0.5); setMode('dip'); stage.gallery(false); want.fired = stage.u.uFired.value = 0; go('sculpt'); busy = false; }); inView(); },
     save: () => {
       const name = $<HTMLInputElement>('[data-in="name"]').value.trim(), H = clay.h, W = clay.widest() * 2;
@@ -190,7 +188,23 @@ export function pottery(root: HTMLElement) {
   }
   type Grab = { x: number; y: number; t: number; r: number; h: number; side: number; rim: boolean; px: number; py: number };
   let grab: Grab | null = null, spinning: { x: number; id: number } | null = null, painting: { u: number; v: number } | null = null;
-  let ring: { t: number | null; turned: number; last: number | null; held: boolean } | null = null;
+
+  /* ---------- turning: tap an arrow for a step, hold it to keep going; the arrow keys do the same, even mid-stroke ---------- */
+  let queued = 0, holding = 0, holdTimer = 0;
+  const release = () => { clearTimeout(holdTimer); holding = 0; };
+  all<HTMLButtonElement>('[data-turn]').forEach((b) => {
+    const dir = +b.dataset.turn!;
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; queued += dir * 0.5; vel = 0; hideHint(); release(); holdTimer = window.setTimeout(() => (holding = dir), 280); });
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((t) => b.addEventListener(t, release));
+    b.addEventListener('click', (e) => { if (!e.detail) { queued += dir * 0.5; vel = 0; } }); // keyboard
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  });
+  addEventListener('keydown', (e) => {
+    if (step !== 'glaze' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const at = document.activeElement;
+    if (!painting && !(at && root.contains(at) && !at.matches('input'))) return;
+    e.preventDefault(); queued += e.key === 'ArrowLeft' ? -0.2 : 0.2; vel = 0;
+  });
   const works = () => step === 'sculpt' || (step === 'glaze' && mode !== 'dip');
 
   // a finger on the clay shapes it; a finger anywhere else still scrolls the page
@@ -206,7 +220,6 @@ export function pottery(root: HTMLElement) {
       grab = { x: s.x, y: s.y, t: rim ? 1 : s.t, r: speed ? clay.mean(s.t) : clay.at((side > 0 ? 0 : Math.PI) + turn, s.t), h: clay.h, side, rim, px: s.x, py: s.y };
       cur.classList.add('down'); hideHint();
     } else if (step === 'glaze' && mode === 'paint' && s.hit && glaze) { coats.mark(); painting = { u: s.hit.angle, v: s.hit.t }; stroke(s.hit.angle, s.hit.t); hideHint(); }
-    else if (step === 'glaze' && mode === 'band' && s.hit && glaze && !ring) { coats.mark(); ring = { t: null, turned: 0, last: null, held: true }; hideHint(); }
     else if (step === 'glaze' || step === 'reveal') spinning = { x: e.clientX, id: e.pointerId };
     else return;
     cv.setPointerCapture(e.pointerId); sync();
@@ -239,7 +252,6 @@ export function pottery(root: HTMLElement) {
       if (!moved) shapes.drop(); else if (!touched) { touched = true; hint(HINTS.tall, 4200); }
       grab = null; cur.classList.remove('down');
     }
-    if (ring) ring.held = false;
     painting = null; spinning = null; sync();
   };
   cv.addEventListener('pointerup', let_go); cv.addEventListener('pointercancel', let_go); cv.addEventListener('lostpointercapture', let_go);
@@ -256,8 +268,10 @@ export function pottery(root: HTMLElement) {
     if (gap < 0.5) { seen++; slow += gap; if (seen === 45) { if (slow / seen > 0.026 && dpr > 1) { dpr = Math.max(1, dpr * 0.75); stage.renderer.setPixelRatio(dpr); fit(); } seen = 0; slow = 0; } }
 
     const resting = (window as any).isStill(); // no turning on its own for people who ask for less motion
-    const goal = step === 'idle' ? (resting ? 0 : 0.5) : step === 'sculpt' ? speed * 5.5 : step === 'glaze' ? (ring ? 5.5 : mode === 'dip' && !resting ? 0.45 : 0) : step === 'fire' ? 0.5 : resting ? 0 : 0.22;
-    if (!spinning) { vel = near(vel, goal, dt, ring ? 5 : 1.8); turn += vel * dt; }
+    const goal = step === 'idle' ? (resting ? 0 : 0.5) : step === 'sculpt' ? speed * 5.5 : step === 'glaze' ? (mode === 'dip' && !resting ? 0.45 : 0) : step === 'fire' ? 0.5 : resting ? 0 : 0.22;
+    if (!spinning && !holding) { vel = near(vel, goal, dt, 1.8); turn += vel * dt; }
+    const stepped = queued * (1 - Math.exp(-dt * 10)), swung = stepped + holding * dt * 2.2;
+    queued -= stepped; turn += swung;
     stage.pot.rotation.y = turn; stage.wheel.getObjectByName('spin')!.rotation.y = turn;
 
     if (grab) {
@@ -266,16 +280,8 @@ export function pottery(root: HTMLElement) {
       stage.u.uHover.value = g.rim ? 1 : Math.min(1, Math.max(0, g.t + dy / clay.h));
       if (!sliders.hidden) sync();
     }
-    if (ring && glaze) {
-      let a: number | null = null, v = ring.t ?? 0;
-      if (ring.t !== null) a = Math.PI / 2 + turn;
-      else { const s = spot(last.x, last.y); if (s.hit) { a = s.hit.angle; v = s.hit.t; } }
-      if (a !== null) {
-        if (ring.last !== null) { ring.turned += Math.abs(Math.atan2(Math.sin(a - ring.last), Math.cos(a - ring.last))); stroke(a, v); } else { painting = { u: a, v }; stroke(a, v); }
-        ring.last = a;
-        if (!ring.held && ring.turned > 6.6) { ring = null; painting = null; sync(); } else painting = { u: a, v };
-      } else if (!ring.held) { ring = null; painting = null; }
-    }
+    // a brush held still while the vase turns under it keeps painting
+    if (painting && Math.abs(swung) > 1e-4) { stage.pot.updateMatrixWorld(); const p = spot(last.x, last.y); if (p.hit) stroke(p.hit.angle, p.hit.t); }
     coat.step(dt);
     if (fire >= 0) firing(dt);
 

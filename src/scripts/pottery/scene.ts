@@ -209,8 +209,8 @@ export class Stage {
     this.view = was; this.u.uHoverA.value = hover; r.setPixelRatio(dpr); r.setSize(this.w, this.h, false); this.aim(); this.render();
     const font = (px: number, wt: number) => `${wt} ${px}px "Figtree Variable", Figtree, system-ui, sans-serif`;
     g.textAlign = 'center'; g.fillStyle = '#733559'; let px = 92; g.font = font(px, 500);
-    const title = name || 'One of a kind.'; while (g.measureText(title).width > W * 0.8 && px > 40) g.font = font((px -= 4), 500);
-    g.fillText(title, W / 2, H - 262); g.fillStyle = '#836A79'; g.font = font(50, 400); g.fillText(name ? 'One of a kind. Made by you.' : 'Made by you.', W / 2, H - 168);
+    if (name) { while (g.measureText(name).width > W * 0.8 && px > 40) g.font = font((px -= 4), 500); g.fillText(name, W / 2, H - 262); }
+    g.fillStyle = '#836A79'; g.font = font(50, 400); g.fillText('made on yanamyzhou.com', W / 2, H - 140);
     return out;
   }
 }
