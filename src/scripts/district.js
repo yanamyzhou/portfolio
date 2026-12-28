@@ -20,6 +20,11 @@ export function district(root) {
     ['touchend', 'touchcancel'].forEach((n) => a.addEventListener(n, () => setTimeout(() => a.classList.remove('is-on'), 260), { passive: true }));
     a.addEventListener('animationend', (e) => { if (e.animationName === 'dxSheen') a.classList.remove('is-glint'); });
   });
+  // previews are fetched the first time anyone comes near the district. Escape puts one away until you leave
+  const fetchCards = () => root.querySelectorAll('img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  ['pointerover', 'focusin'].forEach((n) => root.addEventListener(n, fetchCards, { once: true }));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') links.forEach((a) => a.matches('.is-on, :focus') && a.classList.add('no-card')); });
+  links.forEach((a) => ['pointerleave', 'blur'].forEach((n) => a.addEventListener(n, () => a.classList.remove('no-card'))));
   addEventListener('pageshow', () => links.forEach((a) => a.classList.remove('is-on', 'is-lens', 'is-glint')));
 
   let seen = false;
@@ -43,7 +48,9 @@ export function district(root) {
   const next = (ms) => { clearTimeout(timer); timer = setTimeout(live, ms); };
   const live = () => {
     if (!awake()) return;
-    if (turn++ % 2) { const free = links.filter((a) => !a.classList.contains('is-on')); free[Math.floor(Math.random() * free.length)]?.classList.add('is-glint'); }
+    if (turn % 3 === 2 && document.documentElement.dataset.theme === 'dark') { // someone turns a light off, and later on again
+      turn++; const rooms = [...root.querySelectorAll('.dx-m > .lw')], w = rooms[Math.floor(Math.random() * rooms.length)]; if (w) { w.style.transitionDuration = '1.2s'; w.style.opacity = 0.12; setTimeout(() => { w.style.opacity = ''; setTimeout(() => { w.style.transitionDuration = ''; }, 1300); }, 9000); }
+    } else if (turn++ % 2) { const free = links.filter((a) => !a.classList.contains('is-on')); free[Math.floor(Math.random() * free.length)]?.classList.add('is-glint'); }
     else { root.classList.add('is-breeze'); setTimeout(() => root.classList.remove('is-breeze'), 4800); }
     next(wait(11, 21));
   };

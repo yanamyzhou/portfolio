@@ -5,27 +5,26 @@
  */
 import { projects } from '../site.js';
 import { buildings, wide, tall, stages } from '../district/district.mjs';
-import { css2, defs } from '../district/materials.mjs';
-const label = { claris: 'CLARIS', jpmorganchase: 'Loan portal', markit: 'markit', 'orange-county-designathon': 'Designathon' };
+const label = { claris: 'CLARIS', jpmorganchase: 'Commercial Loan Portal', markit: 'markit', 'orange-county-designathon': 'Designathon' };
 const art = Object.fromEntries(buildings().map((b) => [b.slug, b]));
-const list = projects.filter((x) => !x.hidden && x.slug in art).map((x) => ({ ...art[x.slug], label: label[x.slug] }));
+const list = projects.filter((x) => !x.hidden && x.slug in art).map((x) => ({ ...art[x.slug], label: label[x.slug], blurb: x.blurb }));
 const W = wide(), T = tall(), r = (v) => Math.round(v * 100) / 100;
 const pos = ({ place: { wide: a, tall: b } }) => `--l:${r(a.l)}%;--t:${r(a.t)}%;--w:${r(a.w)}%;--l2:${r(b.l)}%;--t2:${r(b.t)}%;--w2:${r(b.w)}%;--y:${r(a.label)}%;--y2:${r(b.label)}%`;
 ---
-<style is:inline set:html={css2()}></style>
-<div class="dx" role="group" aria-label="Projects, each shown as a building" style={`--ar:${stages.wide.w}/${stages.wide.h};--ar2:${stages.tall.w}/${stages.tall.h}`}>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs set:html={defs}></defs></svg>
+<div class="dx dx-town" role="group" aria-label="Projects, each shown as a building" style={`--ar:${stages.wide.w}/${stages.wide.h};--ar2:${stages.tall.w}/${stages.tall.h}`}>
   <div class="dx-stage">
     <div class="dx-layer dx-wide" data-depth="1" set:html={W.back}></div>
     <div class="dx-layer dx-tall" set:html={T.back}></div>
     <div class="dx-row" data-depth="2.5">
       {list.map((b) => (
         <a class={`dx-b dx-${b.slug}`} href={`/work/${b.slug}/`} style={pos(b)}>
-          <span class="dx-art" style={`aspect-ratio:${r(b.ratio)}`}>
+          <span class="dx-art" style={`aspect-ratio:${b.ratio.toFixed(5)}`}>
             <Fragment set:html={b.shadow} />
             <span class="dx-lift"><Fragment set:html={b.draft} /><Fragment set:html={b.art} /></span>
           </span>
-          <span class="dx-label"><span>{b.label}</span></span>
+          <Fragment set:html={b.hit} />
+          <span class="dx-label"><span class="dx-name">{b.label}</span><svg class="dx-go" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1.6 7h10.6M8.4 3.2 12.2 7l-3.8 3.8" /></svg></span>
+          <span class="dx-card" aria-hidden="true"><img data-src={`/images/district/${b.slug}.webp`} alt="" width="84" height="56" decoding="async" /><span>{b.blurb}</span></span>
         </a>
       ))}
     </div>
@@ -36,58 +35,64 @@ const pos = ({ place: { wide: a, tall: b } }) => `--l:${r(a.l)}%;--t:${r(a.t)}%;
 <script is:inline>
   // the drawing becomes a building once per visit; after that, and for anyone who prefers less motion, it is simply there
   (function () {
-    var d = document.querySelector('.dx'), seen = 1;
+    var d = document.querySelector('.dx-town'), seen = 1;
     try { seen = sessionStorage.getItem('dx-seen'); sessionStorage.setItem('dx-seen', '1'); } catch (e) {}
     if (!seen && !isStill()) { d.classList.add('dx-new'); setTimeout(function () { d.classList.remove('dx-new'); }, 1150); }
   })();
 </script>
 <script>
   import { district } from '../scripts/district.js';
-  const root = document.querySelector<HTMLElement>('.dx');
+  const root = document.querySelector<HTMLElement>('.dx-town');
   if (root) district(root);
 </script>
 
 <style is:global>
   @property --lens { syntax: '<length>'; inherits: true; initial-value: 0px; }
-  .dx { --e: cubic-bezier(.22, 1, .36, 1); --lit: 0; container-type: inline-size; width: 100%; }
-  [data-theme="dark"] .dx { --lit: .94; }
+  .dx-town { --e: cubic-bezier(.22, 1, .36, 1); container-type: inline-size; width: 100%; }
   .dx-stage { position: relative; aspect-ratio: var(--ar); }
   .dx svg { display: block; overflow: visible; }
   .dx-layer { position: absolute; inset: 0; pointer-events: none; }
   .dx-layer svg { width: 100%; height: 100%; }
   .dx-tall { display: none; }
   /* the plaza dissolves into the page on every side */
-  .dx-g { -webkit-mask: radial-gradient(50% 50% at 50% 60%, #000 30%, rgba(0,0,0,.55) 66%, transparent 98%); mask: radial-gradient(50% 50% at 50% 60%, #000 30%, rgba(0,0,0,.55) 66%, transparent 98%); inset: -4% -3% -14%; width: 106% !important; height: 118% !important; position: absolute; }
+  .dx-g { -webkit-mask: radial-gradient(50% 50% at 50% 60%, #000 30%, rgba(0,0,0,.4) 60%, transparent 88%); mask: radial-gradient(50% 50% at 50% 60%, #000 30%, rgba(0,0,0,.4) 60%, transparent 88%); inset: -4% -3% -14%; width: 106% !important; height: 118% !important; position: absolute; }
   .dx-f { position: absolute; inset: 0; }
   .dx-row { position: absolute; inset: 0; pointer-events: none; }
   .dx-row, .dx-layer { will-change: transform; }
 
-  .dx-b { position: absolute; left: var(--l); top: var(--t); width: var(--w); display: block; pointer-events: auto; color: var(--dx-soft); -webkit-tap-highlight-color: transparent; }
+  /* the link is the building and its name, nothing in between belongs to a neighbor */
+  .dx-b { position: absolute; left: var(--l); top: var(--t); width: var(--w); display: block; pointer-events: none; color: var(--dx-soft); -webkit-tap-highlight-color: transparent; }
+  .dx-b .dx-hit { position: absolute; inset: 0; width: 100%; height: 100%; } .dx-hit path { fill: none; pointer-events: all; }
   .dx-art { position: relative; display: block; }
   .dx-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .dx-lift { position: absolute; inset: 0; transition: transform .22s var(--e); }
   .dx-s { transform-origin: 40% 92%; transition: opacity .22s var(--e), transform .22s var(--e); opacity: .86; }
-  .dx-label { position: absolute; left: 50%; top: var(--y); transform: translateX(-50%); padding: 12px 12px 8px; font-size: 15px; font-weight: 500; line-height: 20px; white-space: nowrap; transition: color .18s ease; }
-  .dx-label span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .22s var(--e); }
+  .dx-label { position: absolute; left: 50%; top: var(--y); transform: translateX(-50%); display: flex; align-items: center; gap: 7px; padding: 12px 10px 10px; font-size: 16px; font-weight: 500; line-height: 22px; letter-spacing: 0; white-space: nowrap; pointer-events: auto; color: var(--dx-ink); }
+  .dx-name { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .22s var(--e); }
+  .dx-go { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; opacity: .62; transition: transform .22s var(--e), opacity .22s ease; }
+  /* what is inside: a small card under the name, once you have stayed a moment. It sits in the gap above the projects and covers nothing */
+  .dx-card { position: absolute; left: 50%; top: var(--y); width: 300px; margin: 44px 0 0 -150px; padding: 7px 12px 7px 7px; display: flex; align-items: center; gap: 12px; border-radius: 11px; background: #FFFEFC; box-shadow: 0 0 0 1px rgba(60, 54, 46, .1), 0 1px 2px rgba(60, 54, 46, .08), 5px 9px 20px -6px rgba(60, 54, 46, .22); font-size: 13px; line-height: 1.36; letter-spacing: 0; color: var(--dx-soft); text-wrap: pretty; z-index: 3;
+    opacity: 0; visibility: hidden; transform: translateY(6px) scale(.98); transform-origin: 50% 0; transition: opacity .16s ease .12s, transform .16s ease .12s, visibility 0s .28s; pointer-events: auto; } /* a short grace, so you can reach it at an angle */
+  .dx-b.no-card .dx-card { transition-delay: 0s, 0s, .16s; }
+  .dx-card::before { content: ''; position: absolute; inset: -12px 0 100%; }
+  .dx-card img { flex: none; width: 84px; height: 56px; border-radius: 6px; object-fit: cover; }
+  [data-theme="dark"] .dx-card { background: #232A2F; box-shadow: 0 0 0 1px rgba(214, 226, 234, .13), 5px 12px 24px -6px rgba(0, 0, 0, .55); }
 
-  /* lights: evening rooms, and what wakes up when you point at a building */
-  .dx .lw { opacity: var(--lit); transition: opacity .45s var(--e); }
-  .dx .lh { opacity: 0; transition: opacity .45s var(--e); }
-  .dx .lr { fill: #F3CF95; opacity: calc(var(--lit) * .2); transition: opacity .45s var(--e); }
-  .dx .pool { fill: url(#dx-pl); opacity: calc(var(--lit) * .26); }
-  .dx .spill { fill: url(#dx-sp); opacity: calc(var(--lit) * .3); }
   .dx .kn { stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset .5s var(--e), stroke-opacity .3s; }
-  .dx .sign { font: 600 11.5px/1 'Outfit', var(--font-sans); letter-spacing: .01em; fill: #4F6B57; }
-  [data-theme="dark"] .dx .sign { fill: #FFE6BC; }
   .dx .sheen { fill: #FFF; fill-opacity: .42; }
   [data-theme="dark"] .dx .sheen { fill: #CFE3EE; fill-opacity: .16; }
-  .dx .awn, .dx .rib { transition: transform .5s var(--e); }
+  .dx .awn { transition: transform .5s var(--e); }
 
   /* pointed at, reached by keyboard, or pressed: the same answer */
   .dx-b.is-on, .dx-b:focus-visible { color: var(--dx-ink); }
   .dx-b.is-on .dx-lift, .dx-b:focus-visible .dx-lift { transform: translateY(-4px); transition-duration: .28s; }
   .dx-b.is-on .dx-s, .dx-b:focus-visible .dx-s { opacity: 1; transform: scale(1.018, 1); transition-duration: .28s; }
-  .dx-b.is-on .dx-label span, .dx-b:focus-visible .dx-label span { background-size: 100% 1px; }
+  .dx-b:is(.is-on, :focus-visible) .dx-name { background-size: 100% 1px; }
+  .dx-b:is(.is-on, :focus-visible) .dx-go { transform: translateX(3.5px); opacity: 1; }
+  @media (hover: hover) and (min-width: 1100px) {
+    .dx-b:is(.is-on, :focus-visible):not(.no-card) { z-index: 4; }
+    .dx-b:is(.is-on, :focus-visible):not(.no-card) .dx-card { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .22s ease .36s, transform .24s var(--e) .36s, visibility 0s .36s; }
+  }
   .dx-b:active .dx-lift { transform: translateY(-1px) !important; transition-duration: .1s !important; }
   .dx-b.is-on .sheen, .dx-b:focus-visible .sheen, .dx-b.is-glint .sheen { animation: dxSheen .65s cubic-bezier(.65, 0, .35, 1) both; }
   .dx-b.is-glint:not(.is-on) .sheen { animation-duration: 2.6s; }
@@ -97,7 +102,10 @@ const pos = ({ place: { wide: a, tall: b } }) => `--l:${r(a.l)}%;--t:${r(a.t)}%;
   .dx-claris.is-on .kn, .dx-claris:focus-visible .kn { stroke-dashoffset: 0; stroke-opacity: .75; }
   .dx-markit:is(.is-on, :focus-visible) .lw, .dx-orange-county-designathon:is(.is-on, :focus-visible) .lw { opacity: .96; }
   .dx-markit:is(.is-on, :focus-visible) .awn { transform: translateY(.9px) skewX(-.35deg); }
-  .dx-orange-county-designathon:is(.is-on, :focus-visible) .rib { transform: translate(2px, -3.5px); }
+  .dx .glide { fill: none; stroke: #FFF; stroke-width: 6; stroke-linecap: round; stroke-opacity: .5; stroke-dasharray: 16 200; stroke-dashoffset: 18; }
+  [data-theme="dark"] .dx .glide { stroke: #FFE3BC; stroke-opacity: .34; }
+  .dx-orange-county-designathon:is(.is-on, :focus-visible) .glide { animation: dxGlide .7s .05s cubic-bezier(.45, 0, .3, 1) both; }
+  @keyframes dxGlide { to { stroke-dashoffset: -101; } }
   .dx-b:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 8px; }
 
   /* the construction drawing underneath */
@@ -131,8 +139,6 @@ const pos = ({ place: { wide: a, tall: b } }) => `--l:${r(a.l)}%;--t:${r(a.t)}%;
 
   /* evening falls over the whole district at once, while the rest of the page turns as it always has */
   html.is-turning .dx-stage { view-transition-name: district; }
-  html.is-turning::view-transition-group(district) { animation-duration: .8s; }
-  html.is-turning::view-transition-old(district), html.is-turning::view-transition-new(district) { animation-duration: .8s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 
   html:has(.dx-b:hover) .cursor .cursor__dot { transform: scale(.58); opacity: .8; transition: transform .2s ease, opacity .2s ease; }
 
@@ -141,8 +147,9 @@ const pos = ({ place: { wide: a, tall: b } }) => `--l:${r(a.l)}%;--t:${r(a.t)}%;
     .dx-stage { aspect-ratio: var(--ar2); }
     .dx-wide { display: none; } .dx-tall { display: block; }
     .dx-b { left: var(--l2); top: var(--t2); width: var(--w2); }
-    .dx-label { top: var(--y2); }
+    .dx-label { top: var(--y2); white-space: normal; text-align: center; width: max-content; max-width: min(46cqw, 190px); font-size: 15px; line-height: 20px; display: block; }
+    .dx .dx-go { display: inline-block; margin: 0 -20px 0 6px; vertical-align: -2px; }
   }
-  @media (prefers-reduced-motion: reduce) { .dx-b.is-on .dx-lift, .dx-b:focus-visible .dx-lift { transform: none; } .dx .sheen, .dx .sway { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .dx-b.is-on .dx-lift, .dx-b:focus-visible .dx-lift { transform: none; }   .dx .sheen, .dx .sway, .dx .glide { animation: none !important; } }
   @media (forced-colors: active) { .dx { forced-color-adjust: none; } .dx-label { color: CanvasText; background: Canvas; } }
 </style>

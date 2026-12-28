@@ -1,5 +1,5 @@
 /** The four project buildings. Origin is the front left corner at ground level. */
-import { Pen, p, random, hull as hullOf } from './pen.mjs';
+import { Pen, p, random, facing, onFront, hull as hullOf } from './pen.mjs';
 import { tree, grass, shrub, planter, person, ell } from './nature.mjs';
 
 /** 01 CLARIS: a research building. Open at the base, a clear bay in the middle where you can see how the floors connect. */
@@ -27,7 +27,7 @@ export function claris() {
   g.on(F, 'rf', [56, 42], [72, 42], [58, 1], [42 + 2, 1]).on(F, 'rf2', [134, 42], [156, 42], [142, 1], [120, 1]);
   g.window(R, 'conc', 36, 2, 88, 40, 5, { bars: [0.25, 0.5, 0.75], rails: [0.72], lit: true });
   // everything under the overhang is in shade
-  g.quad(F, 'sh', 14, 24, 186, 46).quad(F, 'sh2', 14, 12, 186, 24).quad(R, 'sh', 14, 36, 96, 46);
+  g.quad(F, 'sh', 14, 32, 186, 46).quad(F, 'sh', 14, 22, 186, 46).quad(F, 'sh2', 14, 10, 186, 22).quad(R, 'sh', 14, 32, 96, 46).quad(R, 'sh2', 14, 24, 96, 32);
   s.shape('spill', [[44, 14, 0], [164, 14, 0], [176, -34, 0], [26, -34, 0]]);
   g.box('conc', 96, 6, 0, 38, 8, 1.6, { wire: false });
 
@@ -48,11 +48,11 @@ export function claris() {
   // the clear bay: floors, a stair that climbs through all three, and the lines that tie them together
   const a = 109, b = 167;
   g.room(F, a, z0 + 3, b, z1 - 3, (i) => {
-    i.shape('inb', [[90, 52, 40], [190, 52, 40], [190, 52, 190], [90, 52, 190]]).shape('inc', [[a, 0, 40], [a, 52, 40], [a, 52, 190], [a, 0, 190]]);
+    i.shape('cb', [[90, 52, 40], [190, 52, 40], [190, 52, 190], [90, 52, 190]]).shape('cb2', [[a, 0, 40], [a, 52, 40], [a, 52, 190], [a, 0, 190]]);
     for (let k = 0; k < 11; k++) i.line('ml', [100 + k * 8, 52, 40], [100 + k * 8, 52, 190]);
     for (let l = 0; l < 4; l++) {
       const v = z0 + 2 + l * lv, w = [0, 26, 14, 30][l];
-      i.box('fros', 80, w, v - 3, 120, 60, 3.4, { wire: false });
+      i.quad(i.front(52), 'sh2', 80, v + 27, 200, v + 39); i.box('fros', 80, w, v - 3, 120, 60, 3.4, { wire: false });
       if (l < 3) {
         i.line('lt', [112, 40, v + 37], [170, 40, v + 37]);
         i.box('oak', 120 + l * 9, 38, v + 0.4, 20, 7, 7, { wire: false }); person(i, [150, 124, 156][l], [34, 40, 34][l], v + 0.4, { coat: ['pe3', 'pe2', 'terrf'][l], step: 0, h: 16 });
@@ -72,7 +72,7 @@ export function claris() {
   g.open('knit').line('kn', [a, 0, z0 + 27], [b, 0, z0 + 27], [b, 0, z0 + 27 + lv], [a, 0, z0 + 27 + lv], [a, 0, z0 + 27 + lv * 2], [b, 0, z0 + 27 + lv * 2]).close();
   for (const u of [a, 128.3, 147.6, b]) g.rule(F, 'mu', [u, z0 + 3], [u, z1 - 3]);
   for (let l = 1; l < 3; l++) g.rule(F, 'mu', [a, z0 + 2 + l * lv], [b, z0 + 2 + l * lv]);
-  g.on(F, 'rf', [a + 14, z1 - 3], [a + 32, z1 - 3], [a, z0 + 52], [a, z0 + 88]).on(F, 'rf2', [a + 38, z1 - 3], [a + 44, z1 - 3], [a + 6, z0 + 3], [a, z0 + 3]);
+  g.on(F, 'rf2', [a + 14, z1 - 3], [a + 32, z1 - 3], [a, z0 + 52], [a, z0 + 88]).on(F, 'rf2', [a + 38, z1 - 3], [a + 44, z1 - 3], [a + 6, z0 + 3], [a, z0 + 3]);
   for (const u of [a - 1.6, b]) g.quad(F, 'grapf', u, z0 + 3, u + 1.6, z1 - 3);
 
   // floor bands, then vertical fins in front of them, each with its own thin shadow
@@ -129,7 +129,7 @@ export function loan() {
   // base course
   g.box('conc', -1.5, -1.5, 0, W + 3, 1.5, 7, { wire: false }); g.box('conc', W, -1.5, 0, 1.5, D + 1.5, 7, { wire: false });
   // window bays: nine across, six deep. The middle three make room for the entrance
-  const bay = W / 9, dep = 6.5, win = (w, u, v0, v1, o = {}) => g.window(w, 'lime', u, v0, u + 11.4, v1, dep, o);
+  const bay = W / 9, dep = 8, win = (w, u, v0, v1, o = {}) => g.window(w, 'lime', u, v0, u + 11.4, v1, dep, { glass: 'lg', ...o });
   for (let c = 0; c < 9; c++) {
     const u = c * bay + 4.5, mid = c > 2 && c < 6;
     if (!mid) win(F, u, 16, 52, { rails: [0.68], lit: r() < 0.6 });
@@ -143,11 +143,11 @@ export function loan() {
     g.quad(R, 'laves', u, 99, u + 2, 106.5);
   }
   // slim projecting fins between the upper bays, each casting its own shadow
-  for (let c = 0; c <= 9; c++) { const u = Math.min(c * bay, W - 1.2) + (c === 0 ? 1.2 : 0); g.quad(F, 'sh2', u + 1.2, 62, u + 4, 142).quad(F, 'limet', u - 1.2, 60, u + 1.2, 142); }
-  for (let c = 0; c <= 6; c++) g.quad(R, 'limed', Math.min(c * 20 - 0.6, D - 1.6), 60, Math.min(c * 20 + 1, D), 142);
+  for (let c = 0; c <= 9; c++) { const u = Math.min(c * bay, W - 1.2) + (c === 0 ? 1.2 : 0); g.quad(F, 'sh', u + 1.2, 62, u + 4.4, 142).quad(F, 'limet', u - 1.6, 60, u + 1.2, 142).quad(F, 'limes', u + 0.5, 60, u + 1.2, 142); }
+  for (let c = 0; c <= 6; c++) g.quad(R, 'limef', Math.min(c * 20 - 0.8, D - 1.8), 60, Math.min(c * 20 + 0.8, D), 142).quad(R, 'sh', Math.min(c * 20 + 0.8, D), 60, Math.min(c * 20 + 2.6, D), 142);
   g.trace(F, [[0, 99], [W, 99]], false).trace(F, [[0, 106.5], [W, 106.5]], false);
   // belt course
-  g.quad(F, 'sh2', 0, 53, W, 57); g.box('lime', -2, -2, 57, W + 4, 2, 4, { wire: false }); g.box('lime', W, -2, 57, 2, D + 2, 4, { wire: false });
+  g.quad(F, 'sh', 0, 52.5, W, 57).quad(R, 'sh2', 0, 52, D, 57); g.box('lime', -2, -2, 57, W + 4, 2, 4, { wire: false }); g.box('lime', W, -2, 57, 2, D + 2, 4, { wire: false });
   // the entrance: one tall glazed opening and the hall behind it
   const a = 3 * bay + 3, b = 6 * bay - 3;
   g.room(F, a, 7.8, b, 53, (i) => {
@@ -156,9 +156,11 @@ export function loan() {
     for (const y of [16, 32, 46]) i.box('lime', a + 5, y, 7.8, 5, 5, 70, { wire: false }).line('lt', [a + 14, y, 50], [b + 10, y, 50]);
     i.box('oak', 82, 40, 7.8, 32, 6, 9, { wire: false }); person(i, 98, 34, 7.8, { coat: 'pe2', step: 0, h: 16 }); person(i, 88, 16, 7.8, { coat: 'pe1', bag: true, h: 16 });
   });
-  g.quad(F, 'lr', a, 7.8, b, 53).quad(F, 'sh2', a, 44, b, 53);
+  g.quad(F, 'lr', a, 7.8, b, 53).quad(F, 'sh', a, 36, b, 53).quad(F, 'sh2', a, 24, b, 36).quad(F, 'sh', a, 7.8, a + 5, 53);
   for (let k = 1; k < 6; k++) g.rule(F, k === 3 ? 'po' : 'mu', [a + (b - a) * k / 6, 7.8], [a + (b - a) * k / 6, k === 3 ? 34 : 53]);
   g.rule(F, 'mu', [a, 34], [b, 34]).on(F, 'rf', [a + 8, 53], [a + 20, 53], [a + 6, 7.8], [a, 7.8], [a, 24]);
+  // a stone surround, standing proud of the wall, so the way in reads from across the plaza
+  for (const u of [a - 6, b]) g.quad(F, 'sh', u + 6, 7, u + 9, 53).box('lime', u, -4.5, 5, 6, 4.5, 49, { wire: false }); g.quad(F, 'sh', a - 6, 49.5, b + 6, 53).box('lime', a - 7, -5.5, 52, b - a + 14, 5.5, 5.4, { wire: false });
   g.rule(F, 'rl', [90.5, 17], [90.5, 25]).rule(F, 'rl', [93.6, 17], [93.6, 25]);
   s.shape('spill', [[a, -24, 0], [b, -24, 0], [b + 16, -62, 0], [a - 22, -62, 0]]);
   // steps
@@ -169,7 +171,7 @@ export function loan() {
   g.box('alum', a - 9, -25, 47, b - a + 18, 25, 2.8); g.line('lt', [a - 7, -25, 46.6], [b + 7, -25, 46.6]);
   for (let k = 1; k < 7; k++) g.line('dl', [a - 9 + k * 10.4, -25, 49.8], [a - 9 + k * 10.4, 0, 49.8]);
   // cornice
-  g.quad(F, 'sh', 0, 139, W, H).quad(R, 'sh2', 0, 139, D, H);
+  g.quad(F, 'sh', 0, 137, W, H).quad(F, 'sh2', 0, 132, W, 137).quad(R, 'sh', 0, 138, D, H);
   g.box('lime', -4, -4, H, W + 8, D + 8, 5); g.box('alum', -4, -4, H + 5, W + 8, D + 8, 1, { wire: false });
   // attic, set back, with a colonnade
   const z = H + 6; g.shape('concf', [[-2, -2, z], [W + 2, -2, z], [W + 2, D + 2, z], [-2, D + 2, z]]); g.cast('sh', 18, 18, W - 36, D - 36, 26, z);
@@ -180,7 +182,7 @@ export function loan() {
   for (let c = 0; c <= 14; c++) { const u = 21 + c * 10; g.quad(F, 'sh2', u + 2.2, z, u + 4.4, z + 22).quad(F, 'limet', u, z, u + 2.2, z + 22); }
   for (let c = 0; c <= 8; c++) { const u = 19.5 + c * 9.75; g.quad(R, 'limed', u, z, u + 1.8, z + 22); }
   g.quad(F, 'sh', 18, z + 18, W - 18, z + 23); g.box('lime', 13, 13, z + 23, W - 26, D - 26, 4);
-  g.parapet('lime', 'concf', 13, 13, z + 27, W - 26, D - 26, 3, 3);
+  g.parapet('lime', 'concf', 13, 13, z + 27, W - 26, D - 26, 3.4, 5);
   // a long skylight over the hall
   g.box('alum', 50, 44, z + 27, 84, 30, 3, { wire: false }); g.shape('gf', [[52, 46, z + 30], [132, 46, z + 30], [132, 72, z + 30], [52, 72, z + 30]]).shape('lw', [[52, 46, z + 30], [132, 46, z + 30], [132, 72, z + 30], [52, 72, z + 30]]);
   for (let k = 1; k < 10; k++) g.line('ml', [52 + k * 8, 46, z + 30], [52 + k * 8, 72, z + 30]); g.line('ml', [52, 59, z + 30], [132, 59, z + 30]);
@@ -222,7 +224,7 @@ export function markit() {
   g.quad(F, 'sagef', 170, 20, 186, 36).quad(F, 'cremt', 171.4, 21.4, 184.6, 34.6); for (let k = 0; k < 4; k++) g.rule(F, 'dl', [173.4, 31.6 - k * 2.6], [182 - (k % 2) * 3, 31.6 - k * 2.6]);
   // fascia and the shop's own name
   g.quad(F, 'cremf', 0, 47, W, 62).rule(F, 'se', [0, 47], [W, 47]);
-  { const [x, y] = p(17, 0, 51.4); g.raw(`<text class="sign" transform="matrix(.866 .227 0 .891 ${x.toFixed(1)} ${y.toFixed(1)})">markit</text>`); }
+  g.raw(`<text class="sign" transform="${onFront(17, 51.4)}">markit</text>`);
   // side wall
   g.quad(R, 'oaks', 0, 5, 26, 58); for (let u = 2; u < 26; u += 2.6) g.rule(R, 'wd', [u, 5], [u, 58]);
   g.window(R, 'crem', 34, 14, 66, 46, 4, { bars: [0.33, 0.66], rails: [0.7], lit: true }); g.window(R, 'crem', 74, 14, 104, 46, 4, { bars: [0.5], rails: [0.7], lit: true });
@@ -240,7 +242,7 @@ export function markit() {
   const x0 = 88, z = 65, h = 52, w2 = W - x0 + 2; g.cast('sh2', x0, 4, w2, D - 8, 20, z);
   g.box('oak', x0, 2, z, w2, D - 6, h); F = g.front(2); R = g.side(x0 + w2);
   for (let u = x0 + 2.6; u < x0 + w2; u += 3) g.rule(F, 'wd', [u, z], [u, z + h]).trace(F, u > x0 + 66 ? [[u, z], [u, z + h]] : [[u, z], [u, z + 9]], false); for (let u = 4; u < D - 5; u += 3) g.rule(R, 'wd', [u, z], [u, z + h]);
-  for (let k = 0; k < 9; k++) { const u = x0 + 2.6 + Math.floor(r() * 35) * 3; g.quad(F, k % 2 ? 'wh' : 'sh3', u, z, u + 3, z + h); }
+  for (let k = 0; k < 17; k++) { const u = x0 + 2.6 + Math.floor(r() * 35) * 3; g.quad(F, ['rf2', 'sh3', 'sh2'][k % 3], u, z, Math.min(u + 3, x0 + w2), z + h); if (k < 12) { const v = 4 + Math.floor(r() * 33) * 3; g.quad(R, ['rf2', 'sh3'][k % 2], v, z, Math.min(v + 3, D - 4), z + h); } }
   g.quad(F, 'sagef', x0 + 13, z + 9, x0 + 65, z + 42).quad(F, 'sages', x0 + 63.6, z + 9, x0 + 65, z + 42);
   g.room(F, x0 + 16, z + 12, x0 + 62, z + 39, (i) => {
     i.shape('inb', [[80, 34, z], [180, 34, z], [180, 34, z + 60], [80, 34, z + 60]]).shape('inn', [[x0 + 16, 0, z], [x0 + 16, 34, z], [x0 + 16, 34, z + 60], [x0 + 16, 0, z + 60]]).shape('fl', [[80, 2, z + 9], [180, 2, z + 9], [180, 34, z + 9], [80, 34, z + 9]]);
@@ -261,10 +263,11 @@ export function markit() {
   g.cast('sh', 12, -17, 52, 16, 9); for (let k = 0; k < 3; k++) { const x = 12 + k * 17.6; g.box('oak', x, -8, 0, 15.6, 7, 9, { wire: false }); crate(g, x, -9, 9, 15.6, 8, ['fr1', 'leaf', 'fr2', 'fr3', 'fr5', 'fr4'][k]); g.box('oak', x, -16, 0, 15.6, 7, 3, { wire: false }); crate(g, x, -17, 3, 15.6, 8, ['fr4', 'fr1', 'leaf', 'fr5', 'fr2', 'leaf'][k]); }
   g.quad(F, 'sh2', 6, 33, 162, 44);
   g.open('awn');
-  const A = 6, B = 162, yo = -13, zt = 48, zb = 45.2, N = 13;
+  const A = 6, B = 162, yo = -13, zt = 48.6, zb = 45, N = 13;
+  g.quad(F, 'sh', A, 36, B + 4, 46).shape('sages', [[A, 0, 44], [B, 0, 44], [B, yo + 1, zb - 4], [A, yo + 1, zb - 4]]);
   for (let k = 0; k < N; k++) { const u = A + (B - A) * k / N, v = A + (B - A) * (k + 1) / N; g.shape(k % 2 ? 'cremf' : 'sagef', [[u, 0, zt], [v, 0, zt], [v, yo, zb], [u, yo, zb]]); }
-  for (let k = 0; k < N; k++) { const u = A + (B - A) * k / N, v = A + (B - A) * (k + 1) / N; g.shape(k % 2 ? 'crems' : 'sages', [[u, yo, zb], [v, yo, zb], [v, yo, zb - 3.2], [u, yo, zb - 3.2]]); }
-  g.shape('sages', [[B, 0, zt], [B, yo, zb], [B, yo, zb - 3.2], [B, 0, zb - 1]]).line('hl', [A, yo, zb], [B, yo, zb]).line('hl', [A, 0, zt], [B, 0, zt]);
+  for (let k = 0; k < N; k++) { const u = A + (B - A) * k / N, v = A + (B - A) * (k + 1) / N; g.shape(k % 2 ? 'crems' : 'sages', [[u, yo, zb], [v, yo, zb], [v, yo, zb - 4.6], [u, yo, zb - 4.6]]); }
+  g.shape('sages', [[B, 0, zt], [B, yo, zb], [B, yo, zb - 4.6], [B, 0, zb - 1.6]]).line('hl', [A, yo, zb], [B, yo, zb]).line('hl', [A, 0, zt], [B, 0, zt]);
   g.close(); if (g.wires) g.wire.push('M' + [[A, 0, zt], [A, yo, zb], [B, yo, zb], [B, 0, zt]].map((q) => p(...q).map((v) => v.toFixed(1)).join(' ')).join('L'));
   person(g, 142, -30, 0, { coat: 'pe3', bag: true, step: 1 });
   return { g, s };
@@ -297,10 +300,25 @@ export function pavilion() {
   for (let k = 0; k < 4; k++) { const x = 8 + k * 14; g.shape('fross', [[x, 38, H], [x + 9, 38, H], [x + 9, 38, H + 8], [x, 38, H + 2]]).shape('gf', [[x, 38, H + 2], [x + 9, 38, H + 8], [x + 9, 88, H + 8], [x, 88, H + 2]]).shape('lw', [[x, 38, H + 2], [x + 9, 38, H + 8], [x + 9, 88, H + 8], [x, 88, H + 2]]).shape('fross', [[x + 9, 38, H], [x + 9, 88, H], [x + 9, 88, H + 8], [x + 9, 38, H + 8]]).line('hl', [x, 38, H + 2], [x + 9, 38, H + 8], [x + 9, 88, H + 8]); }
 
   // the drum. Angles -150 to 30 degrees face you
-  const N = 36, a0 = -2.7, a1 = 0.62, at = (i) => a0 + (a1 - a0) * i / N, P = (rad, t, z) => [cx + rad * Math.cos(t), cy + rad * Math.sin(t), z];
+  const N = 36, a0 = facing(Math.cos(-2.75), Math.sin(-2.75)) > 0 ? -2.84 : -2.7, a1 = 0.62, at = (i) => a0 + (a1 - a0) * i / N, P = (rad, t, z) => [cx + rad * Math.cos(t), cy + rad * Math.sin(t), z];
   const lum = (t) => Math.cos(t) * -0.62 + Math.sin(t) * -0.78; // toward the sun
   const strip = (cls, rad, i, z0, z1) => g.shape(cls, [P(rad, at(i), z0), P(rad, at(i + 1), z0), P(rad, at(i + 1), typeof z1 === 'function' ? z1(at(i + 1)) : z1), P(rad, at(i), typeof z1 === 'function' ? z1(at(i)) : z1)]);
   const shade = (rad, z0, z1, k0 = 1) => { for (let i = 0; i < N; i++) { const l = lum(at(i + 0.5)); const c = l < -0.35 ? 'v4' : l < -0.05 ? 'v3' : l < 0.25 ? 'v2' : l < 0.6 ? 'v1' : l > 0.93 ? 'v0' : null; if (c && !(c === 'v0' && !k0)) strip(c, rad, i, z0, z1); } };
+  // the ribbon: one bent sheet of enamelled steel. It leaves the plaza, climbs around the drum on brackets, joins the rim of the roof and becomes its crown
+  const HR = 11, RR = R + 8, T0 = -1.9, T1 = 0.75, ramp = [], crown = [];
+  { const A0 = [10, 4], A1 = [cx + RR * Math.cos(T0), cy + RR * Math.sin(T0)], d0 = [84, -20], d1 = [-Math.sin(T0) * 92, Math.cos(T0) * 92];
+    for (let i = 0; i < 24; i++) { const t = i / 24, h = [2 * t ** 3 - 3 * t * t + 1, t ** 3 - 2 * t * t + t, -2 * t ** 3 + 3 * t * t, t ** 3 - t * t]; ramp.push({ x: h[0] * A0[0] + h[1] * d0[0] + h[2] * A1[0] + h[3] * d1[0], y: h[0] * A0[1] + h[1] * d0[1] + h[2] * A1[1] + h[3] * d1[1] }); }
+    for (let i = 0; i <= 40; i++) { const t = T0 + (T1 - T0) * i / 40; ramp.push({ t, x: cx + RR * Math.cos(t), y: cy + RR * Math.sin(t) }); }
+    for (let i = 0; i <= 84; i++) { const t = T1 + 6.2832 * i / 84; crown.push({ t, x: cx + RR * Math.cos(t), y: cy + RR * Math.sin(t), z: top(t) - 5 + 17 * ((1 + Math.cos(t - 2.3)) / 2) ** 1.5 }); }
+    let l = 0; ramp.forEach((q, i) => { if (i) l += Math.hypot(q.x - ramp[i - 1].x, q.y - ramp[i - 1].y); q.s = l; }); ramp.forEach((q) => { q.z = 1 + (crown[0].z - 1) * (q.s / l) ** 1.3; });
+    for (const L of [ramp, crown]) L.forEach((q, i) => { const m = L[Math.max(0, i - 1)], n = L[Math.min(L.length - 1, i + 1)], dx = n.x - m.x, dy = n.y - m.y, k = Math.hypot(dx, dy); q.nx = dy / k; q.ny = -dx / k; }); }
+  const front = (q) => facing(q.nx, q.ny) > 0, TH = 3;
+  const sheet = (L, want) => { for (let i = 0; i < L.length - 1; i++) { const u = L[i], v = L[i + 1]; if (!want(u)) continue; const o = (q, k, z) => [q.x + q.nx * k, q.y + q.ny * k, q.z + z], l = u.nx * -0.62 + u.ny * -0.78, f = front(u);
+    if (f) { const c = Math.max(0, Math.min(7, Math.round(3.6 - l * 3.9))); g.shape('q' + c, [o(u, TH, 0), o(v, TH, 0), o(v, TH, HR), o(u, TH, HR)]); }
+    else { const c = Math.max(0, Math.min(7, Math.round(3.6 + l * 3.9))); g.shape('i' + c, [o(u, 0, 0), o(v, 0, 0), o(v, 0, HR), o(u, 0, HR)]); }
+    g.shape('lavet', [o(u, 0, HR), o(v, 0, HR), o(v, TH, HR), o(u, TH, HR)]); g.line('hl', o(u, f ? TH : 0, HR), o(v, f ? TH : 0, HR)); if (i % 12 === 6) g.line('dl2', o(u, f ? TH : 0, 0), o(u, f ? TH : 0, HR)); } };
+  s.flat('gd1', [...ramp.slice(0, 30).map((q) => p(q.x + 0.5 * q.z, q.y + 0.4 * q.z)), ...ramp.slice(0, 30).reverse().map((q) => p(q.x + 0.5 * (q.z + HR), q.y + 0.4 * (q.z + HR)))]);
+  sheet(crown, (q) => !front(q)); crown.forEach((q, i) => { if (i % 5 === 2 && !front(q)) g.line('br', P(R, q.t, top(q.t)), [q.x, q.y, q.z + 2]); });
   // glass base with slim columns
   for (let i = 0; i < N; i++) strip('gf', R - 7, i, 0, 44);
   for (let i = 0; i < N; i += 2) if (r() < 0.75) { strip('lw', R - 7, i, 2, 40); strip('lw', R - 7, i + 1, 2, 40); }
@@ -331,19 +349,14 @@ export function pavilion() {
   g.wire.push(pt(circ(R, 0)), pt(circ(R, 44)), pt(circ(R, top))); for (let i = 0; i <= N; i += 3) g.wire.push(pt([P(R, at(i), 0), P(R, at(i), top(at(i)))]));
   g.hidden.push(pt([[cx, cy, 0], [cx, cy, 122]]), pt([[cx - R, cy, 44], [cx + R, cy, 44]]));
 
-  // the ribbon: leaves the ground, sweeps around the drum and turns over itself above the roof
-  const key = [[18, -30, 1, 11], [44, -34, 6, 12], [78, -28, 16, 12.5], [112, -16, 31, 13], [150, -9, 50, 13], [184, 12, 72, 12.5], [203, 44, 96, 12], [197, 84, 122, 11], [166, 112, 146, 10.5], [122, 116, 166, 9.5], [84, 96, 178, 8], [66, 66, 180, 6], [64, 40, 176, 3.4], [72, 20, 168, 1]];
-  const cr = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t), pts = [];
-  for (let i = 0; i < key.length - 1; i++) for (let k = 0; k < 7; k++) { const q = [key[Math.max(0, i - 1)], key[i], key[i + 1], key[Math.min(key.length - 1, i + 2)]]; pts.push([0, 1, 2, 3].map((j) => cr(q[0][j], q[1][j], q[2][j], q[3][j], k / 7))); } pts.push(key[key.length - 1]);
-  s.flat('gd1', [...pts.slice(0, 42).map((q) => p(q[0] + 0.5 * q[2], q[1] + 0.4 * q[2])), ...pts.slice(0, 42).reverse().map((q) => p(q[0] + 0.5 * (q[2] + q[3]), q[1] + 0.4 * (q[2] + q[3])))]);
-  g.open('rib');
-  const twist = (i) => 0.12 + 0.5 * Math.sin(i / pts.length * 7 + 0.4);
-  const edge = pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, tw = twist(i), nx = -dy / l, ny = dx / l; return [[q[0], q[1], q[2]], [q[0] + nx * q[3] * Math.sin(tw), q[1] + ny * q[3] * Math.sin(tw), q[2] + q[3] * Math.cos(tw)], nx, ny]; });
-  const seg = [];
-  for (let i = 0; i < pts.length - 1; i++) { const [a, b, nx, ny] = edge[i], [c, d] = edge[i + 1], l = (nx * -0.62 + ny * -0.78); seg.push({ q: [a, c, d, b], l, i, depth: a[0] * 0.5 - a[1] * 0.866 + a[2] * 0.45 }); }
-  seg.sort((a, b) => a.depth - b.depth);
-  for (const { q, l, i } of seg) { const inside = p(...q[1])[0] < p(...q[0])[0], k = Math.abs(l), c = inside ? (k > 0.6 ? 'r4' : 'r5') : k > 0.8 ? 'r1' : k > 0.45 ? 'r2' : 'r3'; g.shape(c, q); g.line('hl', q[3], q[2]); if (i % 7 === 0) g.line('dl2', q[0], q[3]); }
-  g.close(); g.wire.push(pt(edge.map((e) => e[0])), pt(edge.map((e) => e[1])));
-  person(g, 58, 2, 0, { coat: 'pe2', step: 1 }); person(g, 84, -44, 0, { coat: 'rosef', step: 0.4 }); person(g, 90, -46, 0, { coat: 'pe1', step: 0.4, h: 17 });
+  // where it stands off the drum it throws a shadow on the panels
+  for (const [L, lo, hi] of [[ramp, 0, 1], [crown, 0, 1]]) for (let i = 0; i < L.length - 1; i++) { const [u, v] = [L[i], L[i + 1]]; if (u.t === undefined || !front(u) || Math.sin(u.t) > 0.35) continue; const z = (q) => Math.min(q.z - 10, top(q.t) - 3); if (z(u) < 40) continue; g.shape('sh', [P(R + 0.2, u.t + 0.09, z(u)), P(R + 0.2, v.t + 0.09, z(v)), P(R + 0.2, v.t + 0.09, z(v) + 9), P(R + 0.2, u.t + 0.09, z(u) + 9)]); }
+  // brackets first, then the sheet in front of them
+  for (const L of [ramp, crown]) L.forEach((q, i) => { if (q.t !== undefined && i % 5 === 2 && front(q)) g.line('br', P(R, q.t, q.z + HR - 2), [q.x, q.y, q.z + HR - 2]); });
+  for (const i of [9, 16]) { const q = ramp[i]; g.box('alum', q.x - 0.8, q.y + 0.6, 0, 1.6, 1.6, q.z + 2, { wire: false, edge: false }); g.cast('sh', q.x - 0.8, q.y + 0.6, 1.6, 1.6, q.z); }
+  sheet(crown, front); sheet(ramp, front);
+  { const c = ramp.filter(front).map((q) => p(q.x + q.nx * 3, q.y + q.ny * 3, q.z + HR * 0.55)); g.raw(`<path class="glide" pathLength="100" d="M${c.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L')}"/>`); }
+  for (const L of [ramp, crown]) g.wire.push(pt(L.map((q) => [q.x, q.y, q.z])), pt(L.map((q) => [q.x, q.y, q.z + HR])));
+  person(g, 40, -30, 0, { coat: 'pe2', step: 1 }); person(g, 84, -44, 0, { coat: 'rosef', step: 0.4 }); person(g, 90, -46, 0, { coat: 'pe1', step: 0.4, h: 17 });
   return { g, s };
 }

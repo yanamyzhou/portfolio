@@ -8,7 +8,16 @@
  *   color    shapes only get a class name. The day and evening colors for each class live in materials.mjs.
  */
 const C = 0.866, S = 0.5, E = 0.454, K = 0.891;
-export const p = (x, y, z = 0) => [x * C + y * S, x * S * E - y * C * E - z * K];
+const over = { a: C, b: S, c: S * E, d: -C * E, k: K }; // the view from above, on the home page
+const street = { a: 1, b: 0.3, c: 0, d: -0.17, k: 1 }; // standing on the pavement, in the footer
+let cam = over;
+export const p = (x, y, z = 0) => [x * cam.a + y * cam.b, x * cam.c + y * cam.d - z * cam.k];
+/** how much a direction on the ground faces you */
+export const facing = (x, y) => x * cam.b - y * cam.a;
+/** the transform that lays flat lettering onto a front wall */
+export const onFront = (x, z) => { const [u, v] = p(x, 0, z); return `matrix(${cam.a} ${+cam.c.toFixed(3)} 0 ${cam.k} ${u.toFixed(1)} ${v.toFixed(1)})`; };
+/** draw something from the pavement instead of from above */
+export const atStreet = (draw) => { cam = street; try { return draw(); } finally { cam = over; } };
 export const SUN = [0.5, 0.4]; // how far a shadow travels along x and y for each unit of height
 const n = (v) => String(Math.round(v * 10) / 10 || 0).replace(/^(-?)0\./, '$1.');
 /** relative coordinates, rounded without drifting: about a third smaller than absolute ones */
@@ -21,8 +30,8 @@ export const random = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 21
 let ids = 0;
 
 export class Pen {
-  constructor(seed = 7) { this.out = []; this.wire = []; this.hidden = []; this.box2 = [1e9, 1e9, -1e9, -1e9]; this.rnd = random(seed); this.wires = true; }
-  see(pts) { const b = this.box2; for (const [x, y] of pts) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } }
+  constructor(seed = 7) { this.out = []; this.wire = []; this.hidden = []; this.box2 = [1e9, 1e9, -1e9, -1e9]; this.rnd = random(seed); this.wires = true; this.pts = []; }
+  see(pts) { this.pts.push(...pts); const b = this.box2; for (const [x, y] of pts) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } }
   put(cls, d) { const l = this.out[this.out.length - 1]; if (l && l.cls === cls) l.d += d; else this.out.push({ cls, d }); return this; }
   raw(s) { this.out.push({ raw: s }); return this; }
   open(cls, extra = '') { return this.raw(`<g class="${cls}"${extra}>`); }
@@ -62,8 +71,8 @@ export class Pen {
   }
 
   /** a wall you can draw on. u runs along the wall, v is height */
-  front(y) { return { at: (u, v) => [u, y, v], in: [0.577, 0.588], k: 'f' }; }
-  side(x) { return { at: (u, v) => [x, u, v], in: [-1.732, 1.02], k: 's' }; }
+  front(y) { const u = cam.b / cam.a; return { at: (u, v) => [u, y, v], in: [u, (cam.c * u - cam.d) / cam.k], k: 'f' }; }
+  side(x) { const u = -cam.a / cam.b; return { at: (u, v) => [x, u, v], in: [u, (cam.d * u + cam.c) / cam.k], k: 's' }; }
   quad(w, cls, u0, v0, u1, v1) { return this.shape(cls, [w.at(u0, v0), w.at(u1, v0), w.at(u1, v1), w.at(u0, v1)]); }
   on(w, cls, ...uv) { return this.shape(cls, uv.map((a) => w.at(...a))); }
   /** a line that only shows in the construction drawing */
@@ -71,9 +80,11 @@ export class Pen {
   rule(w, cls, ...uv) { if (cls === 'mu' || cls === 'po') this.trace(w, uv, false); return this.line(cls, ...uv.map((a) => w.at(...a))); }
 
   /** glass set back into a wall: you see the pane, the inner sill and one jamb */
-  window(w, m, u0, v0, u1, v1, deep, { lit = false, glass = 'g', bars = [], rails = [], streak = true } = {}) {
+  window(w, m, u0, v0, u1, v1, deep, { lit = false, glass = 'g', bars = [], rails = [], streak = true, vary = true } = {}) {
     const [i, j] = w.in.map((q) => q * deep), f = w.k === 'f';
     this.quad(w, glass + w.k, u0, v0, u1, v1).trace(w, [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
+    // no two panes alike: some catch the sky, some have a blind half down, some look into a darker room
+    if (vary) { const q = this.rnd(); if (q < 0.26) this.quad(w, 'dk', u0, v0, u1, v1); else if (q < 0.44) this.quad(w, 'rf2', u0, v0, u1, v1); else if (q < 0.62) this.quad(w, 'bl' + w.k, u0, v1 - (v1 - v0) * (0.18 + this.rnd() * 0.3), u1, v1); }
     if (lit) this.quad(w, lit === true ? 'lw' : lit, u0, v0, u1, v1);
     if (streak) { const W = u1 - u0, H = v1 - v0, s = Math.min(W * 0.4, H * 0.3); this.on(w, 'rf', [u0 + W * 0.3, v1], [u0 + W * 0.62, v1], [u0 + W * 0.62 - s, v0 + H * 0.35], [Math.max(u0, u0 + W * 0.3 - s), v0 + H * 0.35]); }
     for (const b of bars) this.rule(w, 'mu', [u0 + (u1 - u0) * b, v0], [u0 + (u1 - u0) * b, v1]);
@@ -89,10 +100,10 @@ export class Pen {
   room(w, u0, v0, u1, v1, inside, tint = 'tint') {
     const id = 'dx' + (++ids).toString(36);
     const q = [w.at(u0, v0), w.at(u1, v0), w.at(u1, v1), w.at(u0, v1)].map((a) => p(...a)); this.see(q);
-    const keep = this.box2.slice(), wires = this.wires; this.wires = false;
+    const keep = this.box2.slice(), seen = this.pts.length, wires = this.wires; this.wires = false;
     this.raw(`<clipPath id="${id}"><path d="${path(q)}"/></clipPath><g clip-path="url(#${id})">`);
     inside(this);
-    this.raw('</g>'); this.box2 = keep; this.wires = wires;
+    this.raw('</g>'); this.box2 = keep; this.pts.length = seen; this.wires = wires;
     this.quad(w, tint + w.k, u0, v0, u1, v1);
     return this;
   }

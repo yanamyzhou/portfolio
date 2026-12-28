@@ -1,12 +1,10 @@
 ---
 /** About page: a small cutaway of the studio. Point at it and the lamp comes on. Decorative, so it is hidden from screen readers. */
 import { room, roomBox, css3 } from '../district/studio.mjs';
-import { css2, defs } from '../district/materials.mjs';
 const g = room();
 ---
-<style is:inline set:html={css2() + css3}></style>
+<style is:inline set:html={css3}></style>
 <div class="st-room dx" aria-hidden="true">
-  <svg width="0" height="0" focusable="false" style="position:absolute"><defs set:html={defs}></defs></svg>
   <svg viewBox={roomBox(g)} focusable="false" set:html={g.svg()}></svg>
 </div>
 <style is:global>

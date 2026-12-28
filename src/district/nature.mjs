@@ -73,9 +73,9 @@ export function bench(g, x, y, w = 34) {
   g.box('oak', x, y, 5, w, 9, 1.6, { wire: false });
   for (const t of [3, 6]) g.line('wd', [x, y + t, 6.6], [x + w, y + t, 6.6]);
 }
-export function lamp(g, x, y, h = 58) {
+export function lamp(g, x, y, h = 58, post = 'po') {
   const s = p(x + SUN[0] * h, y + SUN[1] * h, 0), a = p(x, y, 0); g.flat('sh', [[a[0], a[1] - 0.6], [a[0], a[1] + 0.6], [s[0], s[1] + 0.5], [s[0], s[1] - 0.5]]);
-  g.line('po', [x, y, 0], [x, y, h], [x + 15, y, h]); g.line('lt', [x + 5, y, h - 1.2], [x + 15, y, h - 1.2]);
-  const b = p(x + 10, y, 0); g.flat('pool', ell(b[0], b[1], 38, 15)); g.see([p(x, y, h)]);
+  g.line(post, [x, y, 0], [x, y, h], [x + h * 0.26, y, h]); g.line('lt', [x + h * 0.09, y, h - 1.2], [x + h * 0.26, y, h - 1.2]);
+  const b = p(x + h * 0.17, y, 0); g.flat('pool', ell(b[0], b[1], h * 0.68, h * 0.26)); g.see([p(x, y, h)]);
 }
 export { ell };

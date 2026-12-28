@@ -1,0 +1,11 @@
+---
+/**
+ * What the drawn pages share: the paint for every material, the light, one serif for one name, and the menu's finer details.
+ * Used by Home and About only. Case studies never load any of this.
+ */
+import { css2, defs } from '../district/materials.mjs';
+import '../styles/district.css';
+---
+<style is:inline set:html={css2()}></style>
+<div class="dx" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><svg width="0" height="0" focusable="false"><defs set:html={defs}></defs></svg></div>
+<script>import '../scripts/dusk.js';</script>
