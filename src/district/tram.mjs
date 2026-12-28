@@ -54,6 +54,11 @@ export function tramArt(g, { doors = false } = {}) {
     for (const [x0, x1, n] of [[a, c, 'l'], [c, b, 'r']]) { if (doors) g.open('leaf ' + n); wall('pears', x0 + 0.15, z0, x1 - 0.15, z1); wall('tg', x0 + 0.9, z0 + 1.5, x1 - 0.9, z1 - 0.8); wall('tl', x0 + 0.9, z0 + 1.5, x1 - 0.9, z1 - 0.8); if (doors) g.close(); }
     if (doors) g.out.push({ shut: 1 }); else rule('dl', c, z0, z1);
   }
+  // Hand-lettered AZ on the enamel panel, repeated on the footer tram.
+  wall('petrf', 6, 3.8, 17, 10);
+  const enamel = (...a) => g.line('chalk', ...a.map(([x,z])=>[x,mid(z)[0],z]));
+  enamel([7,5],[8.8,9],[10.5,5]); enamel([7.8,6.45],[9.9,6.45]);
+  enamel([11.8,9],[15.5,9],[11.8,5],[15.6,5]);
   // roof: two slim equipment covers
   g.shape('sh3', [[-H + 12, -3, 25], [H - 12, -3, 25], [H - 12, -1.6, 25], [-H + 12, -1.6, 25]]);
   for (const [x, w] of [[-42, 24], [-12, 7], [8, 30]]) g.box('pear', x, -1.8, 25, w, 3.6, 1.5, { edge: false });

@@ -1,7 +1,7 @@
 /** Day and evening colors for everything the pen draws. Each material has a lit front (f), a shaded side (s) and a roof (t). */
 const solid = {
   //        front      side       top
-  lime: ['#E8E0D2', '#B9AE9E', '#F4EFE5'], // limestone
+  lime: ['#FAEBCF', '#C5AA88', '#FFFAE9'], // limestone
   conc: ['#D6D6D1', '#A5A9A9', '#E6E6E2'], // polished concrete
   alum: ['#CCD4D8', '#8E9BA3', '#E9EDEF'], // brushed aluminum
   grap: ['#4C555A', '#353D42', '#6B767C'], // graphite steel
@@ -27,9 +27,9 @@ const dusk = (h, k) => { const c = hex(h), l = (c[0] + c[1] + c[2]) / 3; return 
 const fills = {
   hl: null,
   // glass, plain colors where a gradient would be wasted
-  gd: ['#75868F', '#1D262B'], inn: ['#DDD8CD', '#8A6E4B'], inb: ['#EAE6DD', '#B08F62'], inc: ['#C3CDD3', '#7E7058'], fl: ['#CDBFA9', '#7A5F42'], pv: ['#F4F2EC', '#1A1F22'], pv2: ['#EFECE4', '#1F2529'],
-  lf1: ['#5F765E', '#35473E'], lf2: ['#82997D', '#465A4F'], lf3: ['#ACBD9F', '#5B7063'],
-  mp1: ['#945F4C', '#503B35'], mp2: ['#B67F68', '#654A41'], mp3: ['#D2A48C', '#7B5C50'],
+  gd: ['#75868F', '#1D262B'], inn: ['#DDD8CD', '#8A6E4B'], inb: ['#EAE6DD', '#B08F62'], inc: ['#C3CDD3', '#7E7058'], fl: ['#CDBFA9', '#7A5F42'], pv: ['#FCF8EF', '#1A1F22'], pv2: ['#EFECE4', '#1F2529'],
+  lf1: ['#315A55', '#25413E'], lf2: ['#7F9D78', '#465A4F'], lf3: ['#C6CD89', '#5B7063'],
+  mp1: ['#945F4C', '#503B35'], mp2: ['#CD7650', '#654A41'], mp3: ['#EEAF6B', '#7B5C50'],
   blf: ['#E4E0D7', '#3A4147'], bls: ['#B9B8B4', '#2A3035'], cb: ['#D5D0C4', '#A98A60'], cb2: ['#AEBBC2', '#6E6552'],
   lgf: ['#99A1B4', '#36404F'], lgs: ['#747C91', '#28303C'],
   way: ['#D5D0C7', '#1E252B'], way2: ['#E6E1D8', '#2A3239'], way3: ['#C9C3B8', '#343D45'], curb: ['#F3EFE7', '#3E4850'],
@@ -52,8 +52,12 @@ const alpha = {
   gd1: ['#45413D', 0.125, '#000408', 0.32], gd2: ['#45413D', 0.06, '#000408', 0.18], gc: ['#35322E', 0.26, '#000206', 0.5],
 };
 const strokes = {
+  nib: [1.16, '#263F43', .94, '#89A5A9', .6],
+  etch: [.72, '#344F50', .76, '#91ACB1', .44],
+  hatch: [.62, '#273F41', .55, '#0B1417', .8],
+  chalk: [.86, '#FFF9E4', .92, '#F2CF93', .65],
   //     width  day        op    evening    op
-  hl: [0.7, '#FFFFFF', 0.75, '#A9BCC8', 0.22],
+  hl: [0.78, '#294648', 0.72, '#A9BCC8', 0.22],
   mu: [0.75, '#6E7C84', 0.9, '#0E1417', 0.9],
   ml: [0.6, '#F7FAFB', 0.75, '#5E7280', 0.5],
   se: [0.5, '#A79F92', 0.5, '#0B0F12', 0.45],
@@ -62,7 +66,7 @@ const strokes = {
   dl2: [0.5, '#9A6F75', 0.42, '#0B0D11', 0.5],
   kn: [1, '#3E5C6C', 0, '#CFE3EE', 0],
   gm: [0.5, '#B9B4A9', 0.55, '#4A545A', 0.5],
-  gg: [0.5, '#A9A499', 0.36, '#55606A', 0.3],
+  gg: [0.5, '#A9A499', 0.14, '#55606A', 0.3],
   fine: [0.45, '#8B8880', 0.4, '#0D1216', 0.5],
   tr: [1.5, '#8B7B6B', 1, '#3A3733', 1], tw: [0.7, '#8B7B6B', 1, '#3A3733', 1],
   gr: [0.6, '#93A488', 0.95, '#44564C', 1],
@@ -89,8 +93,8 @@ export function css2() {
   for (const [c, [d, o, e, q]] of Object.entries(alpha)) rule(c, `fill:${d};fill-opacity:${o}`, `fill:${e};fill-opacity:${q}`);
   for (const [c, [w, d, o, e, q]] of Object.entries(strokes)) { day.push(`.dx .${c}{fill:none;stroke:${d};stroke-width:${w};stroke-opacity:${o};stroke-linecap:round;stroke-linejoin:round}`); night.push(`[data-theme="dark"] .dx .${c}{stroke:${e};stroke-opacity:${q}}`); }
   const stop = (id, ds, ns) => ds.forEach((d, i) => { rule(`${id}${i}`, `stop-color:${d}`, `stop-color:${ns[i]}`); });
-  stop('kf', ['#DFEAEF', '#AFC5D0', '#829DAC'], ['#5A7384', '#3C505C', '#293740']);
-  stop('ks', ['#94ACB9', '#6F8896', '#576F7D'], ['#3C505C', '#2C3B44', '#202B32']);
+  stop('kf', ['#D3E5DF', '#B6D2CF', '#ACCCC9'], ['#5A7384', '#3C505C', '#293740']);
+  stop('ks', ['#8AACA9', '#789B9B', '#698C90'], ['#3C505C', '#2C3B44', '#202B32']);
   stop('kw', ['#FFF0CF', '#F4DDB5', '#E9C99D'], ['#FFE9BF', '#EFCB93', '#C99A62']);
   day.push('.dx .gf{fill:url(#dx-gf)}.dx .gs{fill:url(#dx-gs)}.dx .lw,.dx .lh{fill:url(#dx-lw)}');
   return day.join('') + night.join('');

@@ -48,7 +48,33 @@ export class Pen {
   open(cls, extra = '') { this.out.push({ open: cls, extra }); return this; }
   close() { this.out.push({ shut: 1 }); return this; }
   /** filled shape from points in space */
-  shape(cls, pts) { const q = pts.map((a) => p(...a)); this.see(q); return this.put(cls, q); }
+  shape(cls, pts, architectural = false) { const q = pts.map((a) => p(...a)); this.see(q); this.put(cls, q);
+    // Ink selected structural planes. Use world dimensions so the pen marks
+    // keep their identities at every camera angle and in the static artwork.
+    if (!architectural || q.length !== 4 || !/^(lime|conc|alum|mist|fros|crem|oak|sage|terr|rose|lave|pear)[fst]$|^g[fs]$/.test(cls)) return this;
+    const [a,b,c,d] = q;
+    const length = (i) => Math.hypot(...pts[i].map((v,j) => v - pts[0][j]));
+    const w = Math.round(length(1)), h = Math.round(length(3));
+    if (Math.max(w,h) < 27 || Math.min(w,h) < 1.35) return this;
+    const r = random(117 + w*103+h*937);
+    const mix = (s,t,k) => s.map((v,i) => v+(t[i]-v)*k);
+    const point = (u,v) => mix(mix(a,b,u),mix(d,c,u),v);
+    if (cls.endsWith('s') && w > 9 && h > 7) {
+      // Short diagonal cuts gather along the shaded return of each wall.
+      for (let i=1.5; i<h-1; i+=3.2+r()*1.4) {
+        const span = Math.min(w*.86, (4+r()*10), (h-i)*1.6);
+        this.put('hatch',[point(.02,i/h), point(span/w,(i+span*.6)/h)],false);
+      }
+    }
+    const stroke = (s,t,len) => {
+      if (len<6) return;
+      const m=mix(s,t,.38+r()*.23);
+      m[0]+=r()*.8-.4; m[1]+=r()*.92-.46;
+      this.bend(len>65?'nib':'etch',mix(s,t,-r()*1.45/len),m,mix(s,t,1+r()*1.3/len));
+      if (len>55) this.put('hatch',[[s[0]-.7,s[1]+1],mix(s,t,.19+r()*.24)],false);
+    };
+    stroke(a,b,w); stroke(b,c,h); stroke(c,d,w); stroke(d,a,h);
+    return this; }
   line(cls, ...pts) { return this.put(cls, pts.map((a) => p(...a)), false); }
   flat(cls, pts, close = true) { this.see(pts); return this.put(cls, pts, close); }
   svg() { return this.out.map(write).join(''); }
@@ -56,9 +82,9 @@ export class Pen {
   /** a solid block: lit front, shaded side, bright roof, a hairline of light where the planes meet */
   box(m, x, y, z, w, d, h, { edge = true, wire = true, top = true } = {}) {
     const X = x + w, Y = y + d, Z = z + h;
-    this.shape(m + 'f', [[x, y, z], [X, y, z], [X, y, Z], [x, y, Z]]);
-    this.shape(m + 's', [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]]);
-    if (top) this.shape(m + 't', [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]]);
+    this.shape(m + 'f', [[x, y, z], [X, y, z], [X, y, Z], [x, y, Z]], true);
+    this.shape(m + 's', [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]], true);
+    if (top) this.shape(m + 't', [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]], true);
     if (edge) this.line('hl', [x, y, Z], [X, y, Z], [X, Y, Z]).line('hl', [X, y, Z], [X, y, z]);
     if (wire) this.draft(x, y, z, w, d, h);
     return this;
@@ -75,8 +101,8 @@ export class Pen {
   parapet(m, floor, x, y, z, w, d, rim = 3, deep = 4) {
     const a = x + rim, b = y + rim, A = x + w - rim, B = y + d - rim, i = 0.98 * deep, j = 1.7 * deep;
     this.shape(floor, [[a, b, z], [A, b, z], [A, B, z], [a, B, z]]);
-    this.shape(m + 'f', [[a, B, z], [A, B, z], [A, B - j, z], [a + i, B - j, z]]);
-    this.shape(m + 's', [[a, b, z], [a, B, z], [a + i, B - j, z], [a + i, b, z]]);
+    this.shape(m + 'f', [[a, B, z], [A, B, z], [A, B - j, z], [a + i, B - j, z]], true);
+    this.shape(m + 's', [[a, b, z], [a, B, z], [a + i, B - j, z], [a + i, b, z]], true);
     this.shape('sh2', [[a + i, b, z], [a + i, B - j, z], [a + i + 6, B - j, z], [a + i + 6, b, z]]);
     return this;
   }

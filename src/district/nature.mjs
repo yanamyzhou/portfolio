@@ -6,10 +6,10 @@ const ell = (cx, cy, rx, ry, k = 18) => [...Array(k)].map((_, i) => { const t = 
 
 /** a slender tree. Leaves are single small shapes in three tones: dark inside, light where the sun lands */
 export function tree(g, x, y, h, { seed = 3, kind = 'lf', z = 0, spread = 0.3, leaves = 120, shade = true } = {}) {
-  const r = random(seed), [X, Y] = p(x, y, z), top = Y - up(h), tilt = (r() - 0.5) * h * 0.1;
+  const r = random(seed), [X, Y] = p(x, y, z), top = Y - up(h), tilt = (r() - 0.5) * h * 0.23;
   if (shade) { const s = p(x + SUN[0] * h * 0.72, y + SUN[1] * h * 0.72, z); g.flat('sh', ell(s[0], s[1], h * spread * 0.95, deep(h * spread * 0.3))); g.flat('sh', [[X - 0.8, Y], [X + 0.8, Y + 0.6], [s[0], s[1] + 0.8], [s[0], s[1] - 0.8]]); }
   // trunk and a few reaching limbs
-  const knots = [], n = 6;
+  const knots = [], n = 4 + seed % 3;
   g.see([[X, Y], [X + tilt, top]]);
   const T = (t) => [X + tilt * t + Math.sin(t * 3 + seed) * h * 0.02, Y - up(h * t)];
   const curve = (cls, a, b, bend) => g.bend(cls, a, [(a[0] + b[0]) / 2 + bend, (a[1] + b[1]) / 2 + 2], b);
@@ -21,13 +21,24 @@ export function tree(g, x, y, h, { seed = 3, kind = 'lf', z = 0, spread = 0.3, l
   knots.push([T(0.93), h * spread * 0.55], [T(0.78), h * spread * 0.6]);
   // soft masses first, so the crown has a body, then single leaves over and around them
   g.open('sway', ` style="transform-origin:${X.toFixed(0)}px ${Y.toFixed(0)}px"`);
-  const blob = (c, R, k) => [...Array(15)].map((_, i) => { const a = i / 15 * 6.283, q = R * k * (0.82 + r() * 0.3); return [c[0] + Math.cos(a) * q, c[1] + Math.sin(a) * q * 0.66]; });
+  const blob = (c, R, k) => [...Array(15)].map((_, i) => { const a = i / 15 * 6.283, q = R * k * (0.82 + r() * 0.3); return [c[0] + Math.cos(a) * q, c[1] + Math.sin(a) * q * (0.56 + (seed % 5) * .085)]; });
   knots.forEach(([c, R]) => g.flat(kind + '1', blob([c[0] + R * 0.12, c[1] + R * 0.16], R, 0.82)));
   knots.forEach(([c, R]) => g.flat(kind + '2', blob([c[0] - R * 0.1, c[1] - R * 0.08], R, 0.66)));
+  // Broken outlines, fine twigs and pairs of sunlight strokes.
+  for (const [c,R] of knots) {
+    const arc = blob(c,R,.91);
+    g.flat('etch',arc.slice(0,6),false);
+    g.flat('nib',arc.slice(8,12),false);
+    g.flat('etch',[[c[0]-R*.34,c[1]+R*.46],c,[c[0]+R*.59,c[1]-R*.21]],false);
+    for (let i=0;i<3;i++) {
+      const a=c[0]+(i-2)*R*.24, b=c[1]-R*.28;
+      g.flat('chalk',[[a,b],[a+R*.14,b-R*.2]],false);
+    }
+  }
   const tone = [[], [], []];
-  for (let i = 0; i < leaves; i++) {
+  for (let i = 0; i < leaves*.46; i++) {
     const [c, R] = knots[Math.floor(r() * knots.length)], a = r() * 6.283, q = Math.sqrt(r()), lx = c[0] + Math.cos(a) * R * q, ly = c[1] + Math.sin(a) * R * q * 0.62;
-    const sun = (c[0] - lx) * 0.5 + (c[1] - ly) * 0.9 + (r() - 0.5) * R * 0.9, s = h * 0.046 * (0.75 + r() * 0.6);
+    const sun = (c[0] - lx) * 0.5 + (c[1] - ly) * 0.9 + (r() - 0.5) * R * 0.9, s = h * 0.067 * (0.75 + r() * 0.6);
     tone[sun > R * 0.12 ? 2 : sun > -R * 0.35 ? 1 : 0].push(leaf(lx, ly, r() * 6.283, s, s * (kind === 'lf' ? 0.27 : 0.4)));
   }
   tone.forEach((t, i) => t.forEach((l) => g.flat(`${kind}${i + 1}`, l)));

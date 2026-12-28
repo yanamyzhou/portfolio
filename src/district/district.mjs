@@ -20,6 +20,28 @@ const spots = {
 const rows = { claris: 232, jpmorganchase: 232 }; // on phones the first two stand in a street of their own, higher up
 const T = (g, X, G, h, o) => tree(g, ...at(X, G), h, o), P = (g, X, G, ...o) => planter(g, ...at(X, G), ...o), M = (g, X, G, o) => person(g, ...at(X, G), 0, o);
 
+// A ceramic moon vase with an asymmetric branch and a jasmine tea on the bench.
+function studioWalk(g) {
+  const [x,y]=at(964,7);
+  g.cast('sh',x,y,17,14,11);
+  g.box('lime',x,y,0,17,14,10);
+  const line=(cls,...pairs)=>g.line(cls,...pairs.map(([a,z])=>[x+a,y+6,z]));
+  const vase=[[5,10],[2,14],[1,19],[3,23],[7,25],[7,28],[11,28],[11,25],[15,22],[16,17],[14,13],[12,10],[5,10]];
+  g.shape('terrf',vase.map(([a,z])=>[x+a,y+6,z])); line('nib',...vase);
+  line('chalk',[5,22],[3.5,19],[4,16]);
+  line('nib',[9,28],[5,36],[-4,41],[-7,48]);
+  line('etch',[9,28],[13,36],[21,38]); line('etch',[5,36],[5,45],[9,50]);
+  for(const [a,z,d] of [[-6,45,-1],[5,42,1],[15,36,1],[1,38,-1]]) {
+    g.shape('lf1',[[a,z],[a+d*3,z+4],[a+d*8,z+5],[a+d*4,z]].map(([u,v])=>[x+u,y+6,v]));
+  }
+  for(const [a,z] of [[-7,48],[9,50],[21,38]]) for(const [u,v] of [[0,1],[-2,0],[2,0]]) {
+    g.shape('mp2',[[0,0],[-1,2],[1,3],[2,1]].map(([i,j])=>[x+a+u+i,y+6,z+v+j]));
+  }
+  const [u,v]=at(566,-40);
+  g.box('oak',u+4,v+2,6.6,4,4,6); g.box('crem',u+3.7,v+1.7,12.6,4.6,4.6,1);
+  g.line('nib',[u+6,v+3,13],[u+7,v+3,17]);
+}
+
 const paving = (X0, X1, G0, G1, sheet = false) => (g) => {
   if (sheet) g.shape('pv', [[...at(X0, G0), 0], [...at(X1, G0), 0], [...at(X1, G1), 0], [...at(X0, G1), 0]]);
   // seams in the paving, cut to the part of the ground you can see
@@ -47,7 +69,7 @@ function parts(size) {
       P(g, 292, -16, 13, 50, 8, { seed: 13 }); bench(g, ...at(566, -40), 36); P(g, 600, -52, 11, 40, 8, { seed: 23, plant: 'grass' }); P(g, 886, -26, 12, 34, 8, { seed: 47 });
       T(g, 20, -40, 60, { seed: 52, leaves: 140, spread: 0.34 }); T(g, 1186, -52, 88, { seed: 61, leaves: 130, spread: 0.22 });
       lamp(g, ...at(262, 26), 58, 'br'); lamp(g, ...at(850, 26), 58, 'br');
-      M(g, 306, 20, { coat: 'pe3', step: 0.9 }); M(g, 315, 23, { coat: 'terrf', step: 0.8, h: 17 }); M(g, 604, 2, { coat: 'pe2', bag: true }); M(g, 910, 16, { coat: 'pe1', step: 1.1 });
+      studioWalk(g); M(g, 306, 20, { coat: 'pe3', step: 0.9 }); M(g, 315, 23, { coat: 'terrf', step: 0.8, h: 17 }); M(g, 604, 2, { coat: 'pe2', bag: true }); M(g, 910, 16, { coat: 'pe1', step: 1.1 });
     }, 5);
   } else {
     const W = 360 / t.k;

@@ -121,7 +121,7 @@ export async function miniature(root) {
     // the tram pulls away gently and arrives without overshooting, whichever way it is sent
     steer(now);
     if (calm.matches) { x = aim; v = 0; } else {
-      const w = now - scrolled < 160 ? 9 : 5.2, far = aim - x, ax = w * w * far - 2 * w * v; v += clamp(ax, -2600, 2600) * dt; v = clamp(v, -760, 760); x += v * dt; if ((aim - x) * far < 0) { x = aim; v = 0; } if (Math.abs(aim - x) < 0.15 && Math.abs(v) < 3) { x = aim; v = 0; }
+      const w = now - scrolled < 160 ? 10 : 9, far = aim - x, ax = w * w * far - 2 * w * v; v += clamp(ax, -5500, 5500) * dt; v = clamp(v, -1250, 1250); x += v * dt; if ((aim - x) * far < 0) { x = aim; v = 0; } if (Math.abs(aim - x) < 0.15 && Math.abs(v) < 3) { x = aim; v = 0; }
     }
     // the lights
     let lights = false; for (const g of glow) { if (g.v !== g.to) { g.rise = g.to > g.v; g.v = clamp(g.v + Math.sign(g.to - g.v) * (calm.matches ? 1 : dt / (g.to ? 0.62 : 0.34)), 0, 1); g.shown = smooth(g.v); lights = true; } }
@@ -161,7 +161,8 @@ export async function miniature(root) {
   let px = null; // a pointer that sits still while the page moves under it has not asked for anything
   stage.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch' || !near.matches) return;
-    if (px === null || Math.abs(e.clientX - px) + Math.abs(e.movementY || 0) < 1) { px = e.clientX; if (pointer === null) return; } px = e.clientX;
+    if (px !== null && e.clientX === px && !e.movementY && pointer === null) return;
+    px = e.clientX;
     if (performance.now() - scrolled < 160) return;
     const r = stage.getBoundingClientRect(); pointer = (e.clientX - r.left) / k; held = e.target.closest?.('.dx-b') ?? null; go();
   });
