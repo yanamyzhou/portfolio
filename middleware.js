@@ -14,10 +14,9 @@
  */
 import { next, rewrite } from '@vercel/functions/middleware';
 
-// either one opens both case studies; to retire one, delete its line
+// each opens both case studies; to retire one, delete its line
 const HASHES = [
   'c2cd7e0abe1c5cea21a361042b779f565409dcd98e562e5bb5720c5e4d607ea7',
-  'bebcc463e3d7ac6fb21da1bbdaebd47ecc63d3d7d302f24dabdce213b29a6f81', // for friends
 ];
 
 export const config = {
