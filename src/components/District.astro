@@ -1,0 +1,148 @@
+---
+/**
+ * Home page hero picture: four buildings, one for each project. Drawn at build time by src/district, so the page
+ * arrives with finished SVG and no drawing code. The script below only adds the reveal, the blueprint lens and a little depth.
+ */
+import { projects } from '../site.js';
+import { buildings, wide, tall, stages } from '../district/district.mjs';
+import { css2, defs } from '../district/materials.mjs';
+const label = { claris: 'CLARIS', jpmorganchase: 'Loan portal', markit: 'markit', 'orange-county-designathon': 'Designathon' };
+const art = Object.fromEntries(buildings().map((b) => [b.slug, b]));
+const list = projects.filter((x) => !x.hidden && x.slug in art).map((x) => ({ ...art[x.slug], label: label[x.slug] }));
+const W = wide(), T = tall(), r = (v) => Math.round(v * 100) / 100;
+const pos = ({ place: { wide: a, tall: b } }) => `--l:${r(a.l)}%;--t:${r(a.t)}%;--w:${r(a.w)}%;--l2:${r(b.l)}%;--t2:${r(b.t)}%;--w2:${r(b.w)}%;--y:${r(a.label)}%;--y2:${r(b.label)}%`;
+---
+<style is:inline set:html={css2()}></style>
+<div class="dx" role="group" aria-label="Projects, each shown as a building" style={`--ar:${stages.wide.w}/${stages.wide.h};--ar2:${stages.tall.w}/${stages.tall.h}`}>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs set:html={defs}></defs></svg>
+  <div class="dx-stage">
+    <div class="dx-layer dx-wide" data-depth="1" set:html={W.back}></div>
+    <div class="dx-layer dx-tall" set:html={T.back}></div>
+    <div class="dx-row" data-depth="2.5">
+      {list.map((b) => (
+        <a class={`dx-b dx-${b.slug}`} href={`/work/${b.slug}/`} style={pos(b)}>
+          <span class="dx-art" style={`aspect-ratio:${r(b.ratio)}`}>
+            <Fragment set:html={b.shadow} />
+            <span class="dx-lift"><Fragment set:html={b.draft} /><Fragment set:html={b.art} /></span>
+          </span>
+          <span class="dx-label"><span>{b.label}</span></span>
+        </a>
+      ))}
+    </div>
+    <div class="dx-layer dx-wide dx-over" data-depth="3.5" set:html={W.front}></div>
+    <div class="dx-layer dx-tall dx-over" set:html={T.front}></div>
+  </div>
+</div>
+<script is:inline>
+  // the drawing becomes a building once per visit; after that, and for anyone who prefers less motion, it is simply there
+  (function () {
+    var d = document.querySelector('.dx'), seen = 1;
+    try { seen = sessionStorage.getItem('dx-seen'); sessionStorage.setItem('dx-seen', '1'); } catch (e) {}
+    if (!seen && !isStill()) { d.classList.add('dx-new'); setTimeout(function () { d.classList.remove('dx-new'); }, 1150); }
+  })();
+</script>
+<script>
+  import { district } from '../scripts/district.js';
+  const root = document.querySelector<HTMLElement>('.dx');
+  if (root) district(root);
+</script>
+
+<style is:global>
+  @property --lens { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  .dx { --e: cubic-bezier(.22, 1, .36, 1); --lit: 0; container-type: inline-size; width: 100%; }
+  [data-theme="dark"] .dx { --lit: .94; }
+  .dx-stage { position: relative; aspect-ratio: var(--ar); }
+  .dx svg { display: block; overflow: visible; }
+  .dx-layer { position: absolute; inset: 0; pointer-events: none; }
+  .dx-layer svg { width: 100%; height: 100%; }
+  .dx-tall { display: none; }
+  /* the plaza dissolves into the page on every side */
+  .dx-g { -webkit-mask: radial-gradient(50% 50% at 50% 60%, #000 30%, rgba(0,0,0,.55) 66%, transparent 98%); mask: radial-gradient(50% 50% at 50% 60%, #000 30%, rgba(0,0,0,.55) 66%, transparent 98%); inset: -4% -3% -14%; width: 106% !important; height: 118% !important; position: absolute; }
+  .dx-f { position: absolute; inset: 0; }
+  .dx-row { position: absolute; inset: 0; pointer-events: none; }
+  .dx-row, .dx-layer { will-change: transform; }
+
+  .dx-b { position: absolute; left: var(--l); top: var(--t); width: var(--w); display: block; pointer-events: auto; color: var(--dx-soft); -webkit-tap-highlight-color: transparent; }
+  .dx-art { position: relative; display: block; }
+  .dx-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dx-lift { position: absolute; inset: 0; transition: transform .22s var(--e); }
+  .dx-s { transform-origin: 40% 92%; transition: opacity .22s var(--e), transform .22s var(--e); opacity: .86; }
+  .dx-label { position: absolute; left: 50%; top: var(--y); transform: translateX(-50%); padding: 12px 12px 8px; font-size: 15px; font-weight: 500; line-height: 20px; white-space: nowrap; transition: color .18s ease; }
+  .dx-label span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .22s var(--e); }
+
+  /* lights: evening rooms, and what wakes up when you point at a building */
+  .dx .lw { opacity: var(--lit); transition: opacity .45s var(--e); }
+  .dx .lh { opacity: 0; transition: opacity .45s var(--e); }
+  .dx .lr { fill: #F3CF95; opacity: calc(var(--lit) * .2); transition: opacity .45s var(--e); }
+  .dx .pool { fill: url(#dx-pl); opacity: calc(var(--lit) * .26); }
+  .dx .spill { fill: url(#dx-sp); opacity: calc(var(--lit) * .3); }
+  .dx .kn { stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset .5s var(--e), stroke-opacity .3s; }
+  .dx .sign { font: 600 11.5px/1 'Outfit', var(--font-sans); letter-spacing: .01em; fill: #4F6B57; }
+  [data-theme="dark"] .dx .sign { fill: #FFE6BC; }
+  .dx .sheen { fill: #FFF; fill-opacity: .42; }
+  [data-theme="dark"] .dx .sheen { fill: #CFE3EE; fill-opacity: .16; }
+  .dx .awn, .dx .rib { transition: transform .5s var(--e); }
+
+  /* pointed at, reached by keyboard, or pressed: the same answer */
+  .dx-b.is-on, .dx-b:focus-visible { color: var(--dx-ink); }
+  .dx-b.is-on .dx-lift, .dx-b:focus-visible .dx-lift { transform: translateY(-4px); transition-duration: .28s; }
+  .dx-b.is-on .dx-s, .dx-b:focus-visible .dx-s { opacity: 1; transform: scale(1.018, 1); transition-duration: .28s; }
+  .dx-b.is-on .dx-label span, .dx-b:focus-visible .dx-label span { background-size: 100% 1px; }
+  .dx-b:active .dx-lift { transform: translateY(-1px) !important; transition-duration: .1s !important; }
+  .dx-b.is-on .sheen, .dx-b:focus-visible .sheen, .dx-b.is-glint .sheen { animation: dxSheen .65s cubic-bezier(.65, 0, .35, 1) both; }
+  .dx-b.is-glint:not(.is-on) .sheen { animation-duration: 2.6s; }
+  @keyframes dxSheen { from { transform: none; } to { transform: translateX(var(--x)); } }
+  .dx-b.is-on .lr, .dx-b:focus-visible .lr { opacity: .34; }
+  .dx-claris.is-on .lh, .dx-claris:focus-visible .lh { opacity: .8; }
+  .dx-claris.is-on .kn, .dx-claris:focus-visible .kn { stroke-dashoffset: 0; stroke-opacity: .75; }
+  .dx-markit:is(.is-on, :focus-visible) .lw, .dx-orange-county-designathon:is(.is-on, :focus-visible) .lw { opacity: .96; }
+  .dx-markit:is(.is-on, :focus-visible) .awn { transform: translateY(.9px) skewX(-.35deg); }
+  .dx-orange-county-designathon:is(.is-on, :focus-visible) .rib { transform: translate(2px, -3.5px); }
+  .dx-b:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 8px; }
+
+  /* the construction drawing underneath */
+  .dx-w { opacity: 0; }
+  .dx-w path { fill: none; stroke: #35505F; stroke-width: .6; stroke-linejoin: round; }
+  .dx-w .w2 { stroke-dasharray: 3 2.4; stroke-opacity: .5; }
+  [data-theme="dark"] .dx-w path { stroke: #9CC0D4; }
+  .dx-b.is-lens .dx-m { -webkit-mask: radial-gradient(circle var(--lens) at var(--mx) var(--my), rgba(0,0,0,.2) 0 76%, #000 100%); mask: radial-gradient(circle var(--lens) at var(--mx) var(--my), rgba(0,0,0,.2) 0 76%, #000 100%); }
+  .dx-b.is-lens .dx-w { opacity: 1; -webkit-mask: radial-gradient(circle var(--lens) at var(--mx) var(--my), #000 80%, transparent 100%); mask: radial-gradient(circle var(--lens) at var(--mx) var(--my), #000 80%, transparent 100%); }
+  .dx-b { --lens: 0px; transition: color .18s ease, --lens .2s var(--e); }
+  .dx-b.is-lens.is-on { --lens: clamp(26px, 3.7cqw, 46px); transition: color .18s ease, --lens .32s var(--e); }
+
+  /* first visit: shadows, then the drawing, then materials, then everything around it. One second, and nothing waits for it */
+  .dx-new .dx-s { animation: dxIn .25s ease both; }
+  .dx-new .dx-w { animation: dxDraft 1s linear both; }
+  .dx-new .dx-w .w1 { stroke-dasharray: 1; animation: dxLine .45s .05s var(--e) both; }
+  .dx-new .dx-m { animation: dxSettle .5s .24s var(--e) both; }
+  .dx-new :is(.dx-m .mu, .dx-m .ml, .dx-m .rf, .dx-m .rf2, .dx-m .dl, .dx-m .wd) { animation: dxIn .4s .4s ease both; }
+  .dx-new .dx-f, .dx-new .dx-label { animation: dxIn .35s .5s ease both; }
+  .dx-new .dx-layer:first-child, .dx-new .dx-g { animation: dxIn .4s ease both; }
+  .dx-new .dx-b:nth-child(2) :is(.dx-m, .w1) { animation-delay: .29s; } .dx-new .dx-b:nth-child(3) :is(.dx-m, .w1) { animation-delay: .34s; } .dx-new .dx-b:nth-child(4) :is(.dx-m, .w1) { animation-delay: .39s; }
+  .dx-new .dx-b .w1.w1 { animation-delay: .05s; }
+  @keyframes dxIn { from { opacity: 0; } }
+  @keyframes dxDraft { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes dxLine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes dxSettle { from { opacity: 0; transform: translateY(-9px); } 60% { opacity: 1; } to { transform: none; } }
+
+  /* a breeze, now and then */
+  .dx.is-breeze .sway { animation: dxSway 4.6s cubic-bezier(.45, 0, .55, 1) both; }
+  @keyframes dxSway { 0%, 100% { transform: none; } 24% { transform: rotate(.9deg); } 50% { transform: rotate(-.35deg); } 74% { transform: rotate(.5deg); } }
+
+  /* evening falls over the whole district at once, while the rest of the page turns as it always has */
+  html.is-turning .dx-stage { view-transition-name: district; }
+  html.is-turning::view-transition-group(district) { animation-duration: .8s; }
+  html.is-turning::view-transition-old(district), html.is-turning::view-transition-new(district) { animation-duration: .8s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+
+  html:has(.dx-b:hover) .cursor .cursor__dot { transform: scale(.58); opacity: .8; transition: transform .2s ease, opacity .2s ease; }
+
+  /* phones: the same four buildings, two by two */
+  @container (max-width: 599.9px) {
+    .dx-stage { aspect-ratio: var(--ar2); }
+    .dx-wide { display: none; } .dx-tall { display: block; }
+    .dx-b { left: var(--l2); top: var(--t2); width: var(--w2); }
+    .dx-label { top: var(--y2); }
+  }
+  @media (prefers-reduced-motion: reduce) { .dx-b.is-on .dx-lift, .dx-b:focus-visible .dx-lift { transform: none; } .dx .sheen, .dx .sway { animation: none !important; } }
+  @media (forced-colors: active) { .dx { forced-color-adjust: none; } .dx-label { color: CanvasText; background: Canvas; } }
+</style>

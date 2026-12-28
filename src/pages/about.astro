@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PhotoFlip from '../components/PhotoFlip.astro';
 import Pottery from '../components/Pottery.astro';
+import Studio from '../components/Studio.astro';
 import Shelf from '../components/Shelf.astro';
 
 // Resting tilt (--r) for each polaroid
@@ -25,10 +26,14 @@ const experience = [
 ---
 <Base
   current="about"
-  bodyClass="bg-about"
+  bodyClass="bg-about bg-studio"
   title="About · Amy Zhou"
   description="Amy Zhou is half business, half design, and fully obsessed with the details."
 >
+  {/* late morning light through the studio window, across the wall behind the introduction */}
+  <svg class="st-light" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    {[0, 1, 2, 3].map((i) => [0, 1, 2].map((j) => <path d={`M${330 + i * 190 + j * 74} ${-40 + j * 186 + i * 50}l172 45 64 162 -172 -45Z`} />))}
+  </svg>
   <section class="container intro">
     <div class="intro__text">
       <h1 class="intro__title reveal">Hi, I’m Amy <span class="glyph" aria-hidden="true">໒꒰՞ ܸ. .ܸ՞꒱ა</span></h1>
@@ -57,7 +62,10 @@ const experience = [
 
   <section class="container details" aria-label="Experience and currently">
     <div class="block block--exp reveal">
-      <h2 class="section-title">Experience</h2>
+      <div class="exp-side">
+        <h2 class="section-title">Experience</h2>
+        <Studio />
+      </div>
       <ul class="exp">
         {experience.map((e) => (
           <li class="exp__row">
@@ -77,6 +85,16 @@ const experience = [
 </Base>
 
 <style>
+  /* the studio's neutrals, the same family as the district on the home page. The paint box and the pottery studio keep their own */
+  .intro, .other, .details { --rose-text: #535956; --rose-line: #E4E1DA; --rose-glyph: #C0AFA6; --ink: #202321; }
+  :global([data-theme="dark"]) :is(.intro, .other, .details) { --rose-text: #B6BEC2; --rose-line: #363D42; --rose-glyph: #8E8A86; --ink: #F3F3F0; }
+  .st-light { position: absolute; z-index: -1; inset: -86px 0 auto; width: 100%; height: 640px; pointer-events: none; fill: #F3EDDF; opacity: .8;
+    -webkit-mask: radial-gradient(60% 74% at 58% 34%, #000 10%, transparent 96%); mask: radial-gradient(60% 74% at 58% 34%, #000 10%, transparent 96%); }
+  :global([data-theme="dark"]) .st-light { fill: #9DB7CC; opacity: .045; }
+  :global(.bg-studio .pot__sec) { color: #202321; }
+  :global([data-theme="dark"] .bg-studio .pot__sec) { color: #F3F3F0; }
+  .exp-side { display: flex; flex-direction: column; gap: var(--s-32); }
+
   /* ---------- Intro ---------- */
   .intro {
     display: flex;
@@ -93,7 +111,7 @@ const experience = [
     font-weight: 500;
     letter-spacing: var(--tracking-display);
     text-wrap: balance;
-    color: var(--accent);
+    color: var(--ink);
   }
   .glyph {
     display: inline-block;
@@ -109,13 +127,13 @@ const experience = [
   .intro__body { display: flex; flex-direction: column; gap: var(--s-16); color: var(--rose-text); font-size: var(--type-lead); line-height: var(--lh-body); }
 
   /* ---------- Shared section heading ---------- */
-  .section-head { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; }
+  .section-head { padding-top: var(--s-24); border-top: 1px solid var(--rose-line); }
   .section-title {
     font-size: var(--type-h2);
     line-height: var(--lh-heading);
     font-weight: 500;
     letter-spacing: var(--tracking-display);
-    color: var(--accent);
+    color: var(--ink);
     width: fit-content;
   }
 
@@ -156,13 +174,13 @@ const experience = [
 
   /* ---------- Currently + Experience ---------- */
   .details { padding-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(56px, 5vw, 72px); display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); }
-  .block { padding-top: var(--s-24); border-top: 1px solid #E8E3E3; display: flex; flex-direction: column; gap: var(--s-40); }
+  .block { padding-top: var(--s-24); border-top: 1px solid var(--rose-line); display: flex; flex-direction: column; gap: var(--s-40); }
   /* Experience */
   .block--exp { display: grid; grid-template-columns: 320px 1fr; gap: var(--s-40) 48px; align-items: start; }
   .exp { list-style: none; margin: 0; padding: 0; }
   .exp__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rose-line); line-height: 1.4; }
   .exp__row:first-child { padding-top: 8px; }
-  .exp__role { font-size: var(--type-lead); color: #2F2529; }
+  .exp__role { font-size: var(--type-lead); color: var(--ink); }
   .exp__org { color: var(--rose-text); }
   .exp__when { font-size: var(--type-body); color: var(--rose-text); white-space: nowrap; }
 
@@ -174,6 +192,7 @@ const experience = [
     .intro { padding-top: 40px; }
     .intro__text { padding-top: 0; }
     .block--exp { grid-template-columns: 1fr; }
+    .exp-side :global(.st-room) { max-width: 340px; }
   }
   @media (max-width: 520px) {
     .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }

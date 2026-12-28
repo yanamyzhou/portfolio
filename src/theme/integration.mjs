@@ -13,7 +13,7 @@ import postcss from 'postcss';
 import { nightValue, nightInk } from './night-colors.mjs';
 
 // recreations of real products, and the painted card animations, keep their original colors
-const KEEP_CSS = /\.(cs-mock|cs-phone|bm\b|bm-|slotimg|al-shot|tt-shot|pal-|ty-sample|me-face|me-photo|pt-|me-cap|cursor|card__media|card__intro|zt\b|zfade|scene|browser|ph\b|ph--|ph__|dz-proto|cs-proto|fb\b|fb-|ns-|hs-road|pot__sw|dz-s2)|data-theme/;
+const KEEP_CSS = /\.(dx\b|dx-|st-|cs-mock|cs-phone|bm\b|bm-|slotimg|al-shot|tt-shot|pal-|ty-sample|me-face|me-photo|pt-|me-cap|cursor|card__media|card__intro|zt\b|zfade|scene|browser|ph\b|ph--|ph__|dz-proto|cs-proto|fb\b|fb-|ns-|hs-road|pot__sw|dz-s2)|data-theme/;
 const KEEP_HTML = /(^|\s)(cs-mock|cs-phone|bm|bm-trio|al-shot|tt-shot|pal-row|ty-sample|card__media|browser|me-photo|ko-svg)(\s|$)/;
 const THIN = /(?:^|;)\s*(?:height|width):\s*[12](?:\.\d+)?px|(?:^|;)\s*width:\s*([5-9]|10)px;\s*height:\s*\1px/; // a 1 or 2px box is a connecting line and a tiny square or dot is a marker, not a surface
 const VOID = new Set('area base br col embed hr img input link meta source track wbr path circle rect line ellipse polygon polyline use stop'.split(' '));

@@ -1,0 +1,21 @@
+---
+/** About page: a small cutaway of the studio. Point at it and the lamp comes on. Decorative, so it is hidden from screen readers. */
+import { room, roomBox, css3 } from '../district/studio.mjs';
+import { css2, defs } from '../district/materials.mjs';
+const g = room();
+---
+<style is:inline set:html={css2() + css3}></style>
+<div class="st-room dx" aria-hidden="true">
+  <svg width="0" height="0" focusable="false" style="position:absolute"><defs set:html={defs}></defs></svg>
+  <svg viewBox={roomBox(g)} focusable="false" set:html={g.svg()}></svg>
+</div>
+<style is:global>
+  .st-room svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .st-room :is(.beam, .pool2, .warm) { transition: opacity .5s var(--ease-out); }
+  .st-room:hover .beam { opacity: .2; } .st-room:hover .pool2 { opacity: .5; } .st-room:hover .warm { opacity: .5; }
+  .steam path { opacity: 0; }
+  .st-room:hover .steam path { animation: stSteam 2.8s ease-in-out infinite; }
+  .st-room:hover .steam path + path { animation-delay: .9s; }
+  @keyframes stSteam { 0% { opacity: 0; transform: translateY(3px); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .st-room:hover .steam path { animation: none; opacity: .6; } }
+</style>

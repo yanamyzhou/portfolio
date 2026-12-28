@@ -9,6 +9,8 @@ html[data-theme="dark"] body {
     var(--bg);
   background-repeat: no-repeat;
 }
+html[data-theme="dark"] body.bg-about.bg-studio { background: linear-gradient(#141719, #171A1E 1100px, var(--bg) 2300px); }
+html[data-theme="dark"] body.bg-district { background: var(--bg); }
 html[data-theme="dark"] body.bg-about {
   background:
     radial-gradient(ellipse 800px 520px at 30% 100px, #3A2B3B, transparent),

@@ -42,6 +42,10 @@ body.bg-about {
   background-repeat: no-repeat;
 }
 
+/* Home: plain pearl, so the architecture supplies the color */
+body.bg-district { background: #FBF9F8; }
+body.bg-about.bg-studio { background: #FAF8F7; }
+
 main { flex: 1; position: relative; z-index: 1; }
 
 img { display: block; max-width: 100%; height: auto; }
