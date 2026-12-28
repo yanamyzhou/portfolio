@@ -14,8 +14,8 @@ const solid = {
   rose: ['#D8B0AE', '#A67B80', '#EACFCB'],
   peac: ['#E2BFA8', '#B98F7A', '#F0D9C9'],
   terr: ['#BB8D79', '#936755', '#CFA997'],
-  burg: ['#84496A', '#5F3049', '#A06A89'], // the accent of the site, in enamel
-  pear: ['#EFECE5', '#C7C4BD', '#FAF8F4'], // the bus
+  petr: ['#3E6A72', '#27474E', '#7FA0A5'], // the accent of the site, in enamel
+  pear: ['#F1EDE6', '#D2CDC3', '#FCFBF8'], // the tram
   soil: ['#7A6A5C', '#5E5147', '#857465'],
 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -33,7 +33,10 @@ const fills = {
   blf: ['#E4E0D7', '#3A4147'], bls: ['#B9B8B4', '#2A3035'], cb: ['#D5D0C4', '#A98A60'], cb2: ['#AEBBC2', '#6E6552'],
   lgf: ['#99A1B4', '#36404F'], lgs: ['#747C91', '#28303C'],
   way: ['#D5D0C7', '#1E252B'], way2: ['#E6E1D8', '#2A3239'], way3: ['#C9C3B8', '#343D45'], curb: ['#F3EFE7', '#3E4850'],
-  tyre: ['#33393D', '#0D1114'], busg: ['#3B474F', '#2B3338'], tail: ['#B0564F', '#D9685C'], head: ['#F7EBCF', '#FFE9BE'],
+  // the tram: window frames, glass, seats, the number of the line. The track it runs on
+  tfr: ['#414747', '#14191C'], tg: ['#85999D', '#33444A'], seat: ['#4C6A70', '#2E4247'], inside: ['#5B625F', '#2B3338'], display: ['#23292B', '#0F1315'], sign: ['#456150', '#FFE6BC'],
+  kerb: ['#EFEBE3', '#3A444B'],
+  tyre: ['#33393D', '#0D1114'], busg: ['#3B474F', '#2B3338'], tail: ['#A8635B', '#D9685C'], head: ['#FBF1DA', '#FFE9BE'],
   pe1: ['#4A5358', '#0F1315'], pe2: ['#8C6F62', '#2A2322'], pe3: ['#E9E2D6', '#6F7275'], skin: ['#C9A088', '#6B5850'],
   r1: ['#F0D5C6', '#6B5650'], r2: ['#E7C3B6', '#5D4A49'], r3: ['#D3A7A2', '#4B3C40'], r4: ['#BDB6CC', '#474A5C'], r5: ['#A29BB5', '#383C4C'], ltf: ['#FFF3D9', '#FFE2AE'],
   fr1: ['#C4694F', '#8E5440'], fr2: ['#D9A441', '#A67E3E'], fr3: ['#7E9A5B', '#55694A'], fr4: ['#E3C87C', '#B2995F'], fr5: ['#9C5A6B', '#6E4350'],
@@ -41,6 +44,7 @@ const fills = {
 const alpha = {
   //     day                      evening
   sh: ['#33343A', 0.25, '#04070A', 0.4], sh2: ['#33343A', 0.16, '#04070A', 0.28], sh3: ['#3B3A3A', 0.07, '#04070A', 0.16],
+  trf: ['#FFFFFF', 0.2, '#B9D2E2', 0.06], bed: ['#CFC9BD', 0.3, '#3A454C', 0.34],
   rf: ['#FFFFFF', 0.26, '#B9D2E2', 0.07], rf2: ['#FFFFFF', 0.13, '#B9D2E2', 0.04],
   dk: ['#2E4857', 0.15, '#04070A', 0.2], wh: ['#FFFFFF', 0.4, '#FFFFFF', 0.03],
   tintf: ['#C9DAE1', 0.2, '#1B2830', 0.14], tints: ['#8FA6B2', 0.36, '#141E25', 0.36],
@@ -64,6 +68,7 @@ const strokes = {
   gr: [0.6, '#93A488', 0.95, '#44564C', 1],
   gr2: [0.6, '#C2B58F', 0.9, '#5A5546', 1],
   br: [1.3, '#7F8890', 1, '#59646D', 1],
+  rail: [1.05, '#959C9D', 0.95, '#7A8890', 0.8], pole: [0.8, '#C9A55E', 1, '#D9B66C', 1], led: [0.34, '#F3C06A', 1, '#F3C06A', 1],
   rl: [0.6, '#7D8A91', 0.8, '#6B7C87', 0.6],
   po: [1.2, '#59646A', 1, '#0D1215', 1],
   po3: [2.2, '#525D63', 1, '#4A555D', 1],

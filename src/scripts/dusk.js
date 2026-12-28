@@ -13,3 +13,8 @@ if (document.startViewTransition) {
     now.updateCallbackDone.then(() => { now.skipTransition(); window.setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); }, () => {});
   }, true);
 }
+// the browser's own bar takes the color of these pages
+const tint = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = root.dataset.theme === 'dark' ? '#17191B' : '#FAF9F7'; };
+tint(); addEventListener('themechange', tint);
+// already home: the signature takes you to the top instead of loading the page again
+document.querySelector('.nav__logo')?.addEventListener('click', (e) => { if (location.pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); scrollTo({ top: 0 }); if (location.hash) history.replaceState(null, '', '/'); });

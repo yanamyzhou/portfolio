@@ -1,8 +1,8 @@
 ---
 import { site } from '../site.js';
-const { current = 'work' } = Astro.props;
+const { current = 'work', work = '/' } = Astro.props;
 const links = [
-  { id: 'work', label: 'Work', href: '/' },
+  { id: 'work', label: 'Work', href: work },
   { id: 'about', label: 'About', href: '/about/' },
   { id: 'resume', label: 'Resume', href: site.resume, external: true },
 ];

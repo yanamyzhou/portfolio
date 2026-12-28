@@ -1,20 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import PhotoFlip from '../components/PhotoFlip.astro';
+import Photos from '../components/Photos.astro';
 import Pottery from '../components/Pottery.astro';
 import Ink from '../components/Ink.astro';
 import Stop from '../components/Stop.astro';
 import Studio from '../components/Studio.astro';
 import Shelf from '../components/Shelf.astro';
 
-// Resting tilt (--r) for each polaroid
-const polaroids = [
-  { label: 'Nail Artist',          src: '/images/about/nails.jpg',     alt: 'Press-on nails Amy designed',    tilt: '-1.8deg', pos: 'center' },
-  { label: 'Ceramicist',           src: '/images/about/ceramics.jpg',  alt: 'Amy with her ceramic sculpture', tilt: '1.3deg',  pos: 'center 45%' },
-  { label: 'Model',                src: '/images/about/model.jpg',     alt: 'Amy modeling with flowers',      tilt: '-0.8deg', pos: 'center' },
-  { label: 'Community Builder',    src: '/images/about/community.jpg', alt: 'Amy with friends at the beach',  tilt: '1.8deg',  pos: 'center 70%' },
-  { label: 'Traveler',             src: '/images/about/travel.jpg',    alt: 'Amy on the Great Wall',          tilt: '-1.3deg', pos: 'center 55%' },
-  { label: 'Milk Tea Enthusiast',  src: '/images/about/milk-tea.jpg',  alt: 'Amy with a milk tea',            tilt: '0.8deg',  pos: 'center' },
+// name, file, what it shows, size of the original, where the 4:5 crop looks
+const photos = [
+  ['Nail Artist', 'nails', 'Press-on nails Amy designed', 1200, 1486, '50% 50%'],
+  ['Ceramicist', 'ceramics', 'Amy with her ceramic sculpture', 469, 628, '50% 24%'],
+  ['Model', 'model', 'Amy modeling with flowers', 1000, 1255, '50% 40%'],
+  ['Community Builder', 'community', 'Amy with friends at the beach', 470, 626, '50% 82%'],
+  ['Traveler', 'travel', 'Amy on the Great Wall', 469, 628, '50% 78%'],
+  ['Milk Tea Enthusiast', 'milk-tea', 'Amy with a milk tea', 1000, 1255, '50% 50%'],
 ];
 
 const experience = [
@@ -28,6 +29,7 @@ const experience = [
 ---
 <Base
   current="about"
+  work="/#work"
   bodyClass="bg-about bg-studio"
   title="About · Amy Zhou"
   description="Amy Zhou is half business, half design, and fully obsessed with the details."
@@ -39,7 +41,7 @@ const experience = [
   </svg>
   <section class="container intro">
     <div class="intro__text">
-      <h1 class="intro__title reveal">Hi, I’m Amy <span class="glyph" aria-hidden="true">໒꒰՞ ܸ. .ܸ՞꒱ა</span></h1>
+      <h1 class="intro__title reveal">Hi, I’m Amy</h1>
       <div class="intro__body reveal">
         <p>I’ve always loved making things with my hands, and that led me to start selling my own press-on nail designs online. Running that business pulled me into branding, marketing, and website building, and I realized I cared as much about the customer experience as I did about the product itself.</p>
         <p>That curiosity led me to study Business Administration and Informatics at UC Irvine and discover product design. Outside of design, you’ll find me sipping jasmine milk tea, planning my next trip, or going down a Xiaohongshu (Rednote) rabbit hole for inspiration.</p>
@@ -52,14 +54,7 @@ const experience = [
     <div class="section-head reveal">
       <h2 class="section-title" id="other-title">The other side of me</h2>
     </div>
-    <ul class="polaroids">
-      {polaroids.map((p, i) => (
-        <li class="polaroid reveal" style={`--r: ${p.tilt}; transition-delay: ${i * 25}ms;`}>
-          <img src={p.src} alt={p.alt} loading="lazy" decoding="async" style={`object-position: ${p.pos};`} />
-          <p>{p.label}</p>
-        </li>
-      ))}
-    </ul>
+    <Photos photos={photos} />
   </section>
 
 
@@ -89,96 +84,38 @@ const experience = [
 </Base>
 
 <style>
-  /* the studio's neutrals, the same family as the district on the home page. The paint box and the pottery studio keep their own */
-  .intro, .other, .details { --rose-text: #535956; --rose-line: #E4E1DA; --rose-glyph: #C0AFA6; --ink: #202321; }
-  :global([data-theme="dark"]) :is(.intro, .other, .details) { --rose-text: #B6BEC2; --rose-line: #363D42; --rose-glyph: #8E8A86; --ink: #F3F3F0; }
-  .st-light { position: absolute; z-index: -1; inset: -86px 0 auto; width: 100%; height: 640px; pointer-events: none; fill: #F4ECDA; opacity: .82; filter: blur(1.6px);
-    -webkit-mask: radial-gradient(60% 74% at 58% 34%, #000 10%, transparent 96%); mask: radial-gradient(60% 74% at 58% 34%, #000 10%, transparent 96%); }
-  :global([data-theme="dark"]) .st-light { fill: #9DB7CC; opacity: .045; }
-  :global(.bg-studio .pot__sec) { color: #202321; }
-  :global([data-theme="dark"] .bg-studio .pot__sec) { color: #F3F3F0; }
+  /* one set of neutrals with the home page. The paint box and the pottery studio keep their own */
+  .intro, .other, .details { --ink: var(--dx-ink); }
+  /* morning light through the studio window: you notice it on the second look */
+  .st-light { position: absolute; z-index: -1; inset: -86px 0 auto; width: 100%; height: 640px; pointer-events: none; fill: #F3EEE2; opacity: .62; filter: blur(5px);
+    -webkit-mask: radial-gradient(46% 70% at 66% 30%, #000 0%, transparent 96%); mask: radial-gradient(46% 70% at 66% 30%, #000 0%, transparent 96%); }
+  :global([data-theme="dark"]) .st-light { fill: #A9C4CB; opacity: .03; }
+  :global(.bg-studio .pot__sec) { color: var(--dx-ink); }
   .exp-side { display: flex; flex-direction: column; gap: var(--s-32); }
 
   /* ---------- Intro ---------- */
-  .intro {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--s-40);
-    padding-top: clamp(40px, 6vw, 84px);
-  }
-  .intro__text { flex: 1 1 320px; max-width: 660px; display: flex; flex-direction: column; gap: var(--s-24); padding-top: clamp(0px, 3vw, 44px); }
-  .intro__title {
-    font-size: var(--type-h1);
-    line-height: 1.4;
-    font-weight: 500;
-    letter-spacing: var(--tracking-display);
-    text-wrap: balance;
-    color: var(--ink);
-  }
-  .glyph {
-    display: inline-block;
-    font-size: 0.62em;
-    font-style: normal;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    margin: 0 0.1em;
-    position: relative;
-    top: -0.1em;
-    color: var(--rose-glyph);
-  }
-  .intro__body { display: flex; flex-direction: column; gap: var(--s-16); color: var(--rose-text); font-size: var(--type-lead); line-height: var(--lh-body); }
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: clamp(40px, 7vw, 96px); padding-top: clamp(28px, 4vw, 56px); }
+  .intro__text { flex: 1 1 0; min-width: 0; max-width: 624px; display: flex; flex-direction: column; gap: var(--s-24); }
+  .intro__title { font-size: clamp(2.125rem, 1.7rem + 1.5vw, 2.75rem); line-height: 1.12; font-weight: 500; letter-spacing: -0.04em; text-wrap: balance; color: var(--ink); }
+  .intro__body { display: flex; flex-direction: column; gap: 18px; color: var(--rose-text); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); line-height: 1.66; letter-spacing: 0; }
 
   /* ---------- Shared section heading ---------- */
-  .section-head { padding-top: var(--s-24); border-top: 1px solid var(--rose-line); }
+  .section-head { padding-top: 30px; border-top: 1px solid var(--rose-line); }
   .section-title {
     font-size: var(--type-h2);
     line-height: var(--lh-heading);
     font-weight: 500;
-    letter-spacing: var(--tracking-display);
+    letter-spacing: -0.02em;
     color: var(--ink);
     width: fit-content;
   }
 
   /* ---------- The other side of me ---------- */
-  .other { padding-top: clamp(72px, 9vw, 96px); display: flex; flex-direction: column; gap: var(--s-40); }
-  .polaroids {
-    list-style: none;
-    margin: 0;
-    padding: var(--s-12) var(--s-4);
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .polaroid {
-    position: relative;
-    background: #fff;
-    padding: 10px 10px 14px;
-    border-radius: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 10px 26px rgba(120, 60, 90, 0.09);
-    transform: rotate(var(--r));
-    outline: none;
-    transition: opacity 0.32s var(--ease-out), transform 0.4s var(--ease-out), box-shadow 0.35s ease;
-  }
-  .polaroid.reveal.is-waiting { transform: translateY(12px) rotate(var(--r)); }
-  .polaroid.reveal.is-visible { transform: rotate(var(--r)); }
-  .polaroid.is-visible:hover,
-  .polaroid.is-visible:focus-visible {
-    transform: translateY(-10px) rotate(0deg) scale(1.04);
-    box-shadow: 0 2px 4px rgba(60, 40, 50, 0.06), 0 22px 38px rgba(115, 53, 89, 0.18);
-    z-index: 9;
-  }
-  .polaroid:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
-  .polaroid img { width: 100%; aspect-ratio: 200 / 251; object-fit: cover; border-radius: 4px; display: block; }
-  .polaroid p { text-align: center; font-size: var(--type-body); line-height: 1.3; color: var(--text-body); }
+  .other { padding-top: clamp(64px, 6.5vw, 80px); display: flex; flex-direction: column; gap: 32px; }
 
   /* ---------- Currently + Experience ---------- */
-  .details { padding-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(56px, 5vw, 72px); display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); }
-  .block { padding-top: var(--s-24); border-top: 1px solid var(--rose-line); display: flex; flex-direction: column; gap: var(--s-40); }
+  .details { padding-top: clamp(64px, 6.5vw, 80px); padding-bottom: clamp(56px, 5vw, 72px); display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); }
+  .block { padding-top: 30px; border-top: 1px solid var(--rose-line); display: flex; flex-direction: column; gap: var(--s-40); }
   /* Experience */
   .block--exp { display: grid; grid-template-columns: 320px 1fr; gap: var(--s-40) 48px; align-items: start; }
   .exp { list-style: none; margin: 0; padding: 0; }
@@ -189,21 +126,14 @@ const experience = [
   .exp__when { font-size: var(--type-body); color: var(--rose-text); white-space: nowrap; }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 1000px) {
-    .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
-  }
   @media (max-width: 760px) {
-    .intro { padding-top: 40px; }
-    .intro__text { padding-top: 0; }
+    .intro { flex-direction: column; align-items: stretch; gap: 32px; padding-top: 28px; }
+    .intro :global(.me-photo) { width: min(380px, 100%); margin-inline: auto; }
     .block--exp { grid-template-columns: 1fr; }
     .exp-side :global(.st-room) { max-width: 340px; }
   }
   @media (max-width: 520px) {
-    .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .exp__row { flex-direction: column; gap: 2px; }
     .exp__when { white-space: normal; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .polaroid, .polaroid.is-visible:hover, .polaroid.is-visible:focus-visible { transition: none; }
   }
 </style>

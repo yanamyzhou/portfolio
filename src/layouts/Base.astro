@@ -11,6 +11,7 @@ const {
   title = 'Amy Zhou · Product Designer',
   description = 'Amy Zhou is a product designer making complex experiences feel intuitive.',
   current = 'work',
+  work = '/', // where the Work link goes
   bodyClass = '',
   noindex = false,
 } = Astro.props;
@@ -112,7 +113,7 @@ const {
       <span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span>
     </div>
 
-    <Nav current={current} />
+    <Nav current={current} work={work} />
     <main id="main">
       <slot />
     </main>

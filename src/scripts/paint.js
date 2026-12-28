@@ -4,7 +4,7 @@ export function paint(root) {
   const $ = (s) => root.querySelector(s),
     $$ = (s) => [...root.querySelectorAll(s)],
     still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const card = $('.me-flip'), front = $('.me-front'), back = $('.pt'), art = $('.pt-art'), brush = $('.pt-b'), live = $('.sr-only');
+  const card = $('.me-flip'), front = $('.me-front'), sheet = $('.me-back'), go = $('.pf-go'), word = $('.pf-word'), back = $('.pt'), art = $('.pt-art'), brush = $('.pt-b'), live = $('.sr-only');
   const paths = $$('.pt-hit path'), dabs = $$('.pt-d'), files = {}, now = {}, steps = [];
   const S = art.offsetWidth / 176; // canvas units to px
   let cur = 0, timer, round = 0;
@@ -25,17 +25,21 @@ export function paint(root) {
     }
     return files[k];
   };
-  ['pointerenter', 'touchstart', 'focus'].forEach((e) => front.addEventListener(e, load, { once: true, passive: true }));
+  ['pointerenter', 'touchstart', 'focus'].forEach((e) => [front, go].forEach((b) => b.addEventListener(e, load, { once: true, passive: true })));
 
+  // turning it over never touches the painting, so it is still there when you come back
   const flip = (v) => {
     load();
     card.classList.toggle('on', v);
     front.inert = v;
-    back.inert = !v;
-    (v ? $('.pt-flip') : front).focus({ preventScroll: true });
+    sheet.inert = !v;
+    go.setAttribute('aria-expanded', String(v));
+    word.textContent = v ? 'Back to photo' : 'Paint with me';
   };
   front.onclick = () => flip(true);
-  $('.pt-flip').onclick = () => flip(false);
+  go.onclick = () => flip(!card.classList.contains('on'));
+  sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { flip(false); go.focus(); } });
+  new ResizeObserver(() => { const r = sheet.offsetWidth, h = sheet.offsetHeight; back.style.setProperty('--k', Math.min(r / 270, h / 366)); }).observe(sheet);
 
   const rest = () => { brush.style.transform = `translate(${dabs[cur].offsetLeft + dabs[cur].offsetWidth / 2 - 4}px,${dabs[cur].offsetTop + dabs[cur].offsetHeight / 2 - 55}px)`; };
   rest();
@@ -99,7 +103,7 @@ export function paint(root) {
     old.forEach((i) => { i.gone = true; });
     if (!steps.length) {
       back.classList.remove('any');
-      $('.pt-flip').focus({ preventScroll: true });
+      dabs[cur].focus({ preventScroll: true });
     }
     live.textContent = 'Undone';
     if (was === undefined) box.classList.remove('dry');
@@ -118,6 +122,6 @@ export function paint(root) {
     back.classList.remove('any');
     live.textContent = 'Blank canvas';
     $$('.pt-p').forEach((b) => { b.classList.remove('dry'); b.querySelectorAll('i').forEach((i) => i.remove()); });
-    $('.pt-flip').focus({ preventScroll: true });
+    dabs[cur].focus({ preventScroll: true });
   };
 }

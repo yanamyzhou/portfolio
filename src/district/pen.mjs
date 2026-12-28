@@ -1,23 +1,31 @@
 /**
  * The drafting table. Every building, tree and bench in the district is drawn with this pen, at build time.
  *
- *   camera   orthographic, 27 degrees up, turned 30 degrees. x runs right and toward you, y runs right and away, z is up.
+ *   camera   orthographic, turned 30 degrees, tilting between a high view and the street. x runs right and toward you, y runs right and away, z is up.
  *            You always see a front (facing -y), a side (facing +x) and a roof.
  *   sun      late morning, from the upper left. Fronts are lit, sides are in shade, roofs are brightest,
  *            and shadows fall to the right (see SUN).
  *   color    shapes only get a class name. The day and evening colors for each class live in materials.mjs.
  */
-const C = 0.866, S = 0.5, E = 0.454, K = 0.891;
-const over = { a: C, b: S, c: S * E, d: -C * E, k: K }; // the view from above, on the home page
-const street = { a: 1, b: 0.3, c: 0, d: -0.17, k: 1 }; // standing on the pavement, in the footer
-let cam = over;
+const C = 0.8660254, S = 0.5, RAD = Math.PI / 180;
+/** The camera only ever tilts. Seen from an elevation of e degrees, ground depth is squeezed by sin(e) and height by cos(e). */
+const from = (deg) => { const s = Math.sin(deg * RAD), k = Math.cos(deg * RAD); return { a: C, b: S, c: S * s, d: -C * s, k, hk: k / 0.891, gk: s / 0.454 }; };
+const REST = from(27); // the angle the About page studio is drawn from
+const street = { a: 1, b: 0.3, c: 0, d: -0.17, k: 1, hk: 1, gk: 1 }; // standing on the pavement, in the footer
+let cam = REST;
+const using = (c, draw) => { const was = cam; cam = c; try { return draw(); } finally { cam = was; } };
+/** draw something as seen from this many degrees above the horizon */
+export const atAngle = (deg, draw) => using(from(deg), draw);
+/** draw something that runs straight across the page, like the tram, from the same height */
+export const alongPage = (deg, draw) => { const { c, d, ...o } = from(deg); return using({ ...o, a: 1, b: 0, c: 0, d: -Math.sin(deg * RAD) }, draw); };
 export const p = (x, y, z = 0) => [x * cam.a + y * cam.b, x * cam.c + y * cam.d - z * cam.k];
+/** page units for things drawn flat, like leaves and people: up the page, and along the ground */
+export const up = (v) => v * cam.hk;
+export const deep = (v) => v * cam.gk;
 /** how much a direction on the ground faces you */
 export const facing = (x, y) => x * cam.b - y * cam.a;
-/** the transform that lays flat lettering onto a front wall */
-export const onFront = (x, z) => { const [u, v] = p(x, 0, z); return `matrix(${cam.a} ${+cam.c.toFixed(3)} 0 ${cam.k} ${u.toFixed(1)} ${v.toFixed(1)})`; };
 /** draw something from the pavement instead of from above */
-export const atStreet = (draw) => { cam = street; try { return draw(); } finally { cam = over; } };
+export const atStreet = (draw) => using(street, draw);
 export const SUN = [0.5, 0.4]; // how far a shadow travels along x and y for each unit of height
 const n = (v) => String(Math.round(v * 10) / 10 || 0).replace(/^(-?)0\./, '$1.');
 /** relative coordinates, rounded without drifting: about a third smaller than absolute ones */
@@ -30,17 +38,20 @@ export const random = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 21
 let ids = 0;
 
 export class Pen {
-  constructor(seed = 7) { this.out = []; this.wire = []; this.hidden = []; this.box2 = [1e9, 1e9, -1e9, -1e9]; this.rnd = random(seed); this.wires = true; this.pts = []; }
+  constructor(seed = 7) { this.out = []; this.wire = []; this.hidden = []; this.box2 = [1e9, 1e9, -1e9, -1e9]; this.rnd = random(seed); this.wires = false; this.pts = []; }
   see(pts) { this.pts.push(...pts); const b = this.box2; for (const [x, y] of pts) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } }
-  put(cls, d) { const l = this.out[this.out.length - 1]; if (l && l.cls === cls) l.d += d; else this.out.push({ cls, d }); return this; }
+  /** every mark is kept as points until the end, so the same drawing can be written as SVG or measured for the moving camera */
+  put(cls, pts, close = true, bend = false) { const l = this.out[this.out.length - 1], s = { pts, close, bend }; if (l && l.cls === cls && !l.attr) l.segs.push(s); else this.out.push({ cls, segs: [s] }); return this; }
+  /** a curve: start, handle, end */
+  bend(cls, a, c, b) { return this.put(cls, [a, c, b], false, true); }
   raw(s) { this.out.push({ raw: s }); return this; }
-  open(cls, extra = '') { return this.raw(`<g class="${cls}"${extra}>`); }
-  close() { return this.raw('</g>'); }
+  open(cls, extra = '') { this.out.push({ open: cls, extra }); return this; }
+  close() { this.out.push({ shut: 1 }); return this; }
   /** filled shape from points in space */
-  shape(cls, pts) { const q = pts.map((a) => p(...a)); this.see(q); return this.put(cls, path(q)); }
-  line(cls, ...pts) { return this.put(cls, path(pts.map((a) => p(...a)), false)); }
-  flat(cls, pts, close = true) { this.see(pts); return this.put(cls, path(pts, close)); }
-  svg() { return this.out.map((o) => o.raw ?? `<path class="${o.cls}" d="${o.d}"/>`).join(''); }
+  shape(cls, pts) { const q = pts.map((a) => p(...a)); this.see(q); return this.put(cls, q); }
+  line(cls, ...pts) { return this.put(cls, pts.map((a) => p(...a)), false); }
+  flat(cls, pts, close = true) { this.see(pts); return this.put(cls, pts, close); }
+  svg() { return this.out.map(write).join(''); }
 
   /** a solid block: lit front, shaded side, bright roof, a hairline of light where the planes meet */
   box(m, x, y, z, w, d, h, { edge = true, wire = true, top = true } = {}) {
@@ -101,9 +112,9 @@ export class Pen {
     const id = 'dx' + (++ids).toString(36);
     const q = [w.at(u0, v0), w.at(u1, v0), w.at(u1, v1), w.at(u0, v1)].map((a) => p(...a)); this.see(q);
     const keep = this.box2.slice(), seen = this.pts.length, wires = this.wires; this.wires = false;
-    this.raw(`<clipPath id="${id}"><path d="${path(q)}"/></clipPath><g clip-path="url(#${id})">`);
+    this.out.push({ clip: q, id });
     inside(this);
-    this.raw('</g>'); this.box2 = keep; this.pts.length = seen; this.wires = wires;
+    this.out.push({ shut: 1 }); this.box2 = keep; this.pts.length = seen; this.wires = wires;
     this.quad(w, tint + w.k, u0, v0, u1, v1);
     return this;
   }
@@ -111,13 +122,18 @@ export class Pen {
   /** the shadow a block throws on the ground, or on a roof at height z0 */
   cast(cls, x, y, w, d, h, z0 = 0, lift = 0) {
     const a = SUN[0], b = SUN[1], P = [];
-    for (const t of [lift, h]) for (const [u, v] of [[x, y], [x + w, y], [x + w, y + d], [x, y + d]]) P.push(p(u + a * t, v + b * t, z0));
-    return this.flat(cls, hull(P));
+    for (const t of [lift, h]) for (const [u, v] of [[x, y], [x + w, y], [x + w, y + d], [x, y + d]]) P.push([u + a * t, v + b * t, z0]);
+    return this.shape(cls, around(P));
   }
 }
+const seg = ({ pts, close, bend }) => (bend ? `M${n(pts[0][0])} ${n(pts[0][1])}Q${pts.slice(1).map((q) => `${n(q[0])} ${n(q[1])}`).join(' ')}` : path(pts, close));
+const write = (o) => (o.raw ? o.raw : o.open ? `<g class="${o.open}"${o.extra}>` : o.shut ? '</g>' : o.clip ? `<clipPath id="${o.id}"><path d="${path(o.clip)}"/></clipPath><g clip-path="url(#${o.id})">` : `<path class="${o.cls}"${o.attr ?? ''} d="${o.segs.map(seg).join('')}"/>`);
 
-export function hull(P) {
-  const s = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]), x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const half = (q) => { const r = []; for (const c of q) { while (r.length > 1 && x(r[r.length - 2], r[r.length - 1], c) <= 0) r.pop(); r.push(c); } r.pop(); return r; };
+const wrap = (P, X, Y) => {
+  const s = [...P].sort((a, b) => X(a) - X(b) || Y(a) - Y(b)), x = (o, a, b) => (X(a) - X(o)) * (Y(b) - Y(o)) - (Y(a) - Y(o)) * (X(b) - X(o));
+  const half = (q) => { const r = []; for (const c of q) { while (r.length > 1 && x(r[r.length - 2], r[r.length - 1], c) <= 1e-6) r.pop(); r.push(c); } r.pop(); return r; };
   return [...half(s), ...half(s.reverse())];
-}
+};
+/** the outline around points on the page, and around points on the ground (the same corners whatever the camera does) */
+export const hull = (P) => wrap(P, (a) => a[0], (a) => a[1]);
+export const around = (P) => wrap(P, (a) => a[0], (a) => a[1]);

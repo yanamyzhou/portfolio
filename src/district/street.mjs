@@ -1,18 +1,18 @@
 /**
  * The last stop: the same district, seen from the pavement. The four buildings are the ones from the home page,
  * drawn by the same functions with the camera at street level and the finest lines left out, because they are across the road.
- * We stand behind the shelter, so the bus pulls in on the far side of the glass with its doors toward us.
+ * We stand behind the shelter, so the tram pulls in on the far side of the glass with its doors toward us.
  *
  * Units are page units. y = 0 is the near kerb side of our pavement, up is negative.
  */
 import { Pen, p, atStreet } from './pen.mjs';
-import { bus } from './numbers.js';
+import { tramArt } from './tram.mjs';
 import { claris, loan, markit, pavilion } from './buildings.mjs';
 import { tree, planter, person, lamp, ell, grass } from './nature.mjs';
 
 const FAR = -48; // where the buildings meet the far pavement
 const tooFine = new Set(['se', 'wd', 'ml', 'dl', 'dl2', 'rf2', 'sh3', 'fine', 'glide']);
-const far = (make, x, k) => { const { g } = make(); g.out = g.out.filter((o) => (o.raw ? !o.raw.includes('glide') : !tooFine.has(o.cls))); return `<g transform="translate(${x} ${FAR}) scale(${k})">${g.svg()}</g>`; };
+const far = (make, x, k) => { const { g } = make(); g.out = g.out.filter((o) => !tooFine.has(o.cls)); return `<g transform="translate(${x} ${FAR}) scale(${k})">${g.svg()}</g>`; };
 const band = (cls, a, b) => `<path class="${cls}" d="M-1200 ${a}H2800V${b}H-1200Z"/>`;
 const n = (v) => Math.round(v * 10) / 10;
 
@@ -28,7 +28,7 @@ export const scene = () => atStreet(() => {
   ].join('');
 
   const road = [
-    band('curb', -41, -39.4), band('way', -39.4, -8), band('wayline', -24.4, -23.6), band('sh2', -39.4, -37.6),
+    band('curb', -41, -39.4), band('way', -39.4, -8), band('sh2', -39.4, -37.6), band('bed', -18.6, -9.4), band('track', -16.6, -16), band('track', -11.8, -11.1),
     band('curb', -8, -5.6), band('way3', -5.6, -4.4), band('way2', -4.4, 60),
     `<path class="fine" d="${[...Array(76)].map((_, i) => `M${i * 48 - 1000} -4.4l-19 64`).join('')}M-1200 13.6H2800"/>`,
   ].join('');
@@ -66,18 +66,18 @@ function shelter() {
   for (const x of [57, 113]) q('sh2', x + 2.4, 7, x + 4.4, H - 6);
   // the route board: four stops, the four projects
   g.open('route');
-  q('sh2', 121.6, 17, 146.6, 53); q('grapf', 120, 18, 145, 54); q('board', 121.4, 19.4, 143.6, 52.6); q('burgf', 121.4, 48.4, 143.6, 52.6);
+  q('sh2', 121.6, 17, 146.6, 53); q('grapf', 120, 18, 145, 54); q('board', 121.4, 19.4, 143.6, 52.6); q('petrf', 121.4, 48.4, 143.6, 52.6);
   { const S = [[127, 43.5], [127, 37], [134, 30.5], [134, 24]], P = S.map(([u, v]) => p(X + u, Y, v)); g.raw(`<path class="line" d="M${P.map((a) => a.map(n).join(' ')).join('L')}"/>`); P.forEach((a, i) => { g.raw(`<circle class="st s${i}" cx="${n(a[0])}" cy="${n(a[1])}" r="1.9"/>`); q('mark', S[i][0] + 3.4, S[i][1] - 0.5, S[i][0] + [8, 10, 6, 8][i], S[i][1] + 0.5); }); }
   g.close();
-  // roof: one thin plate, carried past the posts. A light strip under it, a line of burgundy along its edge
+  // roof: one thin plate, carried past the posts. A light strip under it, a line of petrol along its edge
   g.line('lt', at(4, 2, H - 0.6), at(W - 4, 2, H - 0.6)); g.quad(F, 'lamp', X + 2, H - 14, X + W - 2, H - 1);
   g.shape('sh', [at(-2, 0, H), at(W + 2, 0, H), at(W + 2, 0, H - 4), at(-2, 0, H - 4)]);
-  box('alum', -18, -9, H, W + 42, D + 16, 4.2, { edge: true }); g.quad(g.front(Y - 9), 'burgf', X - 18, H + 0.1, X + W + 24, H + 1.3);
+  box('alum', -18, -9, H, W + 42, D + 16, 4.2, { edge: true }); g.quad(g.front(Y - 9), 'petrf', X - 18, H + 0.1, X + W + 24, H + 1.3);
   for (let k = 1; k < 7; k++) g.line('fine', at(-18 + k * 30.6, -9, H + 4.2), at(-18 + k * 30.6, D + 7, H + 4.2));
   // the stop sign
-  const sx = W + 40, S = g.front(Y - 2); g.cast('sh', X + sx, Y - 2, 1.8, 1.8, 40);
-  box('grap', sx, -2, 0, 1.8, 1.8, 82); g.quad(S, 'sh2', X + sx + 1.8, 60, X + sx + 3.4, 81); box('burg', sx - 7.2, -3, 62, 16, 1.4, 19, { edge: true });
-  { const V = g.front(Y - 3), u = X + sx - 7.2; g.quad(V, 'cremt', u + 3.6, 70, u + 12.4, 77.4).quad(V, 'burgf', u + 4.8, 72.8, u + 11.2, 76).quad(V, 'cremt', u + 4.6, 69, u + 6.4, 70).quad(V, 'cremt', u + 9.6, 69, u + 11.4, 70).quad(V, 'cremt', u + 4, 65.2, u + 12, 66); }
+  const sx = W + 58, S = g.front(Y - 2); g.cast('sh', X + sx, Y - 2, 1.8, 1.8, 40);
+  box('grap', sx, -2, 0, 1.8, 1.8, 82); g.quad(S, 'sh2', X + sx + 1.8, 60, X + sx + 3.4, 81); box('petr', sx - 7.2, -3, 62, 16, 1.4, 19, { edge: true });
+  { const V = g.front(Y - 3), u = X + sx - 7.2; g.quad(V, 'cremt', u + 3.6, 70, u + 12.4, 77.4).quad(V, 'petrf', u + 4.8, 72.8, u + 11.2, 76).quad(V, 'cremt', u + 4.6, 69, u + 6.4, 70).quad(V, 'cremt', u + 9.6, 69, u + 11.4, 70).quad(V, 'cremt', u + 4, 65.2, u + 12, 66); }
   return g.svg();
 }
 
@@ -93,27 +93,5 @@ function near() {
   return g.svg();
 }
 
-/** the bus, side on: 214 long, 58 high. Drawn at its own origin, wheels on y = 0 */
-export function busArt() {
-  const { w: W, axles, wheel: R, doors } = bus, r = (cls, x, y, w, h, q = 0, more = '') => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}"${q ? ` rx="${q}"` : ''}${more}/>`;
-  const wheel = (x) => `<circle class="tyre" cx="${x}" cy="${-R}" r="${R}"/><g class="wh" style="transform-origin:${x}px ${-R}px"><circle class="alumf" cx="${x}" cy="${-R}" r="5"/><circle class="alums" cx="${x}" cy="${-R}" r="3.6"/><path class="spoke" d="M${x} ${-R - 4.6}V${-R + 4.6}M${x - 4.6} ${-R}H${x + 4.6}"/><circle class="alumt" cx="${x}" cy="${-R}" r="1.3"/></g>`;
-  const body = `M7 -56H${W - 8}Q${W - 2} -56 ${W - 1} -49L${W} -20V-9Q${W} -6 ${W - 3} -6H3Q0 -6 0 -9V-50Q1 -56 7 -56Z`;
-  const arch = (x) => `<path class="arch" d="M${x - 11} -6V-9A11 11 0 0 1 ${x + 11} -9V-6Z"/>`;
-  const leaf = (x, w, side) => `<g class="leaf ${side}">${r('busg', x + 0.5, -50, w - 1, 42.4, 0.8)}${r('busw', x + 1.6, -48.6, w - 3.2, 38.6, 0.6)}<path class="rfb" d="M${x + w * 0.5} -48.6h${w * 0.24}L${x + w * 0.34} -10H${x + 1.6}V-14Z"/><path class="hand" d="M${side === 'l' ? x + w - 2.6 : x + 2.6} -32v9"/></g>`;
-  const door = ([x, w], i) => `<clipPath id="dxbd${i}"><path d="M${x} -51h${w}v44h${-w}z"/></clipPath>${r('inside', x, -50.6, w, 43, 0.8)}${r('glow', x, -50.6, w, 43, 0.8)}<path class="pole" d="M${x + w * 0.5} -50V-9M${x} -11.5H${x + w}"/><g clip-path="url(#dxbd${i})">${leaf(x, w / 2, 'l')}${leaf(x + w / 2, w / 2, 'r')}</g>`;
-  const seats = [14, 24, 96, 106, 116, 126, 138, 150].map((x) => `<path class="seat" d="M${x} -26v-8q0 -1.6 1.6 -1.6h2.4q1.4 0 1.4 1.6v8z"/>`).join('');
-  const glass = (x, w, y = -50, h = 24) => r('busw', x, y, w, h, 1.6) + r('glow', x, y, w, h, 1.6);
-  return {
-    shadow: `<ellipse class="bsh" cx="${W / 2 + 4}" cy="0.6" rx="${W / 2 + 10}" ry="4.2"/>`,
-    body: `<g class="kneel"><path class="pearf" d="${body}"/><path class="pears" d="M0.4 -14H${W}V-9Q${W} -6 ${W - 3} -6H3Q0 -6 0 -9Z"/><path class="peart" d="M7 -56H${W - 8}Q${W - 4.4} -56 ${W - 2.6} -53.4H3.2Q4.4 -56 7 -56Z"/>`
-      + r('pears', 26, -59.4, 62, 3.6, 1.2) + r('pears', 112, -58.6, 40, 2.8, 1.2)
-      + glass(6, 51) + glass(89, 92) + `<path class="busw" d="M${W - 6.6} -50H${W - 4}L${W - 1.4} -25H${W - 6.6}Z"/>`
-      + seats + `<path class="mull" d="M31 -50V-26M112 -50V-26M135 -50V-26M158 -50V-26"/><path class="rfb" d="M14 -50h9L14 -26H6V-30ZM100 -50h12L100 -26H90ZM146 -50h5L139 -26h-5Z"/>`
-      + r('strip', 0.6, -21, W - 0.8, 3.2) + r('strip2', 0.4, -16.4, W - 0.4, 0.9)
-      + `<path class="fine" d="M58.5 -52V-7M88 -52V-7M182.5 -52V-7M113 -14v7M136 -14v7"/>` + doors.map(door).join('')
-      + axles.map(arch).join('') + r('display', 101, -55.1, 34, 3.9, 0.8) + `<path class="led" d="M104 -53.1h7M113 -53.1h11M126 -53.1h6"/>`
-      + r('tail', 0.4, -24, 1.8, 6.4, 0.8) + `<path class="head" d="M${W - 3.4} -17.4q2.8 0.4 3.2 3v2.6h-3.6z"/><image class="az" href="/images/logo-az.png" x="146" y="-18.4" width="11" height="11"/></g>`,
-    wheels: axles.map(wheel).join(''),
-    beam: `<path class="beam" d="M${W - 1} -15L${W + 92} -3V6L${W - 1} -10Z"/>`,
-  };
-}
+/** the tram from the home page, larger, because here we stand beside it. Its doors open */
+export const tramAtStop = () => atStreet(() => tramArt(new Pen(9), { doors: true }).svg());

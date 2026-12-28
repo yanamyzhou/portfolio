@@ -1,21 +1,21 @@
 /** Trees, planting, people and street furniture. All at the scale of the buildings: one storey is about 42 units, a person is 18. */
-import { p, SUN, random } from './pen.mjs';
+import { p, SUN, random, up, deep } from './pen.mjs';
 
 const leaf = (x, y, a, l, w) => { const c = Math.cos(a), s = Math.sin(a), P = (u, v) => [x + u * c - v * s, y + u * s + v * c]; return [P(0, 0), P(l * 0.35, -w), P(l, 0), P(l * 0.45, w)]; };
 const ell = (cx, cy, rx, ry, k = 18) => [...Array(k)].map((_, i) => { const t = (i / k) * Math.PI * 2; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
 
 /** a slender tree. Leaves are single small shapes in three tones: dark inside, light where the sun lands */
 export function tree(g, x, y, h, { seed = 3, kind = 'lf', z = 0, spread = 0.3, leaves = 120, shade = true } = {}) {
-  const r = random(seed), [X, Y] = p(x, y, z), top = Y - h, tilt = (r() - 0.5) * h * 0.1;
-  if (shade) { const s = p(x + SUN[0] * h * 0.72, y + SUN[1] * h * 0.72, z); g.flat('sh', ell(s[0], s[1], h * spread * 0.95, h * spread * 0.3)); g.flat('sh', [[X - 0.8, Y], [X + 0.8, Y + 0.6], [s[0], s[1] + 0.8], [s[0], s[1] - 0.8]]); }
+  const r = random(seed), [X, Y] = p(x, y, z), top = Y - up(h), tilt = (r() - 0.5) * h * 0.1;
+  if (shade) { const s = p(x + SUN[0] * h * 0.72, y + SUN[1] * h * 0.72, z); g.flat('sh', ell(s[0], s[1], h * spread * 0.95, deep(h * spread * 0.3))); g.flat('sh', [[X - 0.8, Y], [X + 0.8, Y + 0.6], [s[0], s[1] + 0.8], [s[0], s[1] - 0.8]]); }
   // trunk and a few reaching limbs
   const knots = [], n = 6;
   g.see([[X, Y], [X + tilt, top]]);
-  const T = (t) => [X + tilt * t + Math.sin(t * 3 + seed) * h * 0.02, Y - h * t];
-  const curve = (cls, a, b, bend) => g.put(cls, `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${((a[0] + b[0]) / 2 + bend).toFixed(1)} ${((a[1] + b[1]) / 2 + 2).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
+  const T = (t) => [X + tilt * t + Math.sin(t * 3 + seed) * h * 0.02, Y - up(h * t)];
+  const curve = (cls, a, b, bend) => g.bend(cls, a, [(a[0] + b[0]) / 2 + bend, (a[1] + b[1]) / 2 + 2], b);
   curve('tr', [X, Y], T(0.45), 1); curve('tw', T(0.44), T(0.85), -1);
   for (let i = 0; i < n; i++) {
-    const t = 0.36 + 0.5 * (i / n), a = T(t), d = i % 2 ? 1 : -1, l = h * spread * (1.05 - Math.abs(t - 0.55) * 1.2) * (0.7 + r() * 0.4), e = [a[0] + d * l, a[1] - h * (0.1 + r() * 0.12)];
+    const t = 0.36 + 0.5 * (i / n), a = T(t), d = i % 2 ? 1 : -1, l = h * spread * (1.05 - Math.abs(t - 0.55) * 1.2) * (0.7 + r() * 0.4), e = [a[0] + d * l, a[1] - up(h * (0.1 + r() * 0.12))];
     curve('tw', a, e, d * 2); knots.push([e, l * 0.62], [[(a[0] + e[0]) / 2, (a[1] + e[1]) / 2 - 3], l * 0.45]);
   }
   knots.push([T(0.93), h * spread * 0.55], [T(0.78), h * spread * 0.6]);
@@ -36,7 +36,7 @@ export function tree(g, x, y, h, { seed = 3, kind = 'lf', z = 0, spread = 0.3, l
 
 export function grass(g, x, y, z, w, d, seed = 5, k = 14, h = 11) {
   const r = random(seed);
-  for (let i = 0; i < k; i++) { const [X, Y] = p(x + r() * w, y + r() * d, z), l = h * (0.6 + r() * 0.6), b = (r() - 0.35) * l * 0.7; g.see([[X, Y - l]]); g.put(i % 4 ? 'gr' : 'gr2', `M${X.toFixed(1)} ${Y.toFixed(1)}q${(b * 0.2).toFixed(1)} ${(-l * 0.7).toFixed(1)} ${b.toFixed(1)} ${(-l).toFixed(1)}`); }
+  for (let i = 0; i < k; i++) { const [X, Y] = p(x + r() * w, y + r() * d, z), l = h * (0.6 + r() * 0.6), b = (r() - 0.35) * l * 0.7; g.see([[X, Y - up(l)]]); g.bend(i % 4 ? 'gr' : 'gr2', [X, Y], [X + b * 0.2, Y - up(l * 0.7)], [X + b, Y - up(l)]); }
 }
 export function shrub(g, x, y, z, R, seed = 9, k = 34, kind = 'lf') {
   const r = random(seed), [X, Y] = p(x, y, z + R * 0.7), tone = [[], [], []];
@@ -57,14 +57,14 @@ export function planter(g, x, y, w, d, h = 7, { m = 'conc', seed = 4, z = 0, pla
 }
 /** a scale figure, the kind an architect cuts out for a model */
 export function person(g, x, y, z = 0, { coat = 'pe1', bag = false, step = 1, h = 18, walk = '' } = {}) {
-  const [X, Y] = p(x, y, z), k = h / 18, q = (a, b) => [X + a * k, Y + b * k];
+  const [X, Y] = p(x, y, z), k = h / 18, q = (a, b) => [X + a * k, Y + up(b * k)];
   if (walk) g.open('walk', ` style="${walk}"`);
   const s = p(x + SUN[0] * h, y + SUN[1] * h, z);
   g.flat('sh', [[X - 1.6, Y], [X + 1.6, Y + 0.7], [s[0] + 1.2, s[1] + 0.6], [s[0] - 1, s[1] - 0.8]]);
   g.flat('pe1', [q(-1.5, -8), q(0.2, -8), q(-0.4 - step, 0), q(-1.7 - step, 0)]).flat('pe1', [q(-0.2, -8), q(1.6, -8), q(1.5 + step, 0), q(0.3 + step, 0)]);
   g.flat(coat, [q(-1.9, -14.2), q(-0.9, -15), q(0.9, -15), q(1.9, -14.2), q(2.1, -7), q(-2.1, -7)]);
   if (bag) g.flat('oaks', [q(1.7, -9.5), q(3.8, -9.5), q(3.8, -6), q(1.7, -6)]);
-  g.flat('skin', ell(X, Y - 16.6 * k, 1.35 * k, 1.6 * k, 10)).flat('pe2', [q(-1.4, -16.8), q(-1, -18.3), q(0.7, -18.4), q(1.4, -17.2), q(0, -17.6)]);
+  g.flat('skin', ell(X, Y - up(16.6 * k), 1.35 * k, 1.6 * k, 10)).flat('pe2', [q(-1.4, -16.8), q(-1, -18.3), q(0.7, -18.4), q(1.4, -17.2), q(0, -17.6)]);
   if (walk) g.close();
 }
 export function bench(g, x, y, w = 34) {
@@ -76,6 +76,6 @@ export function bench(g, x, y, w = 34) {
 export function lamp(g, x, y, h = 58, post = 'po') {
   const s = p(x + SUN[0] * h, y + SUN[1] * h, 0), a = p(x, y, 0); g.flat('sh', [[a[0], a[1] - 0.6], [a[0], a[1] + 0.6], [s[0], s[1] + 0.5], [s[0], s[1] - 0.5]]);
   g.line(post, [x, y, 0], [x, y, h], [x + h * 0.26, y, h]); g.line('lt', [x + h * 0.09, y, h - 1.2], [x + h * 0.26, y, h - 1.2]);
-  const b = p(x + h * 0.17, y, 0); g.flat('pool', ell(b[0], b[1], h * 0.68, h * 0.26)); g.see([p(x, y, h)]);
+  const b = p(x + h * 0.17, y, 0); g.flat('pool', ell(b[0], b[1], h * 0.68, deep(h * 0.26))); g.see([p(x, y, h)]);
 }
 export { ell };
