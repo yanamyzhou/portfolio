@@ -10,10 +10,9 @@ import { projects } from '../site.js';
   <Ink art={false} />
   <section class="hero" aria-labelledby="hello">
     <div class="hero__words">
-      <h1 class="hero__name" id="hello">Hi, I’m Amy Zhou.</h1>
+      <h1 class="hero__name" id="hello">Hi, I’m <span>Amy Zhou.</span></h1>
       <p class="hero__line">I design 0<span class="to"><i>→</i><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1.5 6h16M13 1.6 17.6 6 13 10.4" /></svg></span>1 products that make complex workflows feel intuitive, using AI to get from idea to prototype faster.</p>
-      <p class="hero__now">Currently a Product Designer at <strong>JPMorganChase</strong>.</p>
-      <p class="hero__prev">Previously Design @ UCI and Figma Campus Leader.</p>
+      <p class="hero__now"><span>Currently a Product Designer at <strong>JPMorganChase</strong>.</span> <span>Previously Design @ UCI and Figma Campus Leader.</span></p>
     </div>
     <div class="hero__desk at-host" role="img" aria-label="An illustrated workspace with a design prototype, tablet sketches, jasmine milk tea and fresh peonies.">
       <AtelierStill name="desk" w={1960} h={852} small eager />
@@ -42,9 +41,9 @@ import { projects } from '../site.js';
   /* the arrow is drawn, so it matches the figures. The real character is still there to read aloud or copy */
   .to { position: relative; display: inline-block; width: .86em; margin-inline: .08em; } .to i { position: absolute; inset: 0; opacity: 0; font-style: normal; overflow: hidden; }
   .to svg { display: block; width: 100%; height: .52em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform: translateY(-.06em); }
-  .hero__now { margin-top: clamp(12px, 2.1svh, 22px); font-size: 17px; line-height: 1.5; letter-spacing: -.005em; color: var(--dx-soft); text-wrap: balance; }
-  .hero__now strong { font-weight: 550; color: var(--dx-ink); }
-  .hero__prev { margin-top: 2px; font-size: 15px; line-height: 1.5; letter-spacing: 0; color: var(--dx-quiet); text-wrap: balance; }
+  .hero__name span { color: var(--accent); }
+  .hero__now { display:flex; flex-wrap:wrap; justify-content:center; gap:2px .65em; margin-top:clamp(12px,2.1svh,22px); font-size:clamp(14px,1.35vw,16px); line-height:1.55; color:var(--dx-soft); text-wrap:balance; }
+  .hero__now strong { font-weight:600; color:var(--accent); }
   /* wide enough to look around in, never so tall that the projects leave the first screen of a laptop */
   .hero__desk { width: 100%; max-width: clamp(720px, calc((100svh - 532px) * 2.3), 1060px); aspect-ratio: 980 / 426; margin: clamp(10px, 2.6svh, 28px) auto 0; animation: settle .75s var(--ease-out-refined) both; }
   /* already complete when it appears, it only comes to rest */
@@ -54,7 +53,7 @@ import { projects } from '../site.js';
   .work__title { margin: 0 0 20px; font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); font-weight: 550; line-height: 1.25; letter-spacing: -.03em; color: var(--dx-ink); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-56) var(--s-32); }
   @media (max-width: 1099px) { .hero__desk { max-width: 760px; aspect-ratio: 700 / 330; } }
-  @media (max-width: 767px) { .hero { padding-top: 20px; } .hero__now { font-size: 15.5px; letter-spacing: -.012em; } .hero__prev { font-size: 14px; letter-spacing: -.005em; } .hero__desk { max-width: 460px; aspect-ratio: 390 / 300; margin-inline: auto; } }
+  @media (max-width: 767px) { .hero { padding-top: 20px; } .hero__now { font-size: 15.5px; letter-spacing: -.012em; }  .hero__desk { max-width: 460px; aspect-ratio: 390 / 300; margin-inline: auto; } }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; gap: var(--s-40); } .work { padding-top: 24px; } }
   @media (max-width: 359px) { .hero__name { font-size: 2.2rem; } .hero__line { font-size: 1.0625rem; } }
 </style>
