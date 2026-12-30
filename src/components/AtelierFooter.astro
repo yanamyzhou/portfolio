@@ -1,7 +1,5 @@
 ---
-/** The footer on Home and About: a quiet corner of the same desk, after the work is done. Case studies keep Footer.astro. */
 import { site } from '../site.js';
-import AtelierStill from './AtelierStill.astro';
 const year = new Date().getFullYear();
 const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]], pages = [['Work', '/#work'], ['About', '/about/'], ['Resume', site.resume, true]];
 ---
@@ -11,7 +9,6 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
       <h2 class="af__title">Thanks for stopping by.</h2>
       <p class="af__copy"><span>© <span data-year>{year}</span> Amy Zhou</span><a href="#top" class="af__top"><span>Back to top</span> <span aria-hidden="true">↑</span></a></p>
     </div>
-    <div class="af__scene at-host" aria-hidden="true"><AtelierStill name="rest" w={1120} h={800} /></div>
     <div class="af__cols">
       <div>
         <h3>Contact</h3>
@@ -30,9 +27,6 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
 </footer>
 
 <script>
-  // the closing drawing comes to rest as it arrives. The words and links are simply there
-  const scene = document.querySelector('.af__scene');
-  if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); scene.animate([{ transform: 'translateY(8px)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.22, 1, .36, 1)' }); }, { threshold: .15 }).observe(scene);
   const y = document.querySelector('.af [data-year]'); if (y) y.textContent = String(new Date().getFullYear());
 </script>
 
@@ -40,13 +34,13 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
   .af { position: relative; z-index: 1; overflow-x: clip; border-top: 1px solid var(--dx-line); }
   .af__in {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(210px, 24vw, 328px) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(16px, 2.4vw, 36px);
-    padding-block: clamp(28px, 3vw, 44px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 32px;
+    padding-block: clamp(40px, 4vw, 56px);
   }
   .af__title {
-    font-size: clamp(1.5rem, 2.45vw, 2.125rem);
+    font-size: clamp(1.5rem, 2.1vw, 1.875rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -.035em;
@@ -56,7 +50,7 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
   .af__cols { justify-self: end; display: flex; gap: clamp(40px, 5vw, 80px); }
   .af h3 { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; color: var(--dx-quiet); }
   .af ul { list-style: none; margin: 8px 0 0; padding: 0; }
-  .af li a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; font-size: 16px; line-height: 22px; letter-spacing: 0; color: var(--dx-ink); transition: color .18s ease; } .af li a:is(:hover, :focus-visible) { color: var(--accent); }
+  .af li a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 16px; line-height: 22px; letter-spacing: 0; color: var(--dx-ink); transition: color .18s ease; } .af li a:is(:hover, :focus-visible) { color: var(--accent); }
   .af li a span, .af__top > :first-child { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .22s var(--ease-out-refined); }
   .af :is(li a, .af__top):is(:hover, :focus-visible) > span:first-child { background-size: 100% 1px; }
   .af li svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; transition: transform .2s var(--ease-out-refined), opacity .2s ease; }
@@ -72,18 +66,11 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
     color: var(--dx-quiet);
   }
   .af__top { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--accent); }
-  .af__scene { width: 100%; aspect-ratio: 7 / 5; pointer-events: none; }
-  @media (max-width: 767px) {
-    .af__in { grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 32px; }
-    .af__scene { max-width: 240px; justify-self: end; }
-    .af__cols { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; justify-self: stretch; }
+  @media (max-width: 720px) {
+    .af__in { grid-template-columns: 1fr; gap: 24px; padding-block: 36px; }
+    .af__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; justify-self: stretch; }
     .af li a { min-height: 44px; }
     .af ul { margin-top: 2px; }
-    .af__copy { margin-top: 12px; }
-  }
-  @media (max-width: 540px) {
-    .af__words { grid-column: 1 / -1; }
-    .af__scene { grid-column: 1 / -1; grid-row: 3; justify-self: center; width: min(100%, 220px); }
     .af__copy { justify-content: space-between; margin-top: 4px; }
   }
 </style>
