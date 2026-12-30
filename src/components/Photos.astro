@@ -1,5 +1,5 @@
 ---
-/** About page: one large photograph, two beside it and three below. Each opens the whole picture. Without the script they are links to it. */
+/** About page: one aligned strip of six photographs. Each opens the whole picture. Without the script they are links to it. */
 const { photos } = Astro.props;
 ---
 <ul class="ph6">
@@ -51,20 +51,19 @@ const { photos } = Astro.props;
 </script>
 
 <style>
-  .ph6 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 20px; }
-  .ph6 li { grid-column: span 4; } .ph6 li:first-child { grid-column: span 7; grid-row: span 2; } .ph6 li:is(:nth-child(2), :nth-child(3)) { grid-column: span 5; }
+  .ph6 { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(12px,1.3vw,20px); }
   .ph6 a { display: flex; flex-direction: column; height: 100%; border-radius: 14px; }
   .ph6__pic { display: block; position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--dx-line); }
   .ph6__pic::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(60, 58, 50, .08); }
   /* the two beside the large one share its height exactly */
-  .ph6 li:is(:nth-child(2), :nth-child(3)) .ph6__pic { flex: 1 1 0; aspect-ratio: auto; min-height: 0; }
+
   .ph6__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease-out-refined); }
   .ph6__name { display: block; margin-top: 11px; font-size: 14px; font-weight: 450; line-height: 1.4; letter-spacing: 0; color: var(--dx-soft); transition: color .3s ease; }
   @media (hover: hover) { .ph6 a:hover .ph6__pic img { transform: scale(1.015); } .ph6 a:hover .ph6__name { color: var(--accent); } }
   .ph6 a:focus-visible { outline-offset: 4px; }
-  @media (max-width: 699px) {
-    .ph6 { gap: 22px 14px; } .ph6 li, .ph6 li:is(:nth-child(2), :nth-child(3)) { grid-column: span 6; } .ph6 li:first-child { grid-column: 1 / -1; grid-row: auto; } .ph6 li:last-child { grid-column: 1 / -1; }
-    .ph6 li:is(:nth-child(2), :nth-child(3)) .ph6__pic { flex: none; aspect-ratio: 4 / 5; } .ph6 li:last-child .ph6__pic { aspect-ratio: 5 / 4; }
+  @media (max-width: 960px) {
+    .ph6 { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:clamp(154px,42vw,200px); overflow-x:auto; scroll-snap-type:x proximity; padding:6px 5px 14px; margin-inline:-5px; scrollbar-width:thin; }
+    .ph6 li {scroll-snap-align:start}
   }
 
   .vw { all: unset; }
