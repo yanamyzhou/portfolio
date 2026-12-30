@@ -8,7 +8,7 @@ import AtelierFooter from '../components/AtelierFooter.astro';
 import Studio from '../components/Studio.astro';
 import Shelf from '../components/Shelf.astro';
 
-// name, file, what it shows, size of the original, where the crop looks, the picture on the page and its size. The first is the large one
+// name, file, what it shows, size of the original, where the crop looks, the picture on the page and its size. All thumbnails share a 4:5 crop
 const photos = [
   ['Milk Tea Enthusiast', 'milk-tea', 'Amy with a milk tea', 1000, 1255, '50% 50%', 'milk-tea-1000', 1000, 1255],
   ['Traveler', 'travel', 'Amy on the Great Wall', 469, 628, '50% 72%', 'travel-469', 469, 628],
@@ -30,15 +30,12 @@ const experience = [
 <Base
   current="about"
   work="/#work"
-  bodyClass="bg-about bg-studio"
+  bodyClass="bg-about"
   title="About · Amy Zhou"
   description="Amy Zhou is half business, half design, and fully obsessed with the details."
 >
   <Ink />
-  {/* late morning light through the studio window, across the wall behind the introduction */}
-  <svg class="st-light" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
-    {[0, 1, 2, 3].map((i) => [0, 1, 2].map((j) => <path d={`M${330 + i * 190 + j * 74} ${-40 + j * 186 + i * 50}l172 45 64 162 -172 -45Z`} />))}
-  </svg>
+
   <section class="container intro">
     <div class="intro__text">
       <h1 class="intro__title reveal">Hi, I’m Amy</h1>
@@ -86,11 +83,7 @@ const experience = [
 <style>
   /* one set of neutrals with the home page. The paint box and the pottery studio keep their own */
   .intro, .other, .details { --ink: var(--dx-ink); }
-  /* morning light through the studio window: you notice it on the second look */
-  .st-light { position: absolute; z-index: -1; inset: -86px 0 auto; width: 100%; height: 640px; pointer-events: none; fill: #F3EEE2; opacity: .62; filter: blur(5px);
-    -webkit-mask: radial-gradient(46% 70% at 66% 30%, #000 0%, transparent 96%); mask: radial-gradient(46% 70% at 66% 30%, #000 0%, transparent 96%); }
-  :global([data-theme="dark"]) .st-light { fill: #B9C9B4; opacity: .03; }
-  :global(.bg-studio .pot__sec) { color: var(--dx-ink); }
+  :global(.bg-about .pot__sec) { color: var(--dx-ink); }
   .exp-side { display: flex; flex-direction: column; gap: var(--s-32); }
 
   /* ---------- Intro ---------- */
