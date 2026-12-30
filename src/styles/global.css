@@ -149,8 +149,10 @@ h1, h2, h3, p { margin: 0; }
     /* Shrinking back waits a beat, so crossing the gap between two links doesn't flicker */
     transition: transform 0.2s var(--ease-out) 0.08s, opacity 0.2s ease;
   }
-  /* One hover state, everywhere: 12px dot grows to 20px over anything clickable */
-  .cursor.is-link .cursor__dot { transform: scale(1.667); transition-delay: 0s; }
+  /* Over anything clickable the dot becomes a hand. Its fingertip sits where the pointer is. */
+  .cursor__hand { position: absolute; top: -2px; left: -10px; max-width: none; fill: var(--accent); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; opacity: 0; }
+  .cursor.is-link .cursor__hand { opacity: 1; }
+  .cursor.is-link .cursor__dot { opacity: 0; transition: none; }
 
   .cursor__pill {
     position: absolute;
