@@ -3,10 +3,15 @@ import { site } from '../site.js';
 const year = new Date().getFullYear();
 const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]], pages = [['Work', '/#work'], ['About', '/about/'], ['Resume', site.resume, true]];
 ---
-<footer class="af">
+<div id="endings" role="group" aria-label="Compare footer designs">
+  {['Bay dusk','Postcard','Design file','Tea break','Wordmark'].map((name,i) =>
+    <button type="button" aria-pressed={i===0?'true':'false'}><small>0{i+1}</small>{name}</button>)}
+</div>
+<footer class="af" data-look="1">
   <div class="container af__in">
     <div class="af__words">
-      <h2 class="af__title">Thanks for stopping by.</h2>
+      <div class="post" aria-hidden="true"><span></span>Santa Clara, CA</div>
+      <h2 class="af__title">Thanks for stopping by.<span class="pointer" aria-hidden="true">Amy</span></h2>
       <p class="af__copy"><span>© <span data-year>{year}</span> Amy Zhou</span><a href="#top" class="af__top"><span>Back to top</span> <span aria-hidden="true">↑</span></a></p>
     </div>
     <div class="af__cols">
@@ -24,69 +29,53 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
       </div>
     </div>
   </div>
-  <!-- The peonies from the desk, opened out along the page edge. -->
-  <div class="af__garden" aria-hidden="true">
-    <svg viewBox="0 0 1440 140" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <defs>
-        <g id="az-leaf">
-          <path fill="currentColor" fill-opacity=".22" d="M0 0Q18-30 71-23C43-21 37 3 0 0Z"/>
-          <path d="M0 0Q29-17 56-20M20-10l8-9M30-14l13 1" stroke-width=".7"/>
-        </g>
-        <g id="az-bloom" stroke="var(--petal-edge)" stroke-width="1.05">
-          <path fill="var(--petal)" d="M-2 19C-16 21-34 11-32 2Q-36-8-23-9Q-23-20-13-18Q-6-27 3-20Q15-26 19-14Q32-15 30-2Q38 3 26 10Q24 21-2 19Z"/>
-          <path fill="var(--bg)" fill-opacity=".54" d="M-25-7Q-12-11-11-2Q-12-15-6-13Q-2-21 5-14Q13-16 13-5Q17-14 26-9Q21 9 0 13Q-18 11-25-7Z"/>
-          <path d="M-18-16Q-16-9-10-7M-8-20L-6-14M4-20L3-15M17-14L13-8M-12 0Q-5-9 0-5Q6-12 11-4M-7-7Q-5-14 1-9Q6-14 9-8M-4-4Q0 3 7-5"/>
-          <path fill="var(--petal)" d="M-31 0Q-20-2-16 4Q-18-6-8-2Q-1 4 3 1Q10-5 17-2L15 4Q20-2 31-2Q19 9 13 10Q2 26-17 12Q-25 10-31 0Z"/>
-          <path d="M-15 4Q-11 13 0 16Q-5 13-6 7Q3 10 14 4Q12 11 2 16M-24 5L-17 9M18 12L23 10"/>
-        </g>
-        <g id="az-bud">
-          <path fill="var(--petal)" stroke="var(--petal-edge)" d="M0 1C-12-1-13-16-4-17Q3-22 8-14Q13-4 0 1ZM-8-14Q2-11 0 0Q1-13 7-14"/>
-          <path d="M-11-9Q-7 2 0 1Q8 1 11-8"/>
-        </g>
-        <g id="az-sprig">
-          <path d="M0 0Q14-53 64-76M9-26Q44-52 81-51M24-47L21-65"/>
-          <use href="#az-leaf" transform="translate(26 -36) rotate(-3) scale(.69)"/>
-          <use href="#az-leaf" transform="translate(18 -40) rotate(-94) scale(.55)"/>
-          <use href="#az-bud" transform="translate(64 -76) rotate(59) scale(.65)"/>
-        </g>
-      </defs>
-      <g stroke-width="1.25">
-        <path d="M-20 78Q83 68 140 154M15 156Q54 52 131 49M106 155Q162 89 280 99T483 147M79 155Q192 133 212 65M-14 31Q52 45 83 139"/>
-        <use href="#az-leaf" transform="translate(48 95) rotate(-112) scale(.95)"/>
-        <use href="#az-leaf" transform="translate(75 72) rotate(8) scale(.82)"/>
-        <use href="#az-leaf" transform="translate(137 126) rotate(-51)"/>
-        <use href="#az-leaf" transform="translate(202 93) rotate(1) scale(.7)"/>
-        <use href="#az-leaf" transform="translate(260 99) rotate(38) scale(.86)"/>
-        <use href="#az-bloom" transform="translate(117 40) rotate(19) scale(1.24)"/>
-        <use href="#az-bud" transform="translate(212 66) rotate(16)"/>
-        <use href="#az-sprig" transform="translate(310 153) rotate(11) scale(.9)"/>
-        <path d="M265 151Q296 105 357 62M378 148Q472 75 640 145M460 150Q492 116 565 110M510 154Q552 104 595 103M660 153Q749 88 850 145M724 146Q833 78 943 145"/>
-        <use href="#az-leaf" transform="translate(453 116) rotate(-7) scale(.68)"/>
-        <use href="#az-leaf" transform="translate(788 118) rotate(-22) scale(.77)"/>
-        <use href="#az-sprig" transform="translate(952 150) scale(-.78 .78)"/>
-        <path d="M900 145Q975 99 1054 132M998 149Q1051 92 1072 56M1045 149Q1104 94 1212 141M1180 155Q1205 92 1285 74M1235 150Q1314 124 1350 42M1290 150Q1371 74 1470 83M1422 145Q1385 72 1443 21"/>
-        <use href="#az-bud" transform="translate(1072 56) rotate(20) scale(.65)"/>
-        <g transform="translate(1117 127) rotate(8)" fill="var(--bg)">
-          <path d="M-23 23Q-27-6-13-14C-44-53-19-61-5-17L4-18C8-68 31-59 13-13Q27-5 23 21"/>
-          <path d="M-10-23Q-15-35-20-38M11-24Q15-35 14-42M-3 0Q0 4 3 0M0 2v2"/>
-          <circle cx="-11" cy="-3" r="1.2" fill="currentColor"/><circle cx="10" cy="-3" r="1.2" fill="currentColor"/>
-        </g>
-        <path d="M1086 150Q1120 112 1187 108M1098 143Q1150 110 1180 62"/>
-        <use href="#az-bud" transform="translate(1180 63) rotate(33) scale(.83)"/>
-        <use href="#az-leaf" transform="translate(1216 104) rotate(-109) scale(.88)"/>
-        <use href="#az-leaf" transform="translate(1232 96) rotate(22) scale(.8)"/>
-        <use href="#az-leaf" transform="translate(1315 99) rotate(-12)"/>
-        <use href="#az-leaf" transform="translate(1390 94) rotate(-72) scale(.77)"/>
-        <use href="#az-bloom" transform="translate(1285 69) rotate(-22) scale(-.98 .98)"/>
-        <use href="#az-bud" transform="translate(1350 42) rotate(28)"/>
-        <use href="#az-sprig" transform="translate(1040 154) scale(-.84 .84)"/>
-      </g>
+
+  <div class="bay" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" fill="none" focusable="false">
+      <circle cx="975" cy="77" r="42" fill="var(--sun)"/>
+      <path d="M0 80L123 54 198 74 264 66 415 100 551 85 640 90 725 73 782 78 854 64 887 70 950 92 1068 81 1175 61 1340 70 1440 57V160H0Z" fill="currentColor" opacity=".16"/>
+      <path d="M0 43Q72 46 160 86T394 102Q515 73 664 112L736 115Q806 112 949 116T1190 78Q1324 38 1440 34V160H0Z" fill="currentColor" opacity=".26"/>
+      <path d="M0 61Q99 64 197 110T527 129Q603 118 731 136L1000 128Q1156 118 1206 96T1440 68V160H0Z" fill="currentColor" opacity=".52"/>
+      <path d="M0 106Q126 86 291 141T816 149Q1075 153 1233 122T1440 108V160H0Z" fill="currentColor"/>
+      <path d="M670 45q7-3 13 3q4-8 13-8m25-16q5-1 9 3q3-5 10-6m-8 36q5-2 8 2q3-5 9-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M873 102h82m12 5h61m-116 4h67m-18-12h39" stroke="var(--sun)" stroke-width="2" opacity=".8"/>
+      {[147,161,173,247,268,454,461,523,1103,1117,1127,1179,1192,1251,1313,1322].map((x,i)=><circle cx={x} cy={x<200||x>1250?107+i%4*3:124+i%3*2} r={i%2?1.6:2} fill="#ffe2ac"/>)}
     </svg>
   </div>
+  <div class="tea" aria-hidden="true">
+    <svg viewBox="0 0 280 116" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <ellipse cx="144" cy="100" rx="111" ry="5" fill="currentColor" opacity=".1" stroke="none"/>
+      <path d="M78 96L71 29H128L122 96Q100 103 78 96Z" fill="var(--bg)"/>
+      <path d="M76 50Q91 54 105 50T124 51L120 94Q98 99 80 94Z" fill="#ccac83" fill-opacity=".6" stroke="none"/>
+      <path d="M106 48L115 7L121 8L112 50M68 29L70 23H129L131 29Z" fill="var(--bg)"/>
+      <path d="M96 80Q96 68 106 61Q108 72 98 74Q88 72 88 64Q95 65 97 71"/>
+      <path d="M169 94C149 77 155 58 168 51C146 12 170 7 178 47L186 46C195 4 216 19 197 51Q220 64 203 93" fill="var(--bg)"/>
+      <path d="M170 100Q153 101 157 93T174 92Q180 100 170 100ZM197 100Q181 100 189 92T206 94Q208 101 197 100Z" fill="var(--bg)"/>
+      <path d="M169 58Q141 77 151 82T166 71M198 55Q223 68 217 77T200 70M179 69q3 4 6 0M182 72v2"/>
+      <circle cx="173" cy="65" r="1.6" fill="currentColor"/><circle cx="191" cy="65" r="1.6" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="word" aria-hidden="true"><svg viewBox="0 0 1000 168" focusable="false"><text x="0" y="143" textLength="992" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-size="194" font-weight="550" letter-spacing="-9">Amy Zhou</text></svg></div>
 </footer>
 
 <script>
   const y = document.querySelector('.af [data-year]'); if (y) y.textContent = String(new Date().getFullYear());
+  const footer = document.querySelector<HTMLElement>('.af')!;
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('#endings button')];
+  function select(i:number) {
+    footer.dataset.look = String(i+1);
+    picks.forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
+  }
+  const initial = Number(new URLSearchParams(location.search).get('footer'))-1;
+  if (picks[initial]) select(initial);
+  picks.forEach((el,i)=>el.addEventListener('click',()=>{
+    select(i);
+    const url = new URL(location.href);
+    url.searchParams.set('footer',String(i+1));
+    url.hash='endings';
+    history.replaceState(history.state,'',url);
+    document.getElementById('endings')?.scrollIntoView({block:'start',behavior:'instant'});
+  }));
 </script>
 
 <style is:global>
@@ -132,17 +121,40 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
     .af ul { margin-top: 2px; }
     .af__copy { justify-content: space-between; margin-top: 4px; }
   }
-  .af__in { padding-bottom: 16px; }
-  .af__garden {
-    --petal: color-mix(in srgb, #db9996 33%, var(--bg));
-    --petal-edge: color-mix(in srgb, #c48983 78%, var(--dx-ink));
-    color: color-mix(in srgb, var(--accent) 76%, var(--bg));
-    background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 7%, transparent));
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .af__garden svg { display: block; width: 100%; height: auto; }
-  @media (max-width: 900px) {
-    .af__garden svg { width: clamp(820px, 145vw, 1080px); max-width: none; margin-left: calc(100% - clamp(820px, 145vw, 1080px)); }
+
+  #endings { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:16px 8px 32px; scroll-margin-top:84px; }
+  #endings button { background:var(--accent-wash); color:var(--dx-ink); font:inherit; font-size:14px; padding:0 14px; min-height:44px; cursor:pointer; border:0; border-radius:6px; }
+  #endings button[aria-pressed=true] { background:var(--dx-ink); color:var(--bg); }
+  #endings small { margin-right:7px; opacity:.8; }
+  #endings button:hover {box-shadow:inset 0 0 0 1px var(--accent)}
+  .af :is(.bay,.tea,.post,.pointer,.word) {display:none}
+  .af :is(.bay,.tea,.word) svg {display:block;width:100%;height:auto}
+  .af[data-look="1"] {background:linear-gradient(180deg,var(--bg) 25%,var(--sky-tone));--sky-tone:#efd7c2;--sun:#fff6d5}
+  [data-theme=dark] .af[data-look="1"] {--sky-tone:#514955;--sun:#ffedce}
+  .af[data-look="1"] .bay {display:block;color:#445e54;width:max(100%,820px);margin-left:min(0px,calc(66% - 541px))}
+  [data-theme=dark] .af .bay {color:#172521}
+  .af:is([data-look="1"],[data-look="4"],[data-look="5"]) .af__in {padding-bottom:12px}
+  .af[data-look="2"] {background:var(--accent-wash);border:0;padding:10px 0}
+  .af[data-look="2"]::before,.af[data-look="2"]::after {content:"";display:block;height:4px;background:repeating-linear-gradient(-58deg,var(--accent) 0 16px,transparent 16px 26px,#b57768 26px 42px,transparent 42px 52px);opacity:.65}
+  .af[data-look="2"] .post {display:flex;align-items:center;gap:14px;letter-spacing:.14em;text-transform:uppercase;font:500 11px monospace;color:var(--accent);margin-bottom:16px}
+  .post span {width:48px;height:48px;background:currentColor;mask:url('/images/logo-az.png') center/contain no-repeat;transform:rotate(-11deg)}
+  .af[data-look="2"] .af__in {align-items:center}
+  .af[data-look="2"] .af__cols {border-left:1px solid var(--link-line);padding-left:clamp(42px,9vw,160px)}
+  .af[data-look="3"] {background:radial-gradient(circle,color-mix(in srgb,var(--accent) 19%,transparent) .85px,transparent 1px) 0 0/16px 16px}
+  .af[data-look="3"] .af__title {display:inline-block;position:relative;outline:1px solid #5397dd;padding:8px 12px;background:var(--bg)}
+  .af[data-look="3"] .af__title:before,.af[data-look="3"] .af__title:after {content:'';position:absolute;width:7px;height:7px;background:var(--bg);border:1px solid #5397dd;top:-4px;left:-4px}
+  .af[data-look="3"] .af__title:after {inset:auto -4px -4px auto}
+  .af[data-look="3"] .pointer {display:block;position:absolute;right:-55px;bottom:-30px;font:500 13px/1.3 var(--face);letter-spacing:0;background:#295fb5;color:white;padding:4px 10px;border-radius:5px}
+  .pointer:before {content:'';position:absolute;left:-15px;top:-17px;width:19px;height:21px;background:#295fb5;clip-path:polygon(0 0,100% 54%,51% 60%,35% 100%)}
+  .af[data-look="3"] .af__copy {margin-top:28px}
+  .af[data-look="4"] .tea {display:block;color:var(--accent);background:linear-gradient(transparent calc(100% - 17px),var(--link-line) calc(100% - 17px),var(--accent-wash) calc(100% - 16px))}
+  .af .tea svg {max-width:280px;margin-left:clamp(8px,calc((100% - 1068px)/2 - 48px),40%)}
+  .af[data-look="5"] {background:#233e34;--dx-ink:#fffaf0;--dx-quiet:#c7d6cd;--accent:#f5d2b7}
+  .af[data-look="5"] .word {display:block;color:#b8cbb9;width:94%;margin:16px auto 0}
+  @media(max-width:720px){
+    .af[data-look="2"] .af__cols {padding:20px 0 0;border:0;border-top:1px solid var(--link-line)}
+    .af[data-look="3"] .af__title {font-size:clamp(16px,4.8vw,24px)}
+    #endings button {padding:0 9px;font-size:13px}
+    .af[data-look="3"] .af__copy { margin-top:38px }
   }
 </style>
