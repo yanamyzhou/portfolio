@@ -120,7 +120,6 @@ const links = [
   .nav__tools:has(.nav__theme:hover) .nav__theme:focus-visible:not(:hover)::after { opacity: 0; visibility: hidden; transition: none; } /* one tooltip at a time */
   .nav__tools.no-tip .nav__theme::after { opacity: 0; visibility: hidden; transition: none; }
   @media (hover: none) { .nav__theme::after { display: none; } }
-  :global(html:has(.nav__theme:hover) .cursor__dot) { opacity: 0.25; }
   .nav__theme:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .nav__theme .sun { display: none; }
   :global([data-theme="dark"]) .nav__theme .sun { display: block; }
