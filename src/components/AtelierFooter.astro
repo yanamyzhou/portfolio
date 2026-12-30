@@ -3,15 +3,10 @@ import { site } from '../site.js';
 const year = new Date().getFullYear();
 const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]], pages = [['Work', '/#work'], ['About', '/about/'], ['Resume', site.resume, true]];
 ---
-<div id="endings" role="group" aria-label="Compare footer designs">
-  {['Selection','Pen tool','Prototype','Comment','Component'].map((name,i) =>
-    <button type="button" aria-pressed={i===0?'true':'false'}><small>0{i+1}</small>{name}</button>)}
-</div>
-<footer class="af af-test" data-look="1">
+<footer class="af" id="contact">
   <div class="container af__in">
     <div class="af__words">
-      <div class="af__note"><span class="af__author" aria-hidden="true"><i></i>Amy Zhou</span>
-      <h2 class="af__title"><span class="af__msg">Thanks for stopping by.</span><span class="pointer" aria-hidden="true">Amy</span></h2></div>
+      <h2 class="af__title">Thanks for stopping by.</h2>
       <p class="af__copy"><span>© <span data-year>{year}</span> Amy Zhou</span><a href="#top" class="af__top"><span>Back to top</span> <span aria-hidden="true">↑</span></a></p>
     </div>
     <div class="wire" aria-hidden="true"><svg viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 4H150C220 4 176 46 246 46H400" vector-effect="non-scaling-stroke"/></svg></div>
@@ -31,43 +26,20 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
     </div>
   </div>
 
-  <div class="pen" aria-hidden="true">
-    <svg viewBox="0 0 1440 110" fill="none" stroke="currentColor" stroke-width="1.65">
-      <path d="M-10 83 C122 85 201 13 345 49 S573 91 700 62 C827 33 781 5 757 19 C733 33 746 103 933 72 S1170 7 1267 42 S1390 89 1450 62"/>
-      <path opacity=".65" stroke-width="1" d="M201 13L489 85 M573 91L827 33 M1170 7L1364 77"/>
-      {[[201,13],[489,85],[573,91],[827,33],[1170,7],[1364,77]].map(([cx,cy])=><circle cx={cx} cy={cy} r="3" fill="currentColor"/>)}
-      {[[345,49],[700,62],[1267,42]].map(([x,y])=><rect x={x-4} y={y-4} width="8" height="8" fill="var(--bg)"/>)}
-    </svg>
-  </div>
 </footer>
 
 <script>
-  const y = document.querySelector('.af [data-year]'); if (y) y.textContent = String(new Date().getFullYear());
-  const footer = document.querySelector<HTMLElement>('.af')!;
-  const picks = [...document.querySelectorAll<HTMLButtonElement>('#endings button')];
-  function select(i:number) {
-    footer.dataset.look = String(i+1);
-    picks.forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
-  }
-  const initial = Number(new URLSearchParams(location.search).get('footer'))-1;
-  if (picks[initial]) select(initial);
-  picks.forEach((el,i)=>el.addEventListener('click',()=>{
-    select(i);
-    const url = new URL(location.href);
-    url.searchParams.set('footer',String(i+1));
-    url.hash='endings';
-    history.replaceState(history.state,'',url);
-    document.getElementById('endings')?.scrollIntoView({block:'start',behavior:'instant'});
-  }));
+  const y = document.querySelector('.af [data-year]');
+  if (y) y.textContent = String(new Date().getFullYear());
 </script>
 
 <style is:global>
   .af { position: relative; z-index: 1; overflow-x: clip; border-top: 1px solid var(--dx-line); }
   .af__in {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: start;
-    gap: 32px;
+    gap: 0;
     padding-block: clamp(40px, 4vw, 56px);
   }
   .af__title {
@@ -105,54 +77,21 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
     .af__copy { justify-content: space-between; margin-top: 4px; }
   }
 
-  #endings { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:16px 8px 32px; scroll-margin-top:84px; }
-  #endings button { background:var(--accent-wash); color:var(--dx-ink); font:inherit; font-size:14px; padding:0 14px; min-height:44px; cursor:pointer; border:0; border-radius:6px; }
-  #endings button[aria-pressed=true] { background:var(--dx-ink); color:var(--bg); }
-  #endings small { margin-right:7px; opacity:.8; }
-  #endings button:hover {box-shadow:inset 0 0 0 1px var(--accent)}
-  .af-test {--tint:var(--accent);--dot:color-mix(in srgb,var(--accent) 21%,transparent);--paper:var(--bg)}
-  .af-test :is(.af__author,.wire,.pen){display:none}
-  .af-test .af__note,.af-test .af__title {position:relative;width:fit-content}
-  .af-test .pointer {position:absolute;right:-54px;bottom:-26px;pointer-events:none;letter-spacing:0;background:var(--tint);color:var(--paper);font:500 13px/1.4 var(--face);padding:3px 10px;border-radius:5px}
-  .af-test .pointer:before {content:'';position:absolute;left:-15px;top:-17px;width:19px;height:21px;background:var(--tint);clip-path:polygon(0 0,100% 54%,51% 60%,35% 100%)}
-  .af-test .af__copy {margin-top:25px}
-  .af-test:is([data-look="1"],[data-look="3"]) {background:radial-gradient(circle,var(--dot) .85px,transparent 1px) 0 0/17px 17px}
-  .af-test[data-look="1"] .af__title {padding:8px 12px;background:var(--bg);outline:1px solid var(--tint)}
-  .af-test[data-look="1"] :is(.af__title,.af__msg):before,.af-test[data-look="1"] :is(.af__title,.af__msg):after {content:'';position:absolute;background:var(--bg);border:1px solid var(--tint);width:7px;height:7px;left:-4px;top:-4px}
-  .af-test[data-look="1"] :is(.af__title,.af__msg):after {left:auto;right:-4px}
-  .af-test[data-look="1"] .af__msg:before,.af-test[data-look="1"] .af__msg:after {top:auto;bottom:-4px}
-  .af-test[data-look="2"] {--tint:#3868bd}
-  .af-test[data-look="2"] .pen {display:block;color:var(--tint)}
-  .af-test .pen svg {display:block;width:100%;height:auto;min-width:680px}
-  .af-test[data-look="2"] .af__in {padding-bottom:0}
-  .af-test[data-look="2"] .af__title {font-size:clamp(22px,3.15vw,46px)}
-  .af-test[data-look="2"] .pointer {color:white;transform:rotate(-5deg)}
-  .af-test[data-look="3"] {--tint:#3775d6}
-  .af-test[data-look="3"] .pointer {display:none}
-  .af-test[data-look="3"] .af__in {grid-template-columns:auto minmax(0,1fr) auto;gap:0}
-  .af-test[data-look="3"] .af__title {padding:9px 14px;border:1px solid var(--tint);background:var(--bg);border-radius:7px}
-  .af-test[data-look="3"] .af__cols>div:first-child a[href^="mailto"] {padding:0 10px;border-radius:6px;background:#245db7;color:white}
-  .af-test[data-look="3"] .wire {display:block;position:relative;margin:21px 9px 0 -5px;color:var(--tint)}
-  .wire svg {width:100%;height:26px;fill:none;stroke:currentColor;stroke-width:1.5}
-  .wire:before,.wire:after {content:'';position:absolute;width:10px;height:10px;left:0;top:-2px;background:var(--bg);border:2px solid currentColor;border-radius:50%}
-  .wire:after {left:auto;right:0;top:19px;background:transparent;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);border-radius:0}
-  .af-test[data-look="4"] {background:var(--accent-wash)}
-  .af-test[data-look="4"] .af__author {display:flex;align-items:center;gap:10px;font-size:14px;font-weight:550;color:var(--accent);margin-bottom:10px}
-  .af-test .af__author i {width:32px;height:32px;background:currentColor;mask:url('/images/logo-az.png') center/contain no-repeat}
-  .af-test[data-look="4"] .af__note {padding:16px 24px 20px;background:var(--bg);box-shadow:0 2px 10px #1725130d;border:1px solid var(--dx-line);border-radius:18px 18px 18px 2px}
-  .af-test[data-look="4"] .af__title {font-size:clamp(19px,1.7vw,25px)}
-  .af-test[data-look="4"] .pointer {right:-68px;bottom:-38px;--tint:#964e60;color:white}
-  .af-test[data-look="4"] .af__copy {margin-top:10px}
-  .af-test[data-look="5"] {background:#1e302b;--dx-ink:#fffaf3;--dx-quiet:#c0cdc4;--accent:#e4d6fb;--tint:#d5bafb;--paper:#1e302b}
-  .af-test[data-look="5"] .af__note {border:1px dashed var(--tint);border-radius:8px;padding:14px 20px;margin-top:26px}
-  .af-test[data-look="5"] .af__note:before {content:'❖  Sign-off / Default';position:absolute;bottom:calc(100% + 7px);left:0;font-size:13px;color:var(--tint)}
-  .af-test[data-look="5"] .pointer {right:-67px;bottom:-36px}
+  .af {
+    --dot: color-mix(in srgb,var(--accent) 19%,transparent);
+    --tint: color-mix(in srgb,var(--accent) 76%,var(--bg));
+    background: radial-gradient(circle,var(--dot) .85px,transparent 1px) 0 0/17px 17px;
+  }
+  .af__title { width:fit-content; padding:9px 14px; border:1px solid var(--tint); background:var(--bg); border-radius:7px; }
+  .af__cols a[href^="mailto:"] { padding:0 12px; border-radius:6px; background:var(--accent); color:var(--bg); }
+  .af__cols a[href^="mailto:"]:is(:hover,:focus-visible) { background:var(--accent-deep); color:var(--bg); }
+  .af .wire { position:relative; margin:21px 9px 0 -5px; color:var(--tint); pointer-events:none; }
+  .af .wire svg { width:100%; height:26px; fill:none; stroke:currentColor; stroke-width:1.5; }
+  .af .wire:before,.af .wire:after { content:''; position:absolute; width:10px; height:10px; left:0; top:-2px; background:var(--bg); border:2px solid currentColor; border-radius:50%; }
+  .af .wire:after { left:auto; right:0; top:19px; background:transparent; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); border-radius:0; }
   @media(max-width:720px) {
-    .af-test[data-look] .af__in {grid-template-columns:1fr;gap:22px}
-    .af-test[data-look] .af__title {font-size:clamp(16px,4.7vw,24px)}
-    .af-test[data-look="3"] .wire {display:none}
-    .af-test[data-look="3"] .af__title:after {content:'↘';margin-left:6px;color:var(--tint)}
-    .af-test[data-look] .af__copy {margin-top:32px}
-    #endings button {padding:0 9px;font-size:13px}
+    .af .wire { display:none; }
+    .af__title { font-size:clamp(16px,4.7vw,24px); }
+    .af__title:after { content:'↘'; margin-left:6px; color:var(--accent); }
   }
 </style>
