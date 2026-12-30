@@ -1,0 +1,11 @@
+---
+/** The finished drawing as a picture, for every size, by day and in the evening. It is all most of the page ever needs. */
+const { name, w, h, small, eager = false, sizes } = Astro.props; // name 'desk' has a start and a finished state; 'rest' has one
+const at = (l, t, s = '') => `/images/atelier/${name}-${l}-${t}${s}.webp`, calm = '(prefers-reduced-motion: reduce)';
+---
+{['day', 'night'].map((t) => (
+  <picture class={`at-still at-${t}`}>
+    {small && <><source media={`${calm} and (max-width: 767px)`} srcset={at('small', t, '-done')} /><source media={`${calm} and (max-width: 1099px)`} srcset={at('mid', t, '-done')} /><source media={calm} srcset={at('wide', t, '-done')} /><source media="(max-width: 767px)" srcset={at('small', t)} /><source media="(max-width: 1099px)" srcset={at('mid', t)} /></>}
+    <img src={at('wide', t)} alt="" width={w} height={h} loading={eager && t === 'day' ? 'eager' : 'lazy'} fetchpriority={eager && t === 'day' ? 'high' : 'auto'} decoding="async" draggable="false" />
+  </picture>
+))}

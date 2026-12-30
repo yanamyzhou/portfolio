@@ -1,27 +1,43 @@
 /* Home and About only (loaded by Ink.astro). Case studies keep the shared styles exactly as they are. */
 
-/* Petrol: the color of glass in shade and weathered metal. One accent, on about a tenth of the page. Project cards keep the colors they had */
+@font-face { font-family: 'Instrument Sans Variable'; font-weight: 400 700; font-style: normal; font-display: swap; src: url(/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2'); }
+/* until it arrives, a system typeface set to the same width, so no line moves */
+@font-face { font-family: 'Instrument Stand-in'; src: local('Arial'); size-adjust: 99.6%; ascent-override: 97%; descent-override: 25%; line-gap-override: 0%; }
+
+/* Porcelain, charcoal and one botanical green. To try another accent, change --accent, --accent-deep and --accent-wash here (and `sage` in atelier/screens.js). */
 body:is(.bg-district, .bg-about) {
-  --accent: #355C63; --accent-deep: #26474E; --accent-wash: #EAF0F0; --bg: #FAF9F7; --nav-bg: #FAF9F7;
-  --link: #355C63; --link-hover: #26474E; --link-line: #8FA9AD; --focus: #355C63; --text-strong: #222624; --text-soft: #59605D;
-  --dx-ink: #222624; --dx-soft: #535956; --dx-quiet: #626865; --dx-line: #E5E2DE; --dx-name: #355C63;
-  --rose-line: #E5E2DE; --rose-text: #535956;
-  --ease-out-refined: cubic-bezier(.22, 1, .36, 1); --ease-in-out-refined: cubic-bezier(.65, 0, .35, 1);
+  --face: 'Instrument Sans Variable', 'Instrument Stand-in', system-ui, sans-serif;
+  --accent: #45614D; --accent-deep: #344D3C; --accent-wash: #E9EEE6; --bg: #FAF9F6; --nav-bg: #FAF9F6;
+  --link: #45614D; --link-hover: #344D3C; --link-line: #A9B8A8; --focus: #45614D; --text-strong: #222521; --text-soft: #535952;
+  --dx-ink: #222521; --dx-soft: #535952; --dx-quiet: #646961; --dx-line: #E5E5DD; --dx-name: #222521;
+  --rose-line: #E5E5DD; --rose-text: #535952;
+  --ease-out-refined: cubic-bezier(.22, 1, .36, 1); --ease-in-out-refined: cubic-bezier(.4, 0, .2, 1);
 }
 [data-theme="dark"] body:is(.bg-district, .bg-about) {
-  --accent: #91B8BE; --accent-deep: #B0CED2; --accent-wash: #243336; --bg: #17191B; --nav-bg: #17191B; --surface: #212527; --raised: #2C3234;
-  --link: #A5C6CB; --link-hover: #C3DADD; --link-line: #5F7F85; --focus: #B0CED2; --selected-bg: #91B8BE; --selected-text: #17191B; --selected-edge: #91B8BE;
-  --text-strong: #F2F1EF; --text-body: #DAD9D6; --text-soft: #B4BCBA; --text-muted: #B4BCBA; --text-index: #A3ABA9; --line: #343838; --edge: #343838; --edge-control: #7D8886; --pearl: rgba(44, 50, 52, .96);
-  --dx-ink: #F2F1EF; --dx-soft: #BFC6C4; --dx-quiet: #B4BCBA; --dx-line: #343838; --dx-name: #91B8BE;
-  --rose-line: #343838; --rose-text: #B4BCBA;
+  --accent: #ABC5AA; --accent-deep: #C7DDC3; --accent-wash: #2A332B; --bg: #171A18; --nav-bg: #171A18; --surface: #1E221F; --raised: #282D29;
+  --link: #ABC5AA; --link-hover: #C7DDC3; --link-line: #63745F; --focus: #C7DDC3; --selected-bg: #ABC5AA; --selected-text: #171A18; --selected-edge: #ABC5AA;
+  --text-strong: #F2F1EA; --text-body: #DAD9D2; --text-soft: #C2C7BE; --text-muted: #C2C7BE; --text-index: #A3AAA0; --line: #323832; --edge: #323832; --edge-control: #7D887B; --pearl: rgba(40, 45, 41, .96);
+  --dx-ink: #F2F1EA; --dx-soft: #C2C7BE; --dx-quiet: #A3AAA0; --dx-line: #2E342F; --dx-name: #F2F1EA;
+  --rose-line: #2E342F; --rose-text: #C2C7BE;
 }
+/* the typeface is for the page itself. Project cards, and everything inside the small experiences on About, keep theirs */
+body:is(.bg-district, .bg-about) :is(.nav, .hero, .work__title, .af, .intro, .section-title, .ph6, .vw, .exp, .pf-go) { font-family: var(--face); }
+
+/* ---------- the desk ---------- */
+.at-host { position: relative; }
+.at-still, .at-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.at-still img { width: 100%; height: 100%; object-fit: contain; }
+.at-night, [data-theme="dark"] .at-day { display: none; } [data-theme="dark"] .at-night { display: block; }
+.is-live > .at-still { visibility: hidden; }
+html.is-turning .at-host.is-live { view-transition-name: district; }
+
 html[data-theme] body.bg-district.bg-district, html[data-theme] body.bg-about.bg-studio { background: var(--bg); }
-html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #17191B; }
+html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #171A18; }
 /* the project cards are exactly as they were */
-body.bg-district .work .grid { --text-strong: #1A1A1A; --focus: #355C63; }
-[data-theme="dark"] body.bg-district .work .grid { --text-strong: #F5EDE7; --text-muted: #C4B9CC; --focus: #B0CED2; }
-body:is(.bg-district, .bg-about) ::selection { background: #CFDEE0; color: #1C2A2D; }
-[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #3D5E64; color: #F2F1EF; }
+body.bg-district .work .grid { --text-strong: #1A1A1A; }
+[data-theme="dark"] body.bg-district .work .grid { --text-strong: #F5EDE7; --text-muted: #C4B9CC; }
+body:is(.bg-district, .bg-about) ::selection { background: #DDE6DA; color: #222521; }
+[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #45614D; color: #F2F1EA; }
 
 /* ---------- light inside the drawings ---------- */
 .dx { --lit: 0; }
@@ -35,15 +51,17 @@ body:is(.bg-district, .bg-about) ::selection { background: #CFDEE0; color: #1C2A
 
 /* ---------- the menu ---------- */
 body:is(.bg-district, .bg-about) .nav__logo { min-width: 44px; min-height: 44px; margin-left: -2px; justify-content: center; }
-/* a little fresh ink runs along one part of the signature */
-body:is(.bg-district, .bg-about) .nav__mark { background: linear-gradient(108deg, var(--accent) 38%, #8DB3B8 50%, var(--accent) 62%) 100% 0 / 320% 100% no-repeat; }
+/* the signature is written in ink. A little green runs along it when you point */
+body:is(.bg-district, .bg-about) .nav__mark { background: linear-gradient(108deg, var(--dx-ink) 36%, var(--accent) 50%, var(--dx-ink) 64%) 100% 0 / 320% 100% no-repeat; }
 body:is(.bg-district, .bg-about) .nav__logo:is(:hover, :focus-visible) .nav__mark { background-position: 0 0; transition: background-position .42s var(--ease-in-out-refined); }
 body:is(.bg-district, .bg-about) .nav__links { gap: clamp(20px, 2.4vw, 34px); }
 body:is(.bg-district, .bg-about) .nav__link { font-size: 15px; font-weight: 450; padding-block: 11px; color: var(--dx-soft); transition: color .18s ease; }
 body:is(.bg-district, .bg-about) .nav__link:hover { color: var(--dx-ink); }
-body:is(.bg-district, .bg-about) .nav__link.is-current { color: var(--accent); }
+body:is(.bg-district, .bg-about) .nav__link.is-current { color: var(--dx-ink); font-weight: 550; }
+body:is(.bg-district, .bg-about) .nav__theme svg { stroke-width: 1.35; }
+@media (min-width: 481px) { body:is(.bg-district, .bg-about) .nav__inner { height: 76px; } }
 /* one drafting line. It is always under the page you are on, and draws itself from that side under the one you point at */
-body:is(.bg-district, .bg-about) .nav__link.nav__link.nav__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.25px; border-radius: 0; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s var(--ease-out-refined); }
+body:is(.bg-district, .bg-about) .nav__link.nav__link.nav__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.5px; border-radius: 0; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s var(--ease-out-refined); }
 body:is(.bg-district, .bg-about) .nav__link.nav__link:is(.is-current, :hover, :focus-visible)::after { transform: none; }
 body:is(.bg-district, .bg-about) li:has(~ li .is-current) .nav__link.nav__link.nav__link::after { transform-origin: 100% 50%; }
 body:is(.bg-district, .bg-about) .nav.is-scrolled { border-bottom-color: var(--dx-line); background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -58,9 +76,9 @@ body:is(.bg-district, .bg-about) .nav__theme .sun { opacity: 0; transform: rotat
 /* ---------- time of day: sky, then walls, then windows, then street lamps ---------- */
 html.is-turning:has(body:is(.bg-district, .bg-about))::view-transition-old(root) { animation: none; }
 html.is-turning:has(body:is(.bg-district, .bg-about))::view-transition-new(root) { -webkit-mask: none; mask: none; animation: dxTurn .48s var(--ease-in-out-refined, ease) both; }
-html.is-turning:has(body:is(.bg-district, .bg-about))::view-transition-group(district) { animation-duration: .6s; }
-html.is-turning:has(body:is(.bg-district, .bg-about))::view-transition-old(district) { animation: none; }
-html.is-turning:has(body:is(.bg-district, .bg-about))::view-transition-new(district) { mix-blend-mode: normal; animation: dxTurn .52s .07s ease-in-out both; }
+/* the desk changes its own light, live, so the browser only shows it as it is */
+html.is-turning:has(body:is(.bg-district, .bg-about))::view-transition-old(district) { display: none; }
+html.is-turning:has(body:is(.bg-district, .bg-about))::view-transition-new(district) { mix-blend-mode: normal; animation: none; }
 @keyframes dxTurn { from { opacity: 0; } }
 html.is-turning[data-theme="dark"] .dx :is(.lw, .tl) { transition-delay: .26s; }
 html.is-turning[data-theme="dark"] .dx :is(.lr, .spill) { transition-delay: .32s; }

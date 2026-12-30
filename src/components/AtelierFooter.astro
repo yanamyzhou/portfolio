@@ -1,0 +1,53 @@
+---
+/** The footer on Home and About: a quiet corner of the same desk, after the work is done. Case studies keep Footer.astro. */
+import { site } from '../site.js';
+import AtelierStill from './AtelierStill.astro';
+const year = new Date().getFullYear();
+const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]], pages = [['Work', '/#work'], ['About', '/about/'], ['Resume', site.resume, true]];
+---
+<footer class="af">
+  <div class="container af__in">
+    <div class="af__words">
+      <h2 class="af__title">Thanks for stopping by.</h2>
+      <div class="af__cols">
+        <div>
+          <h3>Contact</h3>
+          <ul>{contact.map(([name, href, out]) => (
+            <li><a href={href} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}><span>{name}</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9l6-6M4.2 3H9v4.8" /></svg>{out && <i class="sr-only"> (opens in a new tab)</i>}</a></li>
+          ))}</ul>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>{pages.map(([name, href, out]) => (
+            <li><a href={href} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}><span>{name}</span>{out && <><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9l6-6M4.2 3H9v4.8" /></svg><i class="sr-only"> (opens in a new tab)</i></>}</a></li>
+          ))}</ul>
+        </div>
+      </div>
+      <p class="af__copy"><span>© <span data-year>{year}</span> Amy Zhou</span><a href="#top" class="af__top"><span>Back to top</span> <span aria-hidden="true">↑</span></a></p>
+    </div>
+    <div class="af__scene at-host" aria-hidden="true"><AtelierStill name="rest" w={1120} h={800} /></div>
+  </div>
+</footer>
+
+<script>
+  const y = document.querySelector('.af [data-year]'); if (y) y.textContent = String(new Date().getFullYear());
+</script>
+
+<style is:global>
+  .af { position: relative; z-index: 1; overflow-x: clip; border-top: 1px solid var(--dx-line); }
+  .af__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 32px; align-items: center; padding-block: clamp(56px, 7vw, 88px) clamp(40px, 5vw, 64px); }
+  .af__title { font-size: clamp(2.125rem, 1.55rem + 1.9vw, 3.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -.042em; color: var(--dx-ink); text-wrap: balance; }
+  .af__cols { display: flex; gap: 72px; margin-top: 36px; }
+  .af h3 { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; color: var(--dx-quiet); }
+  .af ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  .af li a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; font-size: 16px; line-height: 22px; letter-spacing: 0; color: var(--dx-ink); transition: color .18s ease; } .af li a:is(:hover, :focus-visible) { color: var(--accent); }
+  .af li a span, .af__top > :first-child { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .22s var(--ease-out-refined); }
+  .af :is(li a, .af__top):is(:hover, :focus-visible) > span:first-child { background-size: 100% 1px; }
+  .af li svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; transition: transform .2s var(--ease-out-refined), opacity .2s ease; }
+  .af li a:is(:hover, :focus-visible) svg { transform: translate(1.5px, -1.5px); opacity: 1; }
+  .af__copy { margin-top: 34px; font-size: 14px; line-height: 20px; letter-spacing: 0; color: var(--dx-quiet); display: flex; align-items: center; gap: 24px; }
+  .af__top { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-block: -12px; color: var(--accent); }
+  .af__scene { aspect-ratio: 560 / 400; margin-right: -14px; }
+  @media (max-width: 899px) { .af__in { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 20px; } .af__cols { gap: 48px; } }
+  @media (max-width: 767px) { .af__in { grid-template-columns: 1fr; padding-top: 48px; } .af__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; } .af li a { min-height: 44px; } .af ul { margin-top: 2px; } .af__copy { margin-top: 24px; } .af__scene { width: min(420px, 100%); margin: 8px auto 0; } }
+</style>

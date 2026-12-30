@@ -1,64 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ink from '../components/Ink.astro';
-import Stop from '../components/Stop.astro';
-import District from '../components/District.astro';
+import AtelierStill from '../components/AtelierStill.astro';
+import AtelierFooter from '../components/AtelierFooter.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../site.js';
 ---
 <Base current="work" work="#work" bodyClass="bg-district">
-  <Ink />
+  <Ink art={false} />
   <section class="hero" aria-labelledby="hello">
     <div class="hero__words">
-      <h1 class="hero__name" id="hello">Hi, I’m <span>Amy Zhou.</span></h1>
-      <p class="hero__line">I design 0<span class="to"><i>→</i><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1.5 6h16M13 1.6 17.6 6 13 10.4" /></svg></span>1 products that make complex workflows feel intuitive,<br class="hero__br" /> using AI to get from idea to prototype faster.</p>
+      <h1 class="hero__name" id="hello">Hi, I’m Amy Zhou.</h1>
+      <p class="hero__line">I design 0<span class="to"><i>→</i><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1.5 6h16M13 1.6 17.6 6 13 10.4" /></svg></span>1 products that make complex workflows feel intuitive, using AI to get from idea to prototype faster.</p>
       <p class="hero__now">Currently a Product Designer at <strong>JPMorganChase</strong>.</p>
       <p class="hero__prev">Previously Design @ UCI and Figma Campus Leader.</p>
     </div>
-    <div class="hero__district"><District /></div>
+    <div class="hero__desk at-host" role="img" aria-label="An illustrated workspace with a design prototype, tablet sketches, jasmine milk tea and fresh tulips.">
+      <AtelierStill name="desk" w={1960} h={880} small eager />
+    </div>
   </section>
 
-  <section class="container work" id="work" aria-label="Selected work">
+  <section class="container work" id="work" aria-labelledby="work-title">
+    <h2 class="work__title" id="work-title">Selected work</h2>
     <div class="grid">
       {projects.filter((p) => !p.hidden).map((p, i) => <ProjectCard project={p} index={i} />)}
     </div>
   </section>
-  <Stop slot="footer" />
+  <AtelierFooter slot="footer" />
 </Base>
 
+<script>
+  import { begin } from '../atelier/play.js';
+  begin(document.querySelector('.hero__desk'), document.querySelector('.af__scene'));
+</script>
+
 <style>
-  .hero {
-    position: relative;
-    padding: clamp(14px, 2.8vh, 48px) var(--gutter) 0;
-    overflow-x: clip;
-  }
-
-  .hero__words { max-width: 860px; margin-inline: auto; text-align: center; }
-  .hero__name { font-size: clamp(2.5rem, 1.42rem + 3.9vw, 4.75rem); font-weight: 500; line-height: 1.06; letter-spacing: -0.045em; color: var(--dx-ink); }
-  .hero__name span { color: var(--dx-name); white-space: nowrap; }
-  .hero__line { max-width: 760px; margin: clamp(14px, 2.1vh, 20px) auto 0; font-size: clamp(1.125rem, 0.98rem + 0.48vw, 1.375rem); line-height: 1.42; letter-spacing: -0.012em; color: var(--dx-ink); text-wrap: balance; }
-  .hero__br { display: none; } @media (min-width: 900px) { .hero__br { display: inline; } .hero__line { text-wrap: wrap; } }
-  /* the arrow is drawn, because the typeface has none. The real character is still there to read aloud or copy */
-  .to { position: relative; display: inline-block; width: .86em; margin-inline: .07em; } .to i { position: absolute; inset: 0; opacity: 0; font-style: normal; overflow: hidden; }
-  .to svg { display: block; width: 100%; height: .52em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transform: translateY(-.06em); }
-  .hero__now { margin-top: 16px; font-size: clamp(1rem, 0.95rem + 0.16vw, 1.0625rem); line-height: 1.5; letter-spacing: 0; color: var(--dx-soft); text-wrap: balance; }
-  .hero__now strong { font-weight: 550; color: var(--dx-ink); }
-  .hero__prev { margin-top: 5px; font-size: 15px; line-height: 1.5; letter-spacing: 0; color: var(--dx-quiet); text-wrap: balance; }
-  /* wide enough to enjoy, never so tall that the projects leave the first screen of a laptop */
-  .hero__district { max-width: clamp(860px, calc((100svh - 500px) * 3.19), 1240px); margin: clamp(26px, 4.2vh, 44px) auto 0; padding-bottom: 8px; }
-
-  .work { padding-block: 40px 104px; scroll-margin-top: 60px; }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--s-56) var(--s-32);
-  }
-  @media (max-width: 760px) {
-    .grid { grid-template-columns: 1fr; gap: var(--s-40); }
-    .hero { padding-top: 24px; }
-    .hero__district { max-width: 520px; margin-top: 28px; padding-bottom: 16px; }
-    .hero__line { letter-spacing: -0.008em; } .hero__now { font-size: 15px; } .hero__prev { font-size: 14px; }
-    .work { padding-top: 32px; scroll-margin-top: 48px; }
-  }
+  .hero { position: relative; padding: clamp(12px, 4.6svh, 52px) var(--gutter) 0; overflow-x: clip; }
+  .hero__words { max-width: 880px; margin-inline: auto; text-align: center; }
+  .hero__name { font-size: clamp(2.5rem, 1.55rem + 3.7vw, 5rem); font-weight: 500; line-height: 1.06; letter-spacing: -.046em; color: var(--dx-ink); text-wrap: balance; }
+  .hero__line { max-width: 790px; margin: clamp(14px, 2.2svh, 22px) auto 0; font-size: clamp(1.125rem, .93rem + .62vw, 1.5625rem); font-weight: 420; line-height: 1.42; letter-spacing: -.018em; color: var(--dx-ink); text-wrap: balance; }
+  /* the arrow is drawn, so it matches the figures. The real character is still there to read aloud or copy */
+  .to { position: relative; display: inline-block; width: .86em; margin-inline: .08em; } .to i { position: absolute; inset: 0; opacity: 0; font-style: normal; overflow: hidden; }
+  .to svg { display: block; width: 100%; height: .52em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform: translateY(-.06em); }
+  .hero__now { margin-top: clamp(12px, 2svh, 20px); font-size: 17px; line-height: 1.5; letter-spacing: -.005em; color: var(--dx-soft); text-wrap: balance; }
+  .hero__now strong { font-weight: 600; color: var(--dx-ink); }
+  .hero__prev { margin-top: 2px; font-size: 15px; line-height: 1.5; letter-spacing: 0; color: var(--dx-quiet); text-wrap: balance; }
+  /* wide enough to look around in, never so tall that the projects leave the first screen of a laptop */
+  .hero__desk { width: 100%; max-width: clamp(780px, calc((100svh - 462px) * 2.227), 1080px); aspect-ratio: 980 / 440; margin: clamp(8px, 2.2svh, 22px) auto 0; }
+  .work { padding-block: clamp(20px, 3svh, 36px) 104px; scroll-margin-top: 64px; }
+  .work__title { margin: 0 0 22px; font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); font-weight: 550; line-height: 1.25; letter-spacing: -.03em; color: var(--dx-ink); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-56) var(--s-32); }
+  @media (max-width: 1099px) { .hero__desk { max-width: 760px; aspect-ratio: 700 / 360; } }
+  @media (max-width: 767px) { .hero { padding-top: 20px; } .hero__now { font-size: 15.5px; letter-spacing: -.012em; } .hero__prev { font-size: 14px; letter-spacing: -.005em; } .hero__desk { max-width: 460px; aspect-ratio: 390 / 290; margin-inline: auto; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; gap: var(--s-40); } .work { padding-top: 24px; } }
+  @media (max-width: 359px) { .hero__name { font-size: 2.2rem; } .hero__line { font-size: 1.0625rem; } }
 </style>

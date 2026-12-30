@@ -1,11 +1,13 @@
 ---
 /**
- * What the drawn pages share: the paint for every material, the light, one serif for one name, and the menu's finer details.
- * Used by Home and About only. Case studies never load any of this.
+ * What Home and About share: their colors, typeface and menu details. Case studies never load any of this.
+ * art: also bring the paint for the drawings on the About page.
  */
 import { css2, defs } from '../district/materials.mjs';
 import '../styles/district.css';
+const { art = true } = Astro.props;
 ---
-<style is:inline set:html={css2()}></style>
-<div class="dx" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><svg width="0" height="0" focusable="false"><defs set:html={defs}></defs></svg></div>
+{art && <style is:inline set:html={css2()}></style>}
+{art && <div class="dx" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><svg width="0" height="0" focusable="false"><defs set:html={defs}></defs></svg></div>}
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 <script>import '../scripts/dusk.js';</script>
