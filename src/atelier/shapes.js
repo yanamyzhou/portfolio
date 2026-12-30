@@ -40,7 +40,7 @@ export function turned(profile, n = 32, off = () => 1) {
   return solid(pos, idx);
 }
 /** a soft body: an ellipsoid */
-export const ball = (rx, ry, rz, n = 22, off) => turned(Array.from({ length: 13 }, (_, i) => { const a = (i / 12 - .5) * Math.PI; return [Math.max(.001, Math.cos(a)), Math.sin(a) * ry]; }), n, off).scale(rx, 1, rz);
+export const ball = (rx, ry, rz, n = 22, off) => turned(Array.from({ length: 19 }, (_, i) => { const a = (i / 18 - .5) * Math.PI; return [Math.max(.001, Math.cos(a)), Math.sin(a) * ry]; }), n, off).scale(rx, 1, rz);
 /** a tube along points, thick(t) wide, flat(t) squashed */
 export function tube(at, thick, m = 24, n = 8, flat = 1, up = [0, 0, 1]) {
   const pos = [], idx = [], p = new Vector3(), q = new Vector3(), t = new Vector3(), u = new Vector3(), v = new Vector3(), w = new Vector3(...up);
@@ -53,13 +53,13 @@ export function tube(at, thick, m = 24, n = 8, flat = 1, up = [0, 0, 1]) {
   return solid(pos, idx);
 }
 /** a petal or a leaf: a thin skin with two sides. at(u along, v across from -1 to 1) */
-export function skin(at, nu = 12, nv = 6, thick = .07) {
-  const rows = [], e = .002; const a = new Vector3(), b = new Vector3(), c = new Vector3(), d = new Vector3(), n = new Vector3();
-  const side = (k) => { for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const u = lerp(.003, .997, i / nu * .35 + (.5 - .5 * Math.cos(i / nu * Math.PI)) * .65), v = lerp(-1, 1, j / nv); a.set(...at(u, v)); b.set(...at(u + e, v)).sub(a); c.set(...at(u, v + e)).sub(a); n.crossVectors(c, b).normalize(); const t = thick * k * (1 - .8 * Math.max(Math.abs(v) ** 4, (2 * i / nu - 1) ** 6)); rows.push(a.x + n.x * t, a.y + n.y * t, a.z + n.z * t); } };
+export function skin(at, nu = 12, nv = 6, thick = .07, tone = null) {
+  const tones = [], rows = [], e = .002; const a = new Vector3(), b = new Vector3(), c = new Vector3(), d = new Vector3(), n = new Vector3();
+  const side = (k) => { for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const u = lerp(.003, .997, i / nu * .35 + (.5 - .5 * Math.cos(i / nu * Math.PI)) * .65), v = lerp(-1, 1, j / nv); a.set(...at(u, v)); b.set(...at(u + e, v)).sub(a); c.set(...at(u, v + e)).sub(a); n.crossVectors(c, b).normalize(); const t = thick * k * (1 - .8 * Math.max(Math.abs(v) ** 4, (2 * i / nu - 1) ** 6)); if (tone) tones.push(tone(u, v)); rows.push(a.x + n.x * t, a.y + n.y * t, a.z + n.z * t); } };
   side(1); side(-1); const w = nv + 1, half = (nu + 1) * w, idx = [];
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const p = i * w + j; idx.push(p, p + 1, p + w, p + 1, p + w + 1, p + w); idx.push(half + p, half + p + w, half + p + 1, half + p + 1, half + p + w, half + p + w + 1); }
   const rim = []; for (let j = 0; j < nv; j++) rim.push(j); for (let i = 0; i < nu; i++) rim.push(i * w + nv); for (let j = nv; j > 0; j--) rim.push(nu * w + j); for (let i = nu; i > 0; i--) rim.push(i * w);
   rim.forEach((p, i) => { const q = rim[(i + 1) % rim.length]; idx.push(p, half + p, q, q, half + p, half + q); });
-  return solid(rows, idx);
+  const g = solid(rows, idx); if (tone) g.userData.tone = tones; return g;
 }
 export const place = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1) => new Matrix4().compose(new Vector3(x, y, z), new Quaternion().setFromEuler(new Euler(rad(rx), rad(ry), rad(rz), 'YXZ')), Array.isArray(s) ? new Vector3(...s) : new Vector3(s, s, s));

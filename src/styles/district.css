@@ -7,17 +7,17 @@
 /* Porcelain, charcoal and one botanical green. To try another accent, change --accent, --accent-deep and --accent-wash here (and `sage` in atelier/screens.js). */
 body:is(.bg-district, .bg-about) {
   --face: 'Instrument Sans Variable', 'Instrument Stand-in', system-ui, sans-serif;
-  --accent: #45614D; --accent-deep: #344D3C; --accent-wash: #E9EEE6; --bg: #FAF9F6; --nav-bg: #FAF9F6;
-  --link: #45614D; --link-hover: #344D3C; --link-line: #A9B8A8; --focus: #45614D; --text-strong: #222521; --text-soft: #535952;
-  --dx-ink: #222521; --dx-soft: #535952; --dx-quiet: #646961; --dx-line: #E5E5DD; --dx-name: #222521;
-  --rose-line: #E5E5DD; --rose-text: #535952;
+  --accent: #405848; --accent-deep: #2F4436; --accent-wash: #E8EDE5; --bg: #FAF9F6; --nav-bg: #FAF9F6;
+  --link: #405848; --link-hover: #2F4436; --link-line: #A8B6A1; --focus: #405848; --text-strong: #252723; --text-soft: #5C5E57;
+  --dx-ink: #252723; --dx-soft: #5C5E57; --dx-quiet: #656760; --dx-line: #E6E4DC; --dx-name: #252723;
+  --rose-line: #E6E4DC; --rose-text: #5C5E57;
   --ease-out-refined: cubic-bezier(.22, 1, .36, 1); --ease-in-out-refined: cubic-bezier(.4, 0, .2, 1);
 }
 [data-theme="dark"] body:is(.bg-district, .bg-about) {
-  --accent: #ABC5AA; --accent-deep: #C7DDC3; --accent-wash: #2A332B; --bg: #171A18; --nav-bg: #171A18; --surface: #1E221F; --raised: #282D29;
-  --link: #ABC5AA; --link-hover: #C7DDC3; --link-line: #63745F; --focus: #C7DDC3; --selected-bg: #ABC5AA; --selected-text: #171A18; --selected-edge: #ABC5AA;
-  --text-strong: #F2F1EA; --text-body: #DAD9D2; --text-soft: #C2C7BE; --text-muted: #C2C7BE; --text-index: #A3AAA0; --line: #323832; --edge: #323832; --edge-control: #7D887B; --pearl: rgba(40, 45, 41, .96);
-  --dx-ink: #F2F1EA; --dx-soft: #C2C7BE; --dx-quiet: #A3AAA0; --dx-line: #2E342F; --dx-name: #F2F1EA;
+  --accent: #ABC5AA; --accent-deep: #C7DDC3; --accent-wash: #2A332B; --bg: #191C1A; --nav-bg: #191C1A; --surface: #20241F; --raised: #2A2F2B;
+  --link: #ABC5AA; --link-hover: #C7DDC3; --link-line: #63745F; --focus: #C7DDC3; --selected-bg: #ABC5AA; --selected-text: #191C1A; --selected-edge: #ABC5AA;
+  --text-strong: #F1F0E9; --text-body: #DAD9D2; --text-soft: #C2C7BE; --text-muted: #C2C7BE; --text-index: #A3AAA0; --line: #323832; --edge: #323832; --edge-control: #7D887B; --pearl: rgba(40, 45, 41, .96);
+  --dx-ink: #F1F0E9; --dx-soft: #C2C7BE; --dx-quiet: #A3AAA0; --dx-line: #2E342F; --dx-name: #F1F0E9;
   --rose-line: #2E342F; --rose-text: #C2C7BE;
 }
 /* the typeface is for the page itself. Project cards, and everything inside the small experiences on About, keep theirs */
@@ -32,12 +32,12 @@ body:is(.bg-district, .bg-about) :is(.nav, .hero, .work__title, .af, .intro, .se
 html.is-turning .at-host.is-live { view-transition-name: district; }
 
 html[data-theme] body.bg-district.bg-district, html[data-theme] body.bg-about.bg-studio { background: var(--bg); }
-html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #171A18; }
+html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #191C1A; }
 /* the project cards are exactly as they were */
 body.bg-district .work .grid { --text-strong: #1A1A1A; }
 [data-theme="dark"] body.bg-district .work .grid { --text-strong: #F5EDE7; --text-muted: #C4B9CC; }
 body:is(.bg-district, .bg-about) ::selection { background: #DDE6DA; color: #222521; }
-[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #45614D; color: #F2F1EA; }
+[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #405848; color: #F1F0E9; }
 
 /* ---------- light inside the drawings ---------- */
 .dx { --lit: 0; }

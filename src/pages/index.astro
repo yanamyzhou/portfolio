@@ -15,8 +15,8 @@ import { projects } from '../site.js';
       <p class="hero__now">Currently a Product Designer at <strong>JPMorganChase</strong>.</p>
       <p class="hero__prev">Previously Design @ UCI and Figma Campus Leader.</p>
     </div>
-    <div class="hero__desk at-host" role="img" aria-label="An illustrated workspace with a design prototype, tablet sketches, jasmine milk tea and fresh tulips.">
-      <AtelierStill name="desk" w={1960} h={880} small eager />
+    <div class="hero__desk at-host" role="img" aria-label="An illustrated workspace with a design prototype, tablet sketches, jasmine milk tea and fresh peonies.">
+      <AtelierStill name="desk" w={1960} h={852} small eager />
     </div>
   </section>
 
@@ -35,23 +35,26 @@ import { projects } from '../site.js';
 </script>
 
 <style>
-  .hero { position: relative; padding: clamp(12px, 4.6svh, 52px) var(--gutter) 0; overflow-x: clip; }
+  .hero { position: relative; padding: clamp(14px, 4.9svh, 50px) var(--gutter) 0; overflow-x: clip; }
   .hero__words { max-width: 880px; margin-inline: auto; text-align: center; }
-  .hero__name { font-size: clamp(2.5rem, 1.55rem + 3.7vw, 5rem); font-weight: 500; line-height: 1.06; letter-spacing: -.046em; color: var(--dx-ink); text-wrap: balance; }
-  .hero__line { max-width: 790px; margin: clamp(14px, 2.2svh, 22px) auto 0; font-size: clamp(1.125rem, .93rem + .62vw, 1.5625rem); font-weight: 420; line-height: 1.42; letter-spacing: -.018em; color: var(--dx-ink); text-wrap: balance; }
+  .hero__name { font-size: clamp(2.5rem, 1.7rem + 3.1vw, 4.625rem); font-weight: 500; line-height: 1.06; letter-spacing: -.046em; color: var(--dx-ink); text-wrap: balance; }
+  .hero__line { max-width: 740px; margin: clamp(14px, 2.3svh, 24px) auto 0; font-size: clamp(1.125rem, .95rem + .55vw, 1.4375rem); font-weight: 420; line-height: 1.42; letter-spacing: -.018em; color: var(--dx-ink); text-wrap: balance; }
   /* the arrow is drawn, so it matches the figures. The real character is still there to read aloud or copy */
   .to { position: relative; display: inline-block; width: .86em; margin-inline: .08em; } .to i { position: absolute; inset: 0; opacity: 0; font-style: normal; overflow: hidden; }
   .to svg { display: block; width: 100%; height: .52em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform: translateY(-.06em); }
-  .hero__now { margin-top: clamp(12px, 2svh, 20px); font-size: 17px; line-height: 1.5; letter-spacing: -.005em; color: var(--dx-soft); text-wrap: balance; }
-  .hero__now strong { font-weight: 600; color: var(--dx-ink); }
+  .hero__now { margin-top: clamp(12px, 2.1svh, 22px); font-size: 17px; line-height: 1.5; letter-spacing: -.005em; color: var(--dx-soft); text-wrap: balance; }
+  .hero__now strong { font-weight: 550; color: var(--dx-ink); }
   .hero__prev { margin-top: 2px; font-size: 15px; line-height: 1.5; letter-spacing: 0; color: var(--dx-quiet); text-wrap: balance; }
   /* wide enough to look around in, never so tall that the projects leave the first screen of a laptop */
-  .hero__desk { width: 100%; max-width: clamp(780px, calc((100svh - 462px) * 2.227), 1080px); aspect-ratio: 980 / 440; margin: clamp(8px, 2.2svh, 22px) auto 0; }
-  .work { padding-block: clamp(20px, 3svh, 36px) 104px; scroll-margin-top: 64px; }
-  .work__title { margin: 0 0 22px; font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); font-weight: 550; line-height: 1.25; letter-spacing: -.03em; color: var(--dx-ink); }
+  .hero__desk { width: 100%; max-width: clamp(720px, calc((100svh - 532px) * 2.3), 1060px); aspect-ratio: 980 / 426; margin: clamp(10px, 2.6svh, 28px) auto 0; animation: settle .75s var(--ease-out-refined) both; }
+  /* already complete when it appears, it only comes to rest */
+  @keyframes settle { from { opacity: .8; transform: translateY(10px) scale(.994); } }
+  @media (prefers-reduced-motion: reduce) { .hero__desk { animation: none; } }
+  .work { padding-block: clamp(24px, 3.7svh, 44px) 104px; scroll-margin-top: 64px; }
+  .work__title { margin: 0 0 20px; font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); font-weight: 550; line-height: 1.25; letter-spacing: -.03em; color: var(--dx-ink); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-56) var(--s-32); }
-  @media (max-width: 1099px) { .hero__desk { max-width: 760px; aspect-ratio: 700 / 360; } }
-  @media (max-width: 767px) { .hero { padding-top: 20px; } .hero__now { font-size: 15.5px; letter-spacing: -.012em; } .hero__prev { font-size: 14px; letter-spacing: -.005em; } .hero__desk { max-width: 460px; aspect-ratio: 390 / 290; margin-inline: auto; } }
+  @media (max-width: 1099px) { .hero__desk { max-width: 760px; aspect-ratio: 700 / 330; } }
+  @media (max-width: 767px) { .hero { padding-top: 20px; } .hero__now { font-size: 15.5px; letter-spacing: -.012em; } .hero__prev { font-size: 14px; letter-spacing: -.005em; } .hero__desk { max-width: 460px; aspect-ratio: 390 / 300; margin-inline: auto; } }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; gap: var(--s-40); } .work { padding-top: 24px; } }
   @media (max-width: 359px) { .hero__name { font-size: 2.2rem; } .hero__line { font-size: 1.0625rem; } }
 </style>

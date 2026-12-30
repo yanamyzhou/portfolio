@@ -30,12 +30,15 @@ const contact = [['Email', site.email, false], ['LinkedIn', site.linkedin, true]
 </footer>
 
 <script>
+  // the closing drawing comes to rest as it arrives. The words and links are simply there
+  const scene = document.querySelector('.af__scene');
+  if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); scene.animate([{ transform: 'translateY(8px)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.22, 1, .36, 1)' }); }, { threshold: .15 }).observe(scene);
   const y = document.querySelector('.af [data-year]'); if (y) y.textContent = String(new Date().getFullYear());
 </script>
 
 <style is:global>
   .af { position: relative; z-index: 1; overflow-x: clip; border-top: 1px solid var(--dx-line); }
-  .af__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 32px; align-items: center; padding-block: clamp(56px, 7vw, 88px) clamp(40px, 5vw, 64px); }
+  .af__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 40px; align-items: center; padding-block: clamp(48px, 5.4vw, 72px) clamp(36px, 4vw, 52px); }
   .af__title { font-size: clamp(2.125rem, 1.55rem + 1.9vw, 3.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -.042em; color: var(--dx-ink); text-wrap: balance; }
   .af__cols { display: flex; gap: 72px; margin-top: 36px; }
   .af h3 { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; color: var(--dx-quiet); }

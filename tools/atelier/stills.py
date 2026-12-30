@@ -10,7 +10,7 @@ shutil.copy('public/fonts/instrument-sans-latin-wght-normal.woff2', tmp / 'is.wo
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(tmp))); threading.Thread(target=srv.serve_forever, daemon=True).start()
-jobs = [(f'desk-{l}-{t}{s}', dict(kind='hero', layout=l, night=n, p=p, w=w, h=h, dpr=d)) for l, w, h, d in [('wide', 980, 440, 2), ('mid', 700, 360, 2), ('small', 390, 290, 2.5)] for t, n in [('day', 0), ('night', 1)] for s, p in [('', 0), ('-done', 1)]]
+jobs = [(f'desk-{l}-{t}{s}', dict(kind='hero', layout=l, night=n, p=p, w=w, h=h, dpr=d)) for l, w, h, d in [('wide', 980, 426, 2), ('mid', 700, 330, 2), ('small', 390, 300, 2.5)] for t, n in [('day', 0), ('night', 1)] for s, p in [('', 0), ('-done', 1)]]
 jobs += [(f'rest-wide-{t}', dict(kind='footer', w=560, h=400, night=n, dpr=2)) for t, n in [('day', 0), ('night', 1)]]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
