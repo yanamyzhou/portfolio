@@ -22,20 +22,6 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAF9F8" />
     <script is:inline>
-      // Private case studies: a reload, or arriving again from outside the site, starts a new visit and the password is asked again.
-      // Moving around the site does not. middleware.js needs the "visit" cookie this clears.
-      (function () {
-        var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, unlocked = false;
-        try { unlocked = !!sessionStorage.getItem('pw-in'); sessionStorage.removeItem('pw-in'); } catch (e) {}
-        var outside = nav.type === 'navigate' && document.referrer.indexOf(location.origin + '/') !== 0;
-        if (unlocked || !(nav.type === 'reload' || outside)) return;
-        var had = /(^|; )visit=1/.test(document.cookie);
-        document.cookie = 'visit=; Path=/; Max-Age=0; Secure; SameSite=Lax';
-        // the private page was already sent for the old visit: ask the server again, which now shows the password screen
-        if (had && /^\/work\/(claris|jpmorganchase)(\/|$)/.test(location.pathname)) { document.documentElement.style.visibility = 'hidden'; location.reload(); }
-      })();
-    </script>
-    <script is:inline>
       // Day or night, decided before anything is drawn so the wrong theme never flashes.
       // Everyone starts in the daytime, whatever their device is set to. After that, whatever the visitor picked.
       (function (d) {
