@@ -9,6 +9,24 @@ import { projects } from '../site.js';
 <Base current="work" work="#work" bodyClass="bg-district">
   <Ink art={false} />
   <section class="hero" aria-labelledby="hello">
+    <!-- Isolate golden tones using green minus blue. Keep the same grain and
+         shadows in the prerendered pictures and the live canvas. -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        {['day', 'night'].map((tone) => (
+          <filter id={'oak-' + tone} color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values={`0 0 0 0 0.39
+              0 0 0 0 0.185
+              0 0 0 0 0.095
+              0 5 -5 0 -0.08`} result="grain" />
+            <feComponentTransfer in="grain">
+              <feFuncA type="linear" slope={tone === 'day' ? 0.72 : 0.32} />
+            </feComponentTransfer>
+            <feComposite in2="SourceGraphic" operator="atop" />
+          </filter>
+        ))}
+      </defs>
+    </svg>
     <div class="hero__words">
       <h1 class="hero__name" id="hello">Hi, I’m <span>Amy Zhou.</span></h1>
       <p class="hero__line">I design 0<span class="to"><i>→</i><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1.5 6h16M13 1.6 17.6 6 13 10.4" /></svg></span>1 products that make complex workflows feel intuitive, using AI to get from idea to prototype faster.</p>

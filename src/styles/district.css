@@ -4,21 +4,21 @@
 /* until it arrives, a system typeface set to the same width, so no line moves */
 @font-face { font-family: 'Instrument Stand-in'; src: local('Arial'); size-adjust: 99.6%; ascent-override: 97%; descent-override: 25%; line-gap-override: 0%; }
 
-/* Ink blue and pearl for the atelier pages. */
+/* Rosewood and warm porcelain for the atelier pages. */
 body:is(.bg-district, .bg-about) {
   --face: 'Instrument Sans Variable', 'Instrument Stand-in', system-ui, sans-serif;
-  --accent: #405E94; --accent-deep: #294676; --accent-wash: #E8EEF8; --bg: #FAF9F8; --nav-bg: #FAF9F8;
-  --link: #405E94; --link-hover: #294676; --link-line: #A3B4D1; --focus: #405E94; --text-strong: #242733; --text-soft: #555C6C;
-  --dx-ink: #242733; --dx-soft: #555C6C; --dx-quiet: #626879; --dx-line: #E1E4ED; --dx-name: #242733;
-  --rose-line: #E1E4ED; --rose-text: #555C6C;
+  --accent: #88483F; --accent-deep: #67322D; --accent-wash: #F4E7E1; --bg: #FBF9F6; --nav-bg: #FBF9F6;
+  --link: #88483F; --link-hover: #67322D; --link-line: #CB9C90; --focus: #88483F; --text-strong: #302622; --text-soft: #60544F;
+  --dx-ink: #302622; --dx-soft: #60544F; --dx-quiet: #6D605B; --dx-line: #E7DED7; --dx-name: #302622;
+  --rose-line: #E7DED7; --rose-text: #60544F;
   --ease-out-refined: cubic-bezier(.22, 1, .36, 1); --ease-in-out-refined: cubic-bezier(.4, 0, .2, 1);
 }
 [data-theme="dark"] body:is(.bg-district, .bg-about) {
-  --accent: #AEC9FF; --accent-deep: #D2E2FF; --accent-wash: #25314A; --bg: #171C27; --nav-bg: #171C27; --surface: #202737; --raised: #293247;
-  --link: #AEC9FF; --link-hover: #D2E2FF; --link-line: #62779E; --focus: #D2E2FF; --selected-bg: #AEC9FF; --selected-text: #171C27; --selected-edge: #AEC9FF;
-  --text-strong: #F1F0E9; --text-body: #DAD9D2; --text-soft: #C0CADC; --text-muted: #C0CADC; --text-index: #A2B1CA; --line: #323832; --edge: #323832; --edge-control: #7D887B; --pearl: rgba(40, 45, 41, .96);
-  --dx-ink: #F1F0E9; --dx-soft: #C0CADC; --dx-quiet: #A2B1CA; --dx-line: #30394B; --dx-name: #F1F0E9;
-  --rose-line: #30394B; --rose-text: #C0CADC;
+  --accent: #EAB1A1; --accent-deep: #FAD4C6; --accent-wash: #422E2A; --bg: #211C1B; --nav-bg: #211C1B; --surface: #2B2422; --raised: #372D29;
+  --link: #EAB1A1; --link-hover: #FAD4C6; --link-line: #A57166; --focus: #FAD4C6; --selected-bg: #EAB1A1; --selected-text: #211C1B; --selected-edge: #EAB1A1;
+  --text-strong: #F1F0E9; --text-body: #DAD9D2; --text-soft: #D6C5BC; --text-muted: #D6C5BC; --text-index: #BDAAA0; --line: #413634; --edge: #413634; --edge-control: #96847A; --pearl: rgba(45, 37, 34, .96);
+  --dx-ink: #F1F0E9; --dx-soft: #D6C5BC; --dx-quiet: #BDAAA0; --dx-line: #443735; --dx-name: #F1F0E9;
+  --rose-line: #443735; --rose-text: #D6C5BC;
 }
 /* the typeface is for the page itself. Project cards, and everything inside the small experiences on About, keep theirs */
 body:is(.bg-district, .bg-about) :is(.nav, .hero, .work__title, .af, .intro, .section-title, .ph6, .vw, .exp, .pf-go) { font-family: var(--face); }
@@ -32,12 +32,12 @@ body:is(.bg-district, .bg-about) :is(.nav, .hero, .work__title, .af, .intro, .se
 html.is-turning .at-host.is-live { view-transition-name: district; }
 
 html[data-theme] body.bg-district.bg-district, html[data-theme] body.bg-about.bg-studio { background: var(--bg); }
-html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #171C27; }
+html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #211C1B; }
 /* the project cards are exactly as they were */
 body.bg-district .work .grid { --text-strong: #1A1A1A; }
 [data-theme="dark"] body.bg-district .work .grid { --text-strong: #F5EDE7; --text-muted: #C4B9CC; }
-body:is(.bg-district, .bg-about) ::selection { background: #DCE7FA; color: #1D283F; }
-[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #405E94; color: #F1F0E9; }
+body:is(.bg-district, .bg-about) ::selection { background: #F2DAD0; color: #432522; }
+[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #88483F; color: #F1F0E9; }
 
 /* ---------- light inside the drawings ---------- */
 .dx { --lit: 0; }
@@ -86,11 +86,13 @@ html.is-turning[data-theme="dark"] .dx .pool { transition-delay: .4s; }
 
 /* Keep the paper at the edges so the wash fades away before Selected work. */
 .bg-district .hero {
-  --sky: #e5edfb;
-  --petal: #f8e9e6;
+  --sky: #F2E8DD;
+  --petal: #F8EAE6;
   background: radial-gradient(ellipse 58% 53% at 59% 41%,var(--sky),transparent 97%),
               radial-gradient(ellipse 42% 36% at 26% 51%,var(--petal),transparent 100%);
 }
-[data-theme="dark"] .bg-district .hero { --sky:#233250; --petal:#352839; }
+[data-theme="dark"] .bg-district .hero { --sky:#392B25; --petal:#372527; }
 .bg-district .hero .to { color:var(--accent); }
-.bg-district .hero__desk { filter:saturate(.94) contrast(1.035); }
+.bg-district .hero__desk { filter: url("#oak-day"); }
+
+[data-theme="dark"] .bg-district .hero__desk { filter: url("#oak-night"); }
