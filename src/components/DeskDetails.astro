@@ -1,0 +1,51 @@
+---
+/* Positions in the six pre-rendered desk views, normalized to 480px width. */
+const views = [
+  ['wide', 208.65, 175,103,1, 393,128,1,12],
+  ['wide done',208.65,172,112,1.06,412,138,1.12,7],
+  ['mid',226.29,173,113,1.05,401,144,1.04,12],
+  ['mid done',226.29,167,124,1.12,414,155,1.13,6],
+  ['small',369.23,202,171,1.57,422,211,1.55,8],
+  ['small done',369.23,199,180,1.55,422,220,1.62,4]
+];
+---
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="sleeve"><stop stop-color="#e7b7bc"/><stop offset=".32" stop-color="#ffedeb"/><stop offset="1" stop-color="#bc858c"/></linearGradient>
+    <linearGradient id="lop"><stop stop-color="#bca78e"/><stop offset=".42" stop-color="#fff5e6"/><stop offset="1" stop-color="#b8a48f"/></linearGradient>
+    <g id="milk-tea" stroke="#916e61" stroke-width=".28">
+      <path d="M-10 -8L-8 14Q0 17 8 14L10 -8" fill="#dbc098"/>
+      <path d="M-9.9 -6Q0 -2 9.9 -6L8.8 10Q0 14 -8.8 10Z" fill="url(#sleeve)"/>
+      <ellipse rx="10.8" ry="4" cy="-8" fill="#bb8686"/>
+      <ellipse rx="10.8" ry="4" cy="-9" fill="#fff9f1"/>
+      <path d="M1 -9L3 -21" stroke="#b6767d" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M.6 -10L2.5 -21" stroke="#f6d1cf" stroke-width=".8"/>
+      <g stroke="none" font-family="Georgia,serif" font-weight="700" fill="#792a46" text-anchor="middle">
+        <text y="0" font-size="5">✿</text><text y="5" font-size="4.3">MOLLY</text><text y="9" font-size="4">TEA</text>
+      </g>
+    </g>
+    <g id="soft-lop">
+      <path d="M-4 -8C-14 -10 -19 17 -12 17S-11 1 -4 -8Z" fill="url(#lop)" stroke="#b79c83" stroke-width=".35"/>
+      <path d="M5 -8C16 -10 19 18 13 18S12 1 5 -8Z" fill="url(#lop)" stroke="#b79c83" stroke-width=".35"/>
+      <path d="M-12 13Q-13 5 -9 0M13 14Q14 6 11 0" fill="none" stroke="#e4b9b5" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="-2.9" cy="-.2" r=".84" fill="#36271e"/><circle cx="3.2" cy="-.45" r=".84" fill="#36271e"/>
+      <path d="M-1 1Q.2 .3 1.4 .9L.3 2.2Z" fill="#ad686e"/>
+    </g>
+  </defs>
+</svg>
+{views.map(([size,h,x,y,k,u,v,z,r]) => (
+  <svg class={'details '+size} viewBox={'0 0 480 '+h} aria-hidden="true">
+    <use href="#milk-tea" transform={`translate(${u} ${v}) rotate(${r}) scale(${z})`}/>
+    <use href="#soft-lop" transform={`translate(${x} ${y}) scale(${k})`}/>
+  </svg>
+))}
+<style>
+  .details { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  :global(.is-live) > .details { display:none; }
+  :global([data-theme="dark"]) .details { filter:brightness(.64) saturate(.72); }
+  @media(min-width:1100px){.mid,.small{display:none}}
+  @media(min-width:768px) and (max-width:1099px){.wide,.small{display:none}}
+  @media(max-width:767px){.wide,.mid{display:none}}
+  @media(prefers-reduced-motion:reduce){.details:not(.done){display:none}}
+  @media(prefers-reduced-motion:no-preference){.done{display:none}}
+</style>

@@ -1,5 +1,5 @@
 /** The things on the desk. Each stands at the origin, faces the viewer (+z) and is drawn to real size in centimetres. */
-import { CanvasTexture, Group, Matrix4, Quaternion, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, Vector3 } from 'three';
+import { CylinderGeometry, MeshBasicMaterial, SRGBColorSpace, CanvasTexture, Group, Matrix4, Quaternion, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, Vector3 } from 'three';
 import { Drawing } from './paint.js';
 import { ball, ease, hand, lerp, loft, panel, place, skin, slab, TAU, tube, turned } from './shapes.js';
 
@@ -202,15 +202,32 @@ export function tea(mats, full = .6) {
   const ring = (y, rad, a0, a1, w, a) => g.line(run(30, (t) => { const q = lerp(a0, a1, t); return [Math.cos(q) * rad, y, Math.sin(q) * rad]; }), 'glass', w, { a, wob: .015, ends: a1 - a0 > 6 ? 0 : .6 });
   ring(y0 + H + .42, R(H) + .04, 0, TAU, .8, .85); ring(y0 + H - .1, R(H) + .24, .1, 3.0, .7, .7); ring(y0 + .06, 3.44, .1, 3.0, .7, .6); ring(top, R(H * full), .05, 3.1, .5, .45); ring(y0 + H + .2, R(H) - .5, 0, TAU, .4, .4);
   for (const [a, y1, y2, s] of [[2.32, 2.4, 9.6, .5], [2.46, 3.4, 6.2, .4]]) g.line(run(8, (t) => { const y = lerp(y1, y2, t); return [Math.cos(a) * (R(y) + .04), y0 + y, Math.sin(a) * (R(y) + .04)]; }), 'ice', 1.5, { a: s, wob: .02, ends: .7 });
-  // a jasmine blossom on the cup, five petals and a leaf
-  const on = (u, v) => { const y = 5.6 + v, a = 1.28 - u / R(y); return [Math.cos(a) * (R(y) + .06), y0 + y, Math.sin(a) * (R(y) + .06)]; };
+  // A tapered takeaway cup with a pressed lid, blush paper sleeve and jasmine seal.
+  g.add(turned([[4.5,15],[4.88,15.12],[4.88,15.48],[4.58,15.61],[4.35,16.1],[3.9,16.25],[.12,16.25]],56), 'cream', null, { hull:.64 });
+  g.add(turned([[4.6,15],[4.77,15.08],[4.77,15.27],[4.62,15.33]],48), 'bud');
+  g.add(turned([[R(3.1)+.08,3.95],[R(3.1)+.14,4.05],[R(11.8)+.14,12.65],[R(11.8)+.08,12.75]],56), 'rose', null, { hull:.35 });
+  const wrap = document.createElement('canvas');
+  wrap.width = 384; wrap.height = 320;
+  const ctx = wrap.getContext('2d');
+  ctx.fillStyle = '#772843'; ctx.textAlign = 'center';
+  ctx.font = 'bold 90px Georgia, serif'; ctx.fillText('MOLLY',192,178,348);
+  ctx.font = 'bold 78px Georgia, serif'; ctx.fillText('TEA',192,263);
+  ctx.font = '76px serif'; ctx.fillText('✿',192,88);
+  const ink = new CanvasTexture(wrap);
+  ink.colorSpace = SRGBColorSpace;
+  const label = new Mesh(new CylinderGeometry(R(11.8)+.19, R(3.1)+.19, 8.55, 32, 1, true, -1.49, 2.24),
+    new MeshBasicMaterial({ map:ink, transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1 }));
+  label.position.y = 8.35; label.renderOrder = 5; label.userData.pic = ink;
+  o.add(label);
+  // Jasmine sprig printed on the reverse.
+  const on = (u, v) => { const y = 5.6 + v, a = 4.42 - u / R(y); return [Math.cos(a) * (R(y) + .17), y0 + y, Math.sin(a) * (R(y) + .17)]; };
   for (let i = 0; i < 5; i++) { const b = i / 5 * TAU + .3; g.line(run(12, (t) => { const q = (t - .5) * 2, l = 1.15 * (1 - q * q) + .12, s = Math.sin(t * Math.PI * 2) * .3; return on(Math.cos(b) * l - Math.sin(b) * s, Math.sin(b) * l + Math.cos(b) * s); }), 'sage', .62, { a: .8, wob: .02, ends: .3 }); }
   g.line(run(12, (t) => on(.5 + t * 1.7, -1.5 - t * 1.5 + Math.sin(t * 3) * .3)), 'sage', .6, { a: .75, wob: .02 }); g.line(run(10, (t) => on(1.25 + Math.sin(t * Math.PI) * .75 + t * .3, -2.1 + t * 1.15)), 'sage', .55, { a: .7, wob: .02 });
   for (let i = 0; i < 13; i++) { const a = lerp(.3, 2.8, r()), y = lerp(1, Math.max(5, H * full + 1), r()), s = .1 + r() * .12; g.line(run(8, (t) => { const q = t * TAU, k = R(y) + .05; return [Math.cos(a + Math.cos(q) * s / k) * k, y0 + y + Math.sin(q) * s * 1.25, Math.sin(a + Math.cos(q) * s / k) * k]; }), 'glass', .4, { a: .45, wob: 0, ends: .5 }); }
   o.add(g.build(kit));
   const ice = new Group(), ik = mats.kit(); [[-1.3, .1, .9, 20, 34, 12], [1.35, -.15, 1.1, -14, 10, 24], [.25, -.35, -1.5, 30, 60, -10]].slice(0, full > .4 ? 3 : 2).forEach(([x, y, z, a, b, c]) => { const q = new Drawing(); q.add(slab(2.2, 2.1, 2, .5, .35, 3), 'ice', place(x * (full > .4 ? 1 : .85), top - 1.15 + y, z * (full > .4 ? 1 : .8), a, b, c), { hull: .5, shadow: false }); ice.add(q.build(ik)); }); o.add(ice);
   const straw = new Group(), s = new Drawing(); straw.position.set(.5, y0 + H + .3, .2);
-  s.add(tube((t) => [lerp(-1.7, .95, t), lerp(-H + 1.4, 5.9, t), lerp(-1.1, .5, t)], () => .52, 8, 14, 1), 'straw', null, { hull: .8 }); s.add(tube((t) => [lerp(.948, .953, t), lerp(5.89, 5.915, t), .5], () => .36, 1, 12), 'hollow', null, { hull: 0 });
+  s.add(tube((t) => [lerp(-1.7, .95, t), lerp(-H + 1.4, 5.9, t), lerp(-1.1, .5, t)], () => .62, 8, 14, 1), 'bud', null, { hull: .8 }); s.add(tube((t) => [lerp(.948, .953, t), lerp(5.89, 5.915, t), .5], () => .36, 1, 12), 'hollow', null, { hull: 0 });
   s.line(run(6, (t) => [lerp(.36, 1.16, t) - .12, lerp(1.2, 5.6, t), lerp(.12, .48, t) + .5]), 'straw', .4, { a: .4, ends: .8 }); straw.add(s.build(mats.kit())); o.add(straw);
   o.userData = { ice, straw, spin: 0, ring: 0 }; return o;
 }
@@ -220,9 +237,11 @@ export function bunny(mats) {
   const o = new Group(), g = new Drawing(), kit = mats.kit(), r = hand(19), lump = (k) => (a, y) => 1 + .022 * Math.sin(a * 3 + y * 1.3 + k) + .014 * Math.sin(a * 5 - y * 2 + k);
   g.add(ball(4.35, 4.7, 3.9, 44, lump(1)), 'fur', place(0, 4.45, 0, -4, 0, 2), { tone: (x, y) => .55 * ease(1, -4.5, y) }); g.add(ball(3.35, 2.95, 3.1, 40, lump(4)), 'fur', place(.25, 10.45, .7, 7, 0, -5), { tone: (x, y) => .3 * ease(-.5, -3, y) });
   g.add(ball(1.45, 1.0, 1.15, 30), 'fur', place(.34, 9.95, 3.05, 0, 0, -4), { hull: 0 });
-  for (const s of [-1, 1]) { g.add(ball(1.6, 1.2, 2.45, 30, lump(s)), 'fur', place(s * 2.75, 1.2, 3.35, 0, s * 17), { hull: .9 }); g.add(ball(1.1, 2.4, 1.05, 26, lump(s + 3)), 'fur', place(s * 3.05, 5.35, 2.15, -34, s * 12, s * 20), { hull: .85 }); }
-  // face: a few stitches, nothing more
-  for (const [x, y] of [[-1.05, 10.95], [1.56, 10.76]]) { g.add(ball(.22, .25, .13, 16), 'eye', place(x, y, 3.62, 0, 0, -5), { hull: 0 }); g.line([[x - .3, y + .06, 3.62], [x + .3, y - .02, 3.62]], 'eye', .55, { a: .55, wob: 0, ends: .5 }); }
+  for (const s of [-1, 1]) { g.add(ball(1.86, 1.41, 2.58, 30, lump(s)), 'fur', place(s * 2.66, 1.39, 3.42, 0, s * 17), { hull: .9 }); g.add(ball(1.18, 2.67, 1.16, 26, lump(s + 3)), 'fur', place(s * 3.05, 5.35, 2.15, -34, s * 12, s * 20), { hull: .85 }); }
+  // Velvet nose and catchlights above the embroidered smile.
+  g.add(ball(.46,.29,.22,20), 'nose', place(.32,10.28,4.22), { hull:.6 });
+  for (const x of [-1.05,1.56]) g.add(ball(.088,.088,.068,10),'cream',place(x-.08,x<0?11.12:10.93,3.9),{hull:0});
+  for (const [x, y] of [[-1.05, 10.95], [1.56, 10.76]]) { g.add(ball(.34, .37, .29, 18), 'eye', place(x, y, 3.65, 0, 0, -5), { hull: 0 }); g.line([[x - .3, y + .06, 3.62], [x + .3, y - .02, 3.62]], 'eye', .55, { a: .55, wob: 0, ends: .5 }); }
   for (const [x, l] of [[-.20, .20], [-.10, .27], [0, .31], [.10, .27], [.20, .20]]) g.line([[.32 + x, 10.24 + l * .5, 4.36], [.32 + x * .55, 10.24 - l * .55, 4.38]], 'nose', 1.15, { a: .95, wob: 0, ends: 0 });
   g.line(run(5, (t) => [.32, lerp(10.05, 9.62, t), 4.36]), 'thread', .7, { a: .75, wob: .01 }); g.line(run(10, (t) => { const x = lerp(-.42, .42, t); return [.32 + x, 9.52 + Math.abs(x) * .42, 4.30 - Math.abs(x) * .3]; }), 'thread', .7, { a: .7, wob: .005 });
   // the seam down one side, stitch by stitch, and the soft creases where it sits
@@ -230,9 +249,13 @@ export function bunny(mats) {
   for (const [a, b, l, t2] of [[1.85, -.42, .5, .20], [2.05, -.10, .34, .14], [1.3, .82, .5, -.12]]) g.line(run(8, (t) => skinAt(a + t * l, b + t * t2)), 'fur', .5, { a: .45, wob: .02, ends: .9 });
   for (let i = 0; i < 16; i++) { const a = lerp(.25, 2.9, r()), b = lerp(-.8, .9, r()); g.line([skinAt(a, b), skinAt(a + .03, b - .11)], 'fur', .4, { a: .34, wob: .02, ends: .6 }); }
   o.add(g.build(kit));
-  const ears = []; for (const [s, len, drop] of [[-1, 9.0, 0], [1, 9.9, .7]]) {
-    const e = new Group(), d = new Drawing(); e.position.set(.25 + s * 1.75, 12.65 - (s > 0 ? .55 : 0), .2); const at = (t) => [s * (2.35 * Math.sin(Math.min(1, t * 1.35) * 1.45) + t * .25), .75 * Math.sin(t * 3.4) * (1 - t) - len * .80 * t * t * (1.15 - .15 * t), .35 + t * 1.15 + drop * t];
-    d.add(tube(at, (t) => 1.42 * Math.sin(Math.PI * Math.min(1, .17 + t * .74)) ** .62, 26, 24, .5, [s * .4, .25, 1]), 'fur', null, { hull: .9, tone: (x, y) => .25 * ease(-3, -8, y) });
+  const ears = []; for (const [s, len, drop] of [[-1, 11.8, .15], [1, 12.4, .76]]) {
+    const e = new Group(), d = new Drawing(); e.position.set(.25 + s * 1.75, 12.65 - (s > 0 ? .55 : 0), .2); const at = (t) => [s * (3.1 * Math.sin(Math.min(1, t * 1.35) * 1.45) + t * .3), .75 * Math.sin(t * 3.4) * (1 - t) - len * .80 * t * t * (1.15 - .15 * t), .35 + t * 2.1 + drop * t];
+    d.add(tube(at, (t) => 1.66 * Math.sin(Math.PI * (.19 + t * .81)) ** .42, 26, 24, .5, [s * .4, .25, 1]), 'fur', null, { hull: .9, tone: (x, y) => .25 * ease(-3, -8, y) });
+    d.add(tube(t => {
+      const p = at(.38 + t * .57);
+      return [p[0] + s * .19, p[1], p[2] + .57];
+    }, t => .87 * Math.sin(Math.PI*t) ** .5, 21, 16, .32), 'rose', null, { hull:0 });
     d.line(run(10, (t) => { const p = at(lerp(.3, .86, t)); return [p[0] + s * .1, p[1], p[2] + .78]; }), 'fur', .5, { a: .55, ends: .8 }); for (let i = 0; i < 5; i++) { const p = at(.35 + i * .12); d.line([[p[0] - .5 + r(), p[1], p[2] + .74], [p[0] - .5 + r() * .8, p[1] - .6, p[2] + .78]], 'fur', .42, { a: .45, ends: .6 }); }
     e.add(d.build(kit)); o.add(e); ears.push(e);
   }

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ink from '../components/Ink.astro';
+import DeskDetails from '../components/DeskDetails.astro';
 import AtelierStill from '../components/AtelierStill.astro';
 import AtelierFooter from '../components/AtelierFooter.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -37,8 +38,9 @@ import { projects } from '../site.js';
       <p class="hero__line">I design 0<span class="to"><i>→</i><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1.5 6h16M13 1.6 17.6 6 13 10.4" /></svg></span>1 products that make complex workflows feel intuitive, using AI to get from idea to prototype faster.</p>
       <p class="hero__now"><span>Currently a Product Designer at <strong>JPMorganChase</strong>.</span> <span>Previously Design @ UCI and Figma Campus Leader.</span></p>
     </div>
-    <div class="hero__desk at-host" role="img" aria-label="An illustrated workspace with a design prototype, tablet sketches, jasmine milk tea and fresh peonies.">
+    <div class="hero__desk at-host" role="img" aria-label="An illustrated workspace with a design prototype, tablet sketches, Molly Tea jasmine milk tea, a floppy-eared plush bunny and fresh peonies.">
       <AtelierStill name="desk" w={1960} h={852} small eager />
+      <DeskDetails />
     </div>
   </section>
 

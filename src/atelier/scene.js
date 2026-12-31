@@ -31,7 +31,7 @@ export async function atelier({ kind = 'hero', layout = 'wide', night = 0, crisp
     await breathe(); u.uGlowAt.value.set(L.monitor[0], 29, L.monitor[1] + 3); u.uGlowDir.value.set(Math.sin(rad(L.monitor[2])), -.05, Math.cos(rad(L.monitor[2]))).normalize();
     if (L.laptop) { const s = sheet(sizes.laptop, k * .9), o = at(make.laptop(kit, paint, s), L.laptop); pics.push([drawLaptop, s, o.userData.pic]); await breathe(); }
     if (L.keyboard) { at(make.keyboard(kit), L.keyboard); await breathe(); } if (L.mouse) at(make.mouse(kit), L.mouse); if (L.pencil) at(make.pencil(kit), L.pencil);
-    await breathe(); live.flowers = at(make.flowers(paint), L.flowers); await breathe(); at(make.fallen(paint), L.petal, .02); await breathe(); live.tea = at(make.tea(paint, .66), L.tea); await breathe(); live.bunny = at(make.bunny(paint), L.bunny);
+    await breathe(); live.flowers = at(make.flowers(paint), L.flowers); await breathe(); at(make.fallen(paint), L.petal, .02); await breathe(); live.tea = at(make.tea(paint, .84), L.tea); await breathe(); live.bunny = at(make.bunny(paint), L.bunny);
   } else {
     at(make.desk(kit, [130, 90], { cut: (x, z) => ease(-34, -22, x - 26) * ease(-26, -17, z - 14) }), [-26, -14]); u.uGlowAt.value.set(0, -200, 0);
     await breathe(); live.lap = at(make.laptop(kit, paint, null, 0), rest.laptop); await breathe(); live.tea = at(make.tea(paint, .11), rest.tea); await breathe(); live.bunny = at(make.bunny(paint), rest.bunny); await breathe(); if (rest.camera) at(make.camera(kit), rest.camera); live.peony = at(make.cutPeony(paint), rest.peony, 1.72); at(make.fallen(paint, 9), rest.petal, .02);
