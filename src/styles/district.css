@@ -4,18 +4,18 @@
 /* until it arrives, a system typeface set to the same width, so no line moves */
 @font-face { font-family: 'Instrument Stand-in'; src: local('Arial'); size-adjust: 99.6%; ascent-override: 97%; descent-override: 25%; line-gap-override: 0%; }
 
-/* Rosewood and warm porcelain for the atelier pages. */
+/* Peony and warm porcelain for the atelier pages. */
 body:is(.bg-district, .bg-about) {
   --face: 'Instrument Sans Variable', 'Instrument Stand-in', system-ui, sans-serif;
-  --accent: #88483F; --accent-deep: #67322D; --accent-wash: #F4E7E1; --bg: #FBF9F6; --nav-bg: #FBF9F6;
-  --link: #88483F; --link-hover: #67322D; --link-line: #CB9C90; --focus: #88483F; --text-strong: #302622; --text-soft: #60544F;
-  --dx-ink: #302622; --dx-soft: #60544F; --dx-quiet: #6D605B; --dx-line: #E7DED7; --dx-name: #302622;
-  --rose-line: #E7DED7; --rose-text: #60544F;
+  --accent: #873E58; --accent-deep: #63283F; --accent-wash: #F7E6EA; --bg: #FCF9F7; --nav-bg: #FCF9F7;
+  --link: #873E58; --link-hover: #63283F; --link-line: #D5A0AF; --focus: #873E58; --text-strong: #302329; --text-soft: #605158;
+  --dx-ink: #302329; --dx-soft: #605158; --dx-quiet: #705E65; --dx-line: #EBDDE0; --dx-name: #302329;
+  --rose-line: #EBDDE0; --rose-text: #605158;
   --ease-out-refined: cubic-bezier(.22, 1, .36, 1); --ease-in-out-refined: cubic-bezier(.4, 0, .2, 1);
 }
 [data-theme="dark"] body:is(.bg-district, .bg-about) {
-  --accent: #EAB1A1; --accent-deep: #FAD4C6; --accent-wash: #422E2A; --bg: #211C1B; --nav-bg: #211C1B; --surface: #2B2422; --raised: #372D29;
-  --link: #EAB1A1; --link-hover: #FAD4C6; --link-line: #A57166; --focus: #FAD4C6; --selected-bg: #EAB1A1; --selected-text: #211C1B; --selected-edge: #EAB1A1;
+  --accent: #F1B5C6; --accent-deep: #FFD7E2; --accent-wash: #482D39; --bg: #211B1E; --nav-bg: #211B1E; --surface: #2D2328; --raised: #392B31;
+  --link: #F1B5C6; --link-hover: #FFD7E2; --link-line: #A86F83; --focus: #FFD7E2; --selected-bg: #F1B5C6; --selected-text: #211B1E; --selected-edge: #F1B5C6;
   --text-strong: #F1F0E9; --text-body: #DAD9D2; --text-soft: #D6C5BC; --text-muted: #D6C5BC; --text-index: #BDAAA0; --line: #413634; --edge: #413634; --edge-control: #96847A; --pearl: rgba(45, 37, 34, .96);
   --dx-ink: #F1F0E9; --dx-soft: #D6C5BC; --dx-quiet: #BDAAA0; --dx-line: #443735; --dx-name: #F1F0E9;
   --rose-line: #443735; --rose-text: #D6C5BC;
@@ -32,12 +32,12 @@ body:is(.bg-district, .bg-about) :is(.nav, .hero, .work__title, .af, .intro, .se
 html.is-turning .at-host.is-live { view-transition-name: district; }
 
 html[data-theme] body.bg-district.bg-district, html[data-theme] body.bg-about.bg-studio { background: var(--bg); }
-html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #211C1B; }
+html[data-theme="dark"] body:is(.bg-district, .bg-about) .skip-link { color: #211B1E; }
 /* the project cards are exactly as they were */
 body.bg-district .work .grid { --text-strong: #1A1A1A; }
 [data-theme="dark"] body.bg-district .work .grid { --text-strong: #F5EDE7; --text-muted: #C4B9CC; }
-body:is(.bg-district, .bg-about) ::selection { background: #F2DAD0; color: #432522; }
-[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #88483F; color: #F1F0E9; }
+body:is(.bg-district, .bg-about) ::selection { background: #F6DCE4; color: #492334; }
+[data-theme="dark"] body:is(.bg-district, .bg-about) ::selection { background: #873E58; color: #F1F0E9; }
 
 /* ---------- light inside the drawings ---------- */
 .dx { --lit: 0; }
@@ -86,12 +86,19 @@ html.is-turning[data-theme="dark"] .dx .pool { transition-delay: .4s; }
 
 /* Keep the paper at the edges so the wash fades away before Selected work. */
 .bg-district .hero {
-  --sky: #F2E8DD;
-  --petal: #F8EAE6;
-  background: radial-gradient(ellipse 58% 53% at 59% 41%,var(--sky),transparent 97%),
-              radial-gradient(ellipse 42% 36% at 26% 51%,var(--petal),transparent 100%);
+  --sky: #F3E5D7;
+  --petal: #F7DCE4;
+  background:
+    radial-gradient(ellipse 60% 50% at 40% 48%, var(--petal) 0%, transparent 100%),
+    radial-gradient(ellipse 48% 47% at 78% 52%, var(--sky) 0%, transparent 100%);
 }
-[data-theme="dark"] .bg-district .hero { --sky:#392B25; --petal:#372527; }
+@media (max-width: 767px) {
+  .bg-district .hero {
+    background: radial-gradient(ellipse 88% 48% at 35% 53%, var(--petal), transparent),
+                radial-gradient(ellipse 70% 35% at 90% 62%, var(--sky), transparent);
+  }
+}
+[data-theme="dark"] .bg-district .hero { --sky:#372926; --petal:#482836; }
 .bg-district .hero .to { color:var(--accent); }
 .bg-district .hero__desk { filter: url("#oak-day"); }
 
